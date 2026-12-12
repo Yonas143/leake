@@ -1,5 +1,6 @@
 # Leake documentation
 
+- [Technical requirements and technology stack](technical-requirements.md): which services we use, what each does, data ownership, and incomplete setup.
 - [Product brief](product-brief.md): why we build, who we serve, scope, and principles.
 - [Pain-point register](pain-points.md): hypotheses and questions for participant research.
 - [Feature roadmap](feature-roadmap.md): available, setup-dependent, and planned work with acceptance criteria.
