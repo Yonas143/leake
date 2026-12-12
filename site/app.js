@@ -53,3 +53,5 @@ if (network && 'IntersectionObserver' in window) {
 motionPreference.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', syncMotion);
 syncMotion();
+
+import './flow.js';

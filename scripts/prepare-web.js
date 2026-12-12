@@ -1,6 +1,6 @@
 import { mkdir, cp, writeFile, readFile } from 'node:fs/promises';
 await mkdir('public', { recursive: true });
-for (const file of ['style.css', 'app.js', 'mark.svg']) await cp(`site/${file}`, `public/${file}`);
+for (const file of ['style.css', 'app.js', 'flow.js', 'mark.svg']) await cp(`site/${file}`, `public/${file}`);
 await cp('src/match.js', 'public/match.js');
 const html = await readFile('site/index.html', 'utf8');
 const body = html.split('<body>')[1].split('</body>')[0];
