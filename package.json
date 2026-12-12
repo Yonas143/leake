@@ -7,10 +7,27 @@
   "license": "MIT",
   "scripts": {
     "demo": "node examples/demo.js",
-    "test": "node --test",
-    "build": "node scripts/build.js"
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/prepare-web.js && next build",
+    "dev": "node scripts/prepare-web.js && next dev",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
   }
 }

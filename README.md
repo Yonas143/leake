@@ -8,28 +8,32 @@ Leake connects startup needs with capital, equipment, workspace, software develo
 
 Both forms use public GitHub issues and require a GitHub account. Share public handles only. Waitlist entries record interest; team submissions do not promise employment, compensation, equity, or access. Follow your issue for replies and updates.
 
-## Website
+## Website and database integration
 
-**Live site: https://leake.vercel.app/**
+**Production: https://leake.vercel.app/**
 
-Hosting: Vercel. The tracked `vercel.json` builds the static site into `dist/`. No runtime secrets or database are required.
+Requires Node.js 22 or newer.
 
-The `site/` directory contains Leake’s responsive landing page with a matching demo and links to the public waitlist and team forms. Build with `npm run build`; serve `dist/` with a static HTTP server.
+The landing page is maintained in `site/`. Next.js serves it alongside cookie-based Supabase authentication, private member submissions at `/account`, and a role-protected admin inbox at `/admin`.
+
+```sh
+npm ci
+cp .env.example .env.local
+# Set your Supabase project URL and publishable key in .env.local.
+npm run dev
+npm test
+npm run build
+```
+
+See [Supabase setup and admin access](docs/supabase-setup.md) before enabling private submissions. Applying the migration, configuring Auth redirect URLs, and granting your admin account are required. Source code alone does not prove the remote database is configured.
+
+Vercel uses the tracked `vercel.json`. No service-role key is used by the app. Public GitHub forms continue to be available as an alternative and existing issues are not automatically imported.
 
 The visual direction is inspired by [Ethiack](https://ethiack.com/), with original Leake content and graphics. No Ethiack source code, brand assets, or claims are included.
 
 ## Current status
 
-Early starter: a working, explainable matching engine and fictional example profiles. The public landing page and GitHub signup forms are available in source. Platform registration, persistent profiles, and in-app collaboration are planned and are not implemented yet.
-
-## Run locally
-
-Requires Node.js 20 or newer. No dependencies are required.
-
-```sh
-npm run demo
-npm test
-```
+Leake has a matching demo and public contribution forms. The Supabase implementation adds authentication and private submissions once the project owner completes the database and Auth setup. Full startup/investor profiles and introductions remain planned.
 
 ## Product roadmap
 

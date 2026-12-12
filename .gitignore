@@ -5,3 +5,8 @@ node_modules/
 .DS_Store
 dist/
 .vercel/
+.next/
+public/
+src/landing.generated.ts
+*.tsbuildinfo
+supabase/.temp/
