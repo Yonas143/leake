@@ -31,3 +31,25 @@ function render() {
 }
 form.addEventListener('change', render);
 render();
+
+// Pause decorative motion offscreen, in background tabs, and for reduced motion.
+const network = document.querySelector('.network');
+const graphic = network?.querySelector('svg');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let networkVisible = true;
+function syncMotion() {
+  const paused = document.hidden || motionPreference.matches || !networkVisible;
+  network?.classList.toggle('motion-paused', paused);
+  if (paused) graphic?.pauseAnimations?.();
+  else graphic?.unpauseAnimations?.();
+}
+if (network && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    networkVisible = entries[0].isIntersecting;
+    syncMotion();
+  }, { rootMargin: '80px' });
+  observer.observe(network);
+}
+motionPreference.addEventListener('change', syncMotion);
+document.addEventListener('visibilitychange', syncMotion);
+syncMotion();
