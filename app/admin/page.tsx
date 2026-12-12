@@ -1,3 +1,4 @@
+import WebsiteInbox from './website-inbox';
 import SubmitButton from '../submit-button';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -5,7 +6,7 @@ import { createClient } from '../../utils/supabase/server';
 import { kinds, statuses, kindLabels, type Kind, type Status, type Submission } from '../../utils/submissions';
 import { changeStatus } from './actions';
 export const dynamic = 'force-dynamic';
-export default async function Admin({ searchParams }: { searchParams: Promise<{ kind?: string; status?: string; q?: string; page?: string; notice?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ kind?: string; status?: string; q?: string; page?: string; notice?: string; intake_cursor?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -25,5 +26,5 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   return <div className="portal wrap"><header className="portal-header"><a className="wordmark" href="/">leake</a><nav aria-label="Admin navigation"><Link href="/account">Your account</Link><a href="/">View site</a></nav></header><main><h1 className="portal-title">Community inbox.</h1><p className="portal-intro">Review private waitlist, team, partnership, feature, and issue submissions.</p>{params.notice && <p className="portal-notice" role="status">{params.notice.slice(0, 400)}</p>}
   <form className="admin-filters" action="/admin"><label>Category<select name="kind" defaultValue={kind}><option value="">All categories</option>{kinds.map(value => <option key={value} value={value}>{kindLabels[value]}</option>)}</select></label><label>Status<select name="status" defaultValue={status}><option value="">All statuses</option>{statuses.map(value => <option key={value}>{value}</option>)}</select></label><label>Search titles<input name="q" type="search" maxLength={120} defaultValue={q} /></label><button className="button">Apply filters</button></form>
   {error ? <p role="alert">Submissions could not be loaded. Please try again later.</p> : <><p className="caption">{count ?? 0} matching submissions. Page {page}.</p>{(data as Submission[] ?? []).map(item => <article className="submission-item" key={item.id}><div className="submission-meta"><span>{kindLabels[item.kind]}</span><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString('en-GB', { timeZone: 'Africa/Addis_Ababa' })} EAT</time></div><h2>{item.title}</h2><p className="submission-message">{item.message}</p><p className="caption">Member ID: {item.user_id}</p><form action={changeStatus} className="status-form"><input type="hidden" name="id" value={item.id} /><label>Status<select name="status" defaultValue={item.status}>{statuses.map(value => <option key={value}>{value}</option>)}</select></label><SubmitButton className="outline-button">Save status</SubmitButton></form></article>)}{!data?.length && <p className="portal-intro">No submissions match these filters.</p>}<nav className="pagination" aria-label="Submission pages">{page > 1 && <Link className="text-link" href={pageLink(page - 1)}>Previous page</Link>}{page * 25 < (count ?? 0) && <Link className="text-link" href={pageLink(page + 1)}>Next page</Link>}</nav></>}
-  </main><footer><p>Private admin area. Only explicitly authorized administrators can manage submissions.</p></footer></div>;
+  <WebsiteInbox cursor={params.intake_cursor} /></main><footer><p>Private admin area. Only explicitly authorized administrators can manage submissions.</p></footer></div>;
 }

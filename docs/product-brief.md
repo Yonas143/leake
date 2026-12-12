@@ -32,7 +32,7 @@ The supplied sketch and [user-flow documentation](user-flow.md) guide the animat
 
 ## What exists today
 
-The public website, animated walkthrough, explainable matching demo with fictional offers, documentation, repository, and GitHub contribution forms are available. Account pages and a role-protected admin implementation are deployed, but the intended remote Supabase tables and admin authorization have not been completed or verified. Do not describe private submission persistence as operational until the setup and live checks in [Supabase setup](supabase-setup.md) pass.
+The public website, animated walkthrough, explainable matching demo with fictional offers, documentation, repository, and GitHub contribution forms are available. Direct waitlist, team, and partner forms also save interest privately without an account, using a separate Vercel store. Account pages and a role-protected admin implementation are deployed, but the intended remote Supabase tables and admin authorization have not been completed or verified. Do not describe private submission persistence as operational until the setup and live checks in [Supabase setup](supabase-setup.md) pass.
 
 Public GitHub issues are distinct from private Leake submissions. Existing issues are not automatically imported into the database. The matching score measures selected-need coverage only; it does not assess trust, quality, or investment suitability.
 

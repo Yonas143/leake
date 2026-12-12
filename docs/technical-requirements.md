@@ -12,6 +12,7 @@ Updated 13 December 2026. This document maps the current repository to the servi
 | Styling and animation | CSS, SVG, browser JavaScript | Dark/green visual system, moving connection particles, animated user-flow walkthrough, playback controls, and reduced-motion behavior. | Implemented; no animation framework is required. |
 | Hosting | Vercel | Builds and serves the Next.js application, including server-side routes. | Production: https://leake.vercel.app/. |
 | Deployment integration | Vercel for GitHub | Builds previews for branches/PRs and deploys `main` to production. | Connected to `Yonas143/leake`. |
+| Interest forms | Next.js server route + private Vercel Blob | Saves waitlist, team, and partner interest without signing in. | Implemented; separate from Supabase account storage. |
 | Authentication | Supabase Auth | Email/password registration, sign-in, sign-out, and session validation. | Account code deployed; live signup flow and project configuration remain unverified. Google, GitHub, and Fayda sign-in are planned. |
 | Supabase connection | `@supabase/supabase-js` 2.120.0 | Calls Auth and the database Data API. | Installed and configured with the supplied project URL and publishable key. |
 | Session handling | `@supabase/ssr` 0.12.7 | Cookie-based server/browser clients; `proxy.ts` refreshes sessions on account, admin, and auth routes. | Implemented; proxy calls `auth.getUser()` and propagates refreshed cookies. |
@@ -49,10 +50,13 @@ The website-to-Supabase paths above describe the implemented architecture. The i
 | Code, migrations, and product documentation | GitHub | Versioned source; not a backup of live user data. |
 | Public issues, feature requests, waitlist/team/partner forms | GitHub Issues | Public submissions require a GitHub account. |
 | Authentication accounts and sessions | Supabase Auth | Leake does not store plaintext passwords in application tables. |
-| Private waitlist, team, partnership, feature, and issue submissions | `public.leake_submissions` in Supabase PostgreSQL | Intended columns: `id`, `user_id`, `kind`, `title`, `message`, `status`, `created_at`. Requires remote migration. |
+| No-sign-in waitlist/team/partner submissions | Private Vercel Blob store | Validated fields saved through `/api/join`; no public read API. |
+| Authenticated private member submissions | `public.leake_submissions` in Supabase PostgreSQL | Intended columns: `id`, `user_id`, `kind`, `title`, `message`, `status`, `created_at`. Requires remote migration. |
 | Authorized admin membership | `public.leake_admins` in Supabase PostgreSQL | Admins are explicitly allowlisted by user UUID. Signup never grants admin access automatically. |
 | Website deployments and assets | Vercel | Built from the repository. |
 | Example matching selections | Visitor browser memory | Fictional demo data; selections are not persisted. |
+
+The direct interest forms do not require Supabase Auth, Clerk, or email confirmation. Existing private member-account storage remains a separate setup-dependent workflow.
 
 ## Main application paths
 
@@ -60,6 +64,8 @@ The website-to-Supabase paths above describe the implemented architecture. The i
 | --- | --- |
 | `/` | Landing page, matching demo, animated journey, product timeline, and community links. |
 | `/why-leake` | Purpose, pain points, feature status, illustrative scenarios, and alternatives. |
+| `/join/waitlist`, `/join/team`, `/join/partner` | Direct forms without an account. |
+| `/api/join` | Validates and privately stores anonymous interest submissions; write-only to public callers. |
 | `/account` | Registration/sign-in, submission creation, and a member's saved entries once database setup is complete. |
 | `/admin` | Authorized admin inbox, filters, pagination, and status changes once database/admin setup is complete. |
 | `/auth/callback` | Exchanges a confirmation callback code for a session when the configured Auth flow supplies one. |
@@ -68,6 +74,8 @@ The website-to-Supabase paths above describe the implemented architecture. The i
 | `src/match.js` | Explainable need-coverage ranking; no AI model calls. |
 | `site/` | Landing-page HTML, CSS, SVG, and browser animation code. |
 | `scripts/prepare-web.js` | Prepares landing content and public assets for Next.js. |
+
+The private Vercel store uses server-only Blob credentials provisioned when it is connected to the project. Never expose these as `NEXT_PUBLIC_` values.
 
 ## Required environment configuration
 
