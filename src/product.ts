@@ -1,0 +1,13 @@
+export const productFeatures = [
+  { name: 'Explainable matching', status: 'Available as a demo', description: 'Try need coverage with fictional profiles. See which selected needs each example offer covers.' },
+  { name: 'Public contribution paths', status: 'Available', description: 'GitHub forms collect waitlist, team, partnership, bug, and feature interest in public issues.' },
+  { name: 'Accounts & private submissions', status: 'Setup required', description: 'Account pages and admin code are deployed. Remote database setup, owner authorization, and live end-to-end verification remain incomplete.' },
+  { name: 'Startup & contributor profiles', status: 'Planned', description: 'Show services, screenshots, sector, needs, resources, and the people behind the work.' },
+  { name: 'In-kind offers', status: 'Planned', description: 'Describe resources, quantities, availability, location, and proposed terms without assuming that every offer involves equity.' },
+  { name: 'Consent-based introductions', status: 'Planned', description: 'Let both sides choose to connect, review profiles, and move to a direct conversation.' },
+] as const;
+export const perspectives = [
+  { id: 'founder', label: 'For a founder', pain: 'A useful idea can stall without the right resources.', detail: 'Finding support can mean repeating the same story across chats, introductions, and disconnected profiles.', need: 'A startup needs a workspace.', resource: 'A contributor has space to offer.', outcome: 'They explore a useful introduction.', response: 'Make needs visible alongside the product, sector, stage, and context that help someone decide whether they can help.' },
+  { id: 'contributor', label: 'For a contributor', pain: 'Useful resources can be hard to put to work.', detail: 'Equipment, expertise, services, or space may be available, while the people who need them cannot discover the offer.', need: 'A founder needs product design.', resource: 'A designer can contribute time.', outcome: 'They discuss scope and availability.', response: 'Describe what is available, who it could help, and the practical limits. Treat in-kind support as a first-class contribution.' },
+  { id: 'partner', label: 'For an ecosystem partner', pain: 'An introduction needs more than a name.', detail: 'A relevant contact still needs clear project information, evidence of work, and a shared reason to talk.', need: 'A team needs sector expertise.', resource: 'A partner knows a relevant mentor.', outcome: 'Both sides decide whether to connect.', response: 'Bring project evidence, people, and needs into a clear profile so an introduction starts with context.' },
+] as const;

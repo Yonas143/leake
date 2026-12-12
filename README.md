@@ -35,6 +35,10 @@ The visual direction is inspired by [Ethiack](https://ethiack.com/), with origin
 
 Leake has a matching demo and public contribution forms. The Supabase implementation adds authentication and private submissions once the project owner completes the database and Auth setup. Full startup/investor profiles and introductions remain planned.
 
+## Product documentation
+
+Read the [product brief](docs/product-brief.md), [pain points](docs/pain-points.md), [feature roadmap](docs/feature-roadmap.md), and [illustrative case studies and alternatives](docs/case-studies.md). The public [Why Leake page](https://leake.vercel.app/why-leake) explains the purpose and work ahead.
+
 ## Product roadmap
 
 - Registration and startup, investor, and contributor profiles.
