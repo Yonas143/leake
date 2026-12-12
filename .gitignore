@@ -9,3 +9,4 @@ dist/
 public/
 src/landing.generated.ts
 *.tsbuildinfo
+supabase/.temp/
