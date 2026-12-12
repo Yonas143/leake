@@ -4,9 +4,9 @@ Open-source matchmaking for startups, investors, and in-kind contributors.
 
 Leake connects startup needs with capital, equipment, workspace, software development, professional services, and mentorship.
 
-[Join the waitlist](https://github.com/Yonas143/leake/issues/new?template=waitlist.yml) · [Join the team](https://github.com/Yonas143/leake/issues/new?template=join-team.yml)
+[Join the waitlist](https://leake.vercel.app/join/waitlist) · [Join the team](https://leake.vercel.app/join/team)
 
-Both forms use public GitHub issues and require a GitHub account. Share public handles only. Waitlist entries record interest; team submissions do not promise employment, compensation, equity, or access. Follow your issue for replies and updates.
+These are simple private forms: no account or sign-in required. See [public form setup and storage](docs/public-forms.md). Public GitHub forms remain available for people who prefer issues.
 
 ## Website and database integration
 
@@ -27,7 +27,7 @@ npm run build
 
 See [Supabase setup and admin access](docs/supabase-setup.md) before enabling private submissions. Applying the migration, configuring Auth redirect URLs, and granting your admin account are required. Source code alone does not prove the remote database is configured.
 
-Vercel uses the tracked `vercel.json`. No service-role key is used by the app. Public GitHub forms continue to be available as an alternative and existing issues are not automatically imported.
+Vercel uses the tracked `vercel.json`. No Supabase service-role key is used by the app. The direct interest forms use a private Vercel Blob store, separate from the setup-dependent Supabase account workflow. Public GitHub forms continue to be available as an alternative and existing issues are not automatically imported.
 
 The visual direction is inspired by [Ethiack](https://ethiack.com/), with original Leake content and graphics. No Ethiack source code, brand assets, or claims are included.
 

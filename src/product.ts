@@ -1,6 +1,6 @@
 export const productFeatures = [
   { name: 'Explainable matching', status: 'Available as a demo', description: 'Try need coverage with fictional profiles. See which selected needs each example offer covers.' },
-  { name: 'Public contribution paths', status: 'Available', description: 'GitHub forms collect waitlist, team, partnership, bug, and feature interest in public issues.' },
+  { name: 'Simple interest forms', status: 'Available', description: 'Join the waitlist, offer to help the team, or explore a partnership through a private form. No account required. Bugs, features, and code contributions can still use GitHub.' },
   { name: 'Accounts & private submissions', status: 'Setup required', description: 'Account pages and admin code are deployed. Remote database setup, owner authorization, and live end-to-end verification remain incomplete.' },
   { name: 'Startup & contributor profiles', status: 'Planned', description: 'Show services, screenshots, sector, needs, resources, and the people behind the work.' },
   { name: 'In-kind offers', status: 'Planned', description: 'Describe resources, quantities, availability, location, and proposed terms without assuming that every offer involves equity.' },
