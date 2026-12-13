@@ -54,7 +54,7 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
         <h1 className="portal-title">{t(profile ? 'Your profile.' : 'What brings you here?')}</h1>
         <p className="portal-intro">
           {t(
-            'Your profile is visible to signed-in members. Your email and phone are shared only with the other side of an introduction you both accept.',
+            'Your profile is visible to signed-in members. Your contact email is shared only with the other party after you both accept. Your phone number stays private.',
           )}
         </p>
         {params.notice && (

@@ -17,8 +17,8 @@ const amharic = {
   Profile: 'መገለጫ',
   'Your profile.': 'የእርስዎ መገለጫ',
   'What brings you here?': 'ለምን ዓላማ መጡ?',
-  'Your profile is visible to signed-in members. Your email and phone are shared only with the other side of an introduction you both accept.':
-    'ወደ መለያቸው የገቡ አባላት መገለጫዎን ማየት ይችላሉ። ኢሜይልዎና ስልክ ቁጥርዎ የሚሰጡት ለሚተዋወቁት ወገን ብቻ ሲሆን ይህም ሁለታችሁም ከተስማማችሁ በኋላ ነው።',
+  'Your profile is visible to signed-in members. Your contact email is shared only with the other party after you both accept. Your phone number stays private.':
+    'ወደ መለያቸው የገቡ አባላት መገለጫዎን ማየት ይችላሉ። የመገናኛ ኢሜይልዎ ለሌላኛው ወገን የሚሰጠው ሁለታችሁም ከተስማማችሁ በኋላ ብቻ ነው። የስልክ ቁጥርዎ በግል ይጠበቃል።',
   'Choose a path': 'የሚመለከትዎን ይምረጡ',
   'I’m a startup': 'ጀማሪ ድርጅት አለኝ',
   'Show what you’re building and ask for workspace, lab time or expert hours.':
