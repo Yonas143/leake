@@ -1,40 +1,24 @@
-# Issue resolution status
+# Leake pilot release and remaining work
 
-Updated 13 December 2026. Changes in this branch are proposals awaiting review; nothing has been merged or applied to production.
+13 December 2026
 
-## Coordinator controls
+The [pull requests](https://github.com/Yonas143/leake/pulls?q=is%3Apr+is%3Amerged) record which changes reached the application. The database migrations and live acceptance checks are tracked separately in [#7](https://github.com/Yonas143/leake/issues/7) and [#9](https://github.com/Yonas143/leake/issues/9).
 
-Issues #10 and #11: request review and reasoned closure, self-assignment, provider-safe slot proposals, private notes, offer verification/pause/archive. Server actions check the verified user and operator RPC. Database permissions and RLS remain authoritative. The new proposal trigger rejects unreviewed requests, unverified/unpublished offers, category mismatches, expired/closed/full slots and self-introductions. Material provider edits clear verification.
+| Change | Issues | What to check |
+| --- | --- | --- |
+| [#39](https://github.com/Yonas143/leake/pull/39) | #10, #11, #24 | Coordinators review, assign and close requests, propose eligible slots and moderate offers. Account and admin pages handle missing configuration. Public forms work without sign-in. |
+| [#40](https://github.com/Yonas143/leake/pull/40) | #22 | Reports stay private to coordinators. Blocking stops further proposals between the two members. Each founder can have three open requests. |
+| [#41](https://github.com/Yonas143/leake/pull/41) | #13–#16, #26 | Check the cohort dates, baseline, holiday calendar, expiry threshold and time valuation with the host. Sponsor exports contain aggregate figures only. |
+| [#42](https://github.com/Yonas143/leake/pull/42) | #19, #20, #21 | Check credit terms and private progress tracking. Confirm closed requests withdraw introductions and paused offers require fresh verification. Fayda integration is deferred. The data policy is a draft. |
 
-Issue #24: missing either Supabase public environment variable shows an accounts-unavailable page for account/admin, skips session refresh, and gives action redirects. Public forms remain available.
+## Before inviting founders
 
-Validation: synthetic PGlite users exercise migrations and permission denials. These are local database checks, not hosted acceptance evidence.
+- **Database and access** (#7, #9). Connect the Leake Supabase project. Check migration history and apply missing migrations in order. Add a verified coordinator, run the security advisors and test the [pilot plan](../pilot-plan.md) with two unrelated founders, a provider and a non-admin coordinator. Verify that the coordinator sees live data. Automated PostgreSQL tests use synthetic accounts in an isolated database.
+- **Authentication** (#8). Configure Google and GitHub sign-in and test successful, cancelled and failed callbacks, linking and onboarding.
+- **Retention** (#20). Agree on [retention and partner sharing](../pilot-data-policy.md) with the host and test the manual deletion procedure using synthetic records. A submitted request does not delete an account.
 
-## External acceptance gates
+## Remaining product and content work
 
-- #7, #9: the target project `sunhvtmloqnuubtjvshh` was absent from all four connected Supabase accounts on this date. An owner must connect that project before migrations, coordinator allowlisting, security advisors and the hosted multi-user acceptance checks can be completed. Never invite a cohort based on local checks alone.
-- #8: Google/GitHub provider credentials and console access are required for successful/cancelled/failed live OAuth checks.
-- #12: requires an owned transactional-email account, sender domain verification and delivery tests; no delivery is claimed.
-- #20: retention and partner sharing require the operator's agreement before enrolling a cohort. A written draft alone does not constitute partner agreement.
-- #23, #34: independent fluent Amharic review required; #34 also depends on legal review.
-- #29: ten real founder stories need permission and real submissions. Do not invent founders or contact people without authorization.
-- #30, #31, #36: licensed/local expert review of registration, diaspora, Mesob and tax claims remains required. Keep uncertain guide statements qualified.
-- #32: requires actual dated, anonymised registration reports. No fee or timing data has been fabricated.
-
-## Additional work prepared in follow-up PRs
-
-#22: private reporting, blocking and open-request limits. #13–#16: weekly costs, expiry, cohort settings/baseline and aggregate export. #26: holiday-aware metrics. #33: a contributor opened PR #38 for the curation checklist; its changes are left separate for review. #19: sourced Fayda research decision, deferring production integration. #21: explicit credit referral terms and self-reported progress. #20: public draft policy and private deletion-request path; host agreement and a hosted deletion dry run remain blockers.
-
-## Remaining implementation work
-
-#17 safe profile images; #18 consent-based team membership; #25 assisted accessibility review. The external acceptance gates above remain open.
-
-Leave issues open until their acceptance criteria have been met and reviewed. PR closing references take effect only if an authorized maintainer later merges them.
-
-## Review handoff
-
-Prepared, unmerged PRs: #39 (coordinator actions and missing configuration), #40 (safety/reporting), #41 (cohort settings, costs, expiry, export and holidays), #42 (credit referrals, privacy draft, Fayda decision and final state guards). Review them in that dependency order. Contributor PR #38 handles #33 separately; no changes to that PR were made.
-
-Additional state guards revoke introductions when a request closes, prevent founders rewriting closure reasons, and clear verification on paused/archived offers so republishing cannot bypass review. Active-cohort queries are scoped before their row limit and refuse to export live totals at capacity.
-
-Still unimplemented: profile image uploads (#17), consent-based team invitations (#18), transactional notifications (#12), and a complete assisted accessibility pass (#25). Other gates listed above need the actual project owner, host agreement, real founder permissions/data, or qualified independent reviewers. No issues were manually closed and no PR was merged.
+- Transactional notifications and delivery tests (#12), profile images (#17), team invitations (#18) and assisted accessibility review (#25).
+- Amharic translation and independent review (#23, #34). Translate the legal guide after the source text has been checked.
+- Founder stories with permission (#29), local registration, diaspora and tax review (#30, #31, #36), and dated registration cost reports (#32). The curation checklist (#33) is tracked in [PR #38](https://github.com/Yonas143/leake/pull/38).
