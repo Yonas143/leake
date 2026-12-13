@@ -1,3 +1,4 @@
+import ReportIntroduction from '../report-introduction';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import SubmitButton from '../submit-button';
@@ -30,7 +31,7 @@ export default async function FounderRequests({ searchParams }: { searchParams: 
     <header className="portal-header"><a className="wordmark" href="/">leake</a><nav aria-label="Account navigation"><Link href="/account">Your account</Link><Link href="/onboarding">Profile</Link><Link href="/explore">Explore offers</Link></nav></header>
     <main>
       <h1 className="portal-title">Ask for what you need.</h1>
-      <p className="portal-intro">Share one need, when you need it and any constraint. Only you and the pilot coordinators can see it. Don’t include passwords, API keys, bank details or ID documents.</p>
+      <p className="portal-intro">You can keep up to three requests open. Share one need, when you need it and any constraint. Only you and the pilot coordinators can see it. Don’t include passwords, API keys, bank details or ID documents.</p>
       {params.notice && <p role="status" className="portal-notice">{params.notice.slice(0, 300)}</p>}
       {unavailable ? <p role="alert" className="portal-notice">Requests are not available yet. The pilot database still needs to be set up.</p> : <>
         <section className="submission-compose"><h2>New request</h2>
@@ -63,6 +64,7 @@ export default async function FounderRequests({ searchParams }: { searchParams: 
               {contact && <p className="portal-notice">Introduction accepted. Contact {contact.provider_name ?? 'the provider'} at <a href={`mailto:${contact.provider_email}`}>{contact.provider_email}</a> to confirm the details.</p>}
               {booking?.status === 'confirmed' && (booking.founder_confirmed ? <p className="caption">You confirmed you used this resource.</p>
                 : <form action={confirmUse}><input type="hidden" name="id" value={booking.id} /><SubmitButton className="outline-button">I used this resource</SubmitButton></form>)}
+              {(intros.data ?? []).filter(i=>i.request_id===r.id).map(i=><ReportIntroduction key={i.id} id={i.id} returnTo="/requests"/>)}
               {['submitted', 'valid', 'proposed'].includes(r.status) && <form action={withdrawRequest}><input type="hidden" name="id" value={r.id} /><SubmitButton className="outline-button">Withdraw</SubmitButton></form>}
             </article>;
           }) : <p>You haven’t asked for anything yet.</p>}

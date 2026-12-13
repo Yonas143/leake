@@ -1,3 +1,4 @@
+import ReportIntroduction from '../report-introduction';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import SubmitButton from '../submit-button';
@@ -47,6 +48,7 @@ export default async function Provider({ searchParams }: { searchParams: Promise
           {!(intros.data ?? []).some(i => (i.status === 'proposed' && i.provider_consent == null) || i.status === 'accepted') && <p>Nothing is waiting for you.</p>}
         </section>
 
+        <section className="saved-submissions"><h2>Report an introduction</h2>{(intros.data??[]).map(i=><div key={i.id}><p>{i.summary}</p><ReportIntroduction id={i.id} returnTo="/provider"/></div>)}</section>
         <section className="saved-submissions"><h2>Bookings</h2>
           {(bookings.data ?? []).filter(b => b.status === 'confirmed').map(b => <article className="submission-item" key={b.id}>
             <div className="submission-meta"><span>{slotLabel(b.slot_id)}</span><span className="stage">Booked</span></div>
