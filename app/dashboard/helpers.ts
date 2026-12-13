@@ -12,7 +12,7 @@ export function nextStep(request: PilotRow, data: PilotData): string {
   const slot = booking && data.slots.find(s => s.id === booking.slot_id);
   switch (request.status) {
     case 'submitted': return 'Review the request';
-    case 'valid': return data.bookings.some(b => b.request_id === request.id && b.status === 'cancelled') ? 'Offer a replacement slot' : 'Propose an eligible slot';
+    case 'valid': if(data.introductions.some(i=>i.request_id===request.id && i.status==='expired')) return 'Expired: offer one replacement or close with a reason'; return data.bookings.some(b => b.request_id === request.id && b.status === 'cancelled') ? 'Offer a replacement slot' : 'Propose an eligible slot';
     case 'proposed':
       if (!intro) return 'Propose an eligible slot';
       if (intro.provider_consent == null && intro.founder_consent == null) return 'Waiting for both answers';

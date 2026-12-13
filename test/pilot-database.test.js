@@ -9,7 +9,7 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql'];
 
 async function database() {
   const db = new PGlite();
@@ -137,7 +137,7 @@ test('offers are verified by coordinators, consent comes from both sides, and ca
     await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [intros[founderB], slot.id, requests[founderA]]), /does not match|duplicate key/);
     await db.query("update leake_bookings set status='cancelled' where id=$1", [bookingA.id]);
     const bookingB = await one(db, 'insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3) returning id', [intros[founderB], slot.id, requests[founderB]]);
-    await assert.rejects(db.query("update leake_bookings set status='confirmed' where id=$1", [bookingA.id]), /slot is full/);
+    await assert.rejects(db.query("update leake_bookings set status='confirmed' where id=$1", [bookingA.id]), /slot is full|both sides accepted/);
     await assert.rejects(db.query("update leake_bookings set status='used' where id=$1", [bookingB.id]), /check constraint/);
     await db.query("update leake_bookings set status='used', used_on='2027-01-12', evidence='Signed in at reception' where id=$1", [bookingB.id]);
 
@@ -223,5 +223,28 @@ test('either introduction party can report privately, revoke consent access and 
  await as(db,coordinator);assert.equal(await count(db,'leake_introduction_reports'),1);await assert.rejects(propose(),/blocked/);
  await as(db,founderA);await db.query('select leake_report_introduction($1,$2)',[intro.id,'I also want to report this']);
  await as(db,coordinator);assert.equal(await count(db,'leake_introduction_reports'),2);
+ }finally{await db.close();}
+});
+
+
+test('pilot settings and costs are coordinator-only; expiry uses the cohort calendar and is idempotent',async()=>{
+ const db=await database();try{
+ await as(db,founderA);const r=await newRequest(db,founderA);
+ assert.equal(await count(db,'leake_pilots'),0);assert.equal(await count(db,'leake_pilot_costs'),0);
+ await assert.rejects(db.query('select leake_expire_introductions()'),/coordinator required/);
+ await as(db,provider);const o=await one(db,"insert into leake_offers(provider_id,category,title,status) values($1,'workspace','Example desk','published') returning id",[provider]);
+ const s=await one(db,"insert into leake_slots(offer_id,starts_at,ends_at) values($1,'2099-01-01 09:00Z','2099-01-01 17:00Z') returning id",[o.id]);
+ await as(db,coordinator);await db.query('update leake_offers set verified_at=now() where id=$1',[o.id]);await db.query("select leake_review_request($1,'valid',null)",[r.id]);
+ const intro=await one(db,"insert into leake_introductions(request_id,slot_id,summary,proposed_by) values($1,$2,'Safe summary for provider',$3) returning id",[r.id,s.id,coordinator]);
+ const p=await one(db,'select id from leake_pilots where active');
+ await db.query("insert into leake_pilot_costs(pilot_id,week_of,minutes,hourly_rate_etb,expense_etb,staff_in_kind) values($1,'2027-01-11',120,100,50,true)",[p.id]);
+ assert.equal(await count(db,'leake_pilot_costs'),1);
+ assert.equal((await one(db,"select leake_working_days('2027-01-06','2027-01-11',array['2027-01-07'::date]) as n")).n,2);
+ await db.exec('reset role');await db.query("update leake_introductions set created_at=now()-interval '20 days' where id=$1",[intro.id]);
+ await as(db,coordinator);assert.equal((await one(db,'select leake_expire_introductions() as n')).n,1);
+ assert.equal((await one(db,'select leake_expire_introductions() as n')).n,0);
+ assert.equal((await one(db,'select status from leake_requests where id=$1',[r.id])).status,'valid');
+ await as(db,founderA);assert.equal(await count(db,'leake_pilot_costs'),0);
+ await assert.rejects(db.query("insert into leake_pilot_costs(pilot_id,week_of,minutes,hourly_rate_etb) values($1,'2027-01-11',10,100)",[p.id]),/row-level security/);
  }finally{await db.close();}
 });

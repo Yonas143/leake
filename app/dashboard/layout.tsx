@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const view = await loadPilot();
-  const s = summarize(view.data, { now: view.now });
+  const s = summarize(view.data, { now: view.now, pilot: view.pilot, holidays: view.holidays });
   const categories = [...new Set(view.data.offers.filter(o => o.verified_at).map(o => o.category))];
   return <div className="lk-app">
     <aside className="lk-side">

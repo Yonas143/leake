@@ -26,12 +26,13 @@ const DAY = 86_400_000;
 const dateOnly = value => new Date(`${String(value).slice(0, 10)}T00:00:00Z`);
 const isWeekday = date => date.getUTCDay() !== 0 && date.getUTCDay() !== 6;
 
-/** Monday–Friday days elapsed after `from`, up to and including `to`. Same day is 0. Public holidays are not excluded. */
-export function workingDaysBetween(from, to) {
+/** Monday–Friday days elapsed after `from`, up to and including `to`. Same day is 0. Dates in the optional holiday list are excluded. */
+export function workingDaysBetween(from, to, holidays = []) {
+  const excluded = new Set(holidays);
   let start = dateOnly(from), end = dateOnly(to);
   if (end <= start) return 0;
   let days = 0;
-  for (let d = new Date(start.getTime() + DAY); d <= end; d = new Date(d.getTime() + DAY)) if (isWeekday(d)) days++;
+  for (let d = new Date(start.getTime() + DAY); d <= end; d = new Date(d.getTime() + DAY)) if (isWeekday(d) && !excluded.has(d.toISOString().slice(0, 10))) days++;
   return days;
 }
 
@@ -48,9 +49,9 @@ const isOpen = r => !['used', 'closed'].includes(r.status);
 
 /**
  * @param {{requests: any[], bookings: any[], slots: any[], offers: any[], introductions?: any[]}} data
- * @param {{now?: string | Date, pilot?: typeof defaultPilot}} [options]
+ * @param {{now?: string | Date, pilot?: typeof defaultPilot, holidays?: string[]}} [options]
  */
-export function summarize(data, { now = new Date(), pilot = defaultPilot } = {}) {
+export function summarize(data, { now = new Date(), pilot = defaultPilot, holidays = [] } = {}) {
   const { requests = [], bookings = [], slots = [], offers = [] } = data;
   const today = dateOnly(new Date(now).toISOString());
   const start = dateOnly(pilot.startsOn);
@@ -72,10 +73,11 @@ export function summarize(data, { now = new Date(), pilot = defaultPilot } = {})
     if (!prev || b.confirmed_at < prev) firstConfirmation.set(b.request_id, b.confirmed_at);
   }
   const samples = requests.filter(r => r.reviewed_at && firstConfirmation.has(r.id))
-    .map(r => workingDaysBetween(r.reviewed_at, firstConfirmation.get(r.id)));
+    .map(r => workingDaysBetween(r.reviewed_at, firstConfirmation.get(r.id), holidays));
 
   const reasons = Object.fromEntries(closeReasons.map(k => [k, 0]));
   for (const r of requests) if (r.close_reason) reasons[r.close_reason]++;
+  reasons.expired += (data.introductions ?? []).filter(i=>i.status==='expired').length;
   reasons.cancelled += bookings.filter(b => b.status === 'cancelled').length;
 
   const valid = requests.filter(isValid);
@@ -84,7 +86,7 @@ export function summarize(data, { now = new Date(), pilot = defaultPilot } = {})
   const bookedCount = valid.filter(r => firstConfirmation.has(r.id)).length;
 
   const open = requests.filter(isOpen);
-  const stalled = open.filter(r => r.status !== 'booked' && workingDaysBetween(r.updated_at ?? r.created_at, today.toISOString()) > pilot.stalledAfterDays);
+  const stalled = open.filter(r => r.status !== 'booked' && workingDaysBetween(r.updated_at ?? r.created_at, today.toISOString(), holidays) > pilot.stalledAfterDays);
 
   return {
     pilot, day, daysLeft: pilot.days - day,

@@ -51,3 +51,25 @@ export async function moderateOffer(form: FormData) {
   const {error}=await supabase.from('leake_offers').update(changes).eq('id',text(form,'id',36));
   finish(path,error);
 }
+
+export async function savePilot(form:FormData) {
+  const path='/dashboard/settings';const {supabase}=await operator(path);
+  const integer=(key:string)=>Number(text(form,key,12));
+  const holidays=text(form,'holidays',2000).split(/[\s,]+/).filter(Boolean);
+  if(holidays.length>100 || holidays.some(d=>!/^\d{4}-\d{2}-\d{2}$/.test(d))) back(path,'Use at most 100 Gregorian holiday dates in YYYY-MM-DD format.');
+  const {error}=await supabase.from('leake_pilots').update({
+    name:text(form,'name',120),starts_on:text(form,'starts_on',10),days:integer('days'),invited_teams:integer('invited_teams'),
+    target_uses:integer('target_uses'),target_teams:integer('target_teams'),target_median_days:integer('target_median_days'),
+    stalled_after_days:integer('stalled_after_days'),minimum_slots:integer('minimum_slots'),expiry_days:integer('expiry_days'),
+    baseline_days:text(form,'baseline_days',10)?Number(text(form,'baseline_days',10)):null,
+    holidays,calendar_source:text(form,'calendar_source',1000)||null,
+  }).eq('id',text(form,'id',36)).eq('active',true);
+  finish(path,error);
+}
+export async function recordCost(form:FormData) {
+  const path='/dashboard/settings';const {supabase}=await operator(path);
+  const {error}=await supabase.from('leake_pilot_costs').insert({pilot_id:text(form,'id',36),week_of:text(form,'week_of',10),
+    minutes:Number(text(form,'minutes',10)),hourly_rate_etb:Number(text(form,'hourly_rate_etb',20)),expense_etb:Number(text(form,'expense_etb',20)),
+    staff_in_kind:form.get('staff_in_kind')==='on',note:text(form,'note',500)||null});
+  finish(path,error);
+}
