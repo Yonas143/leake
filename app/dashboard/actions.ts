@@ -1,4 +1,5 @@
 'use server';
+import {queueDelivery} from '../../utils/mailer';
 import { revalidatePath } from 'next/cache';
 import { requireUser, back, text } from '../../utils/session';
 
@@ -40,6 +41,7 @@ export async function proposeSlot(form: FormData) {
   const summary=text(form,'summary',1000);
   if(summary.length<10) back(path,'Write a provider-safe summary of at least 10 characters.');
   const {error}=await supabase.from('leake_introductions').insert({request_id:text(form,'id',36),slot_id:text(form,'slot',36),summary,proposed_by:user.id});
+  if (!error) queueDelivery();
   finish(path,error);
 }
 export async function moderateOffer(form: FormData) {
