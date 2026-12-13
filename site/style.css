@@ -36,3 +36,16 @@ svg.resource-icon{width:40px;height:40px;margin-bottom:35px}
 .oauth{margin-bottom:35px}.oauth h2{font-size:22px!important;margin-bottom:14px}.oauth-buttons,.account-next,.intro-answer{display:flex;flex-wrap:wrap;gap:10px}.oauth-buttons button{min-width:120px}.oauth-buttons button:disabled{opacity:.5;cursor:not-allowed}.account-next{margin-block:10px 30px}
 .path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;border:0;padding:0;margin:0 0 10px}.path-grid legend{margin-bottom:12px}.path-card{position:relative;display:flex!important;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.path-card input{position:absolute;opacity:0}.path-card span{color:var(--muted);font-size:14px}.path-card:has(input:checked){border-color:var(--green);background:var(--surface)}.path-card:has(input:focus-visible){outline:2px solid var(--green);outline-offset:3px}
 .onboarding-form fieldset:not(.path-grid){border:0;padding:0;margin:0;display:grid;gap:10px}.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.explore-grid h2{font-size:24px!important;margin-block:10px 4px}.explore-grid ul{padding-left:18px;margin:12px 0}
+/* Keyboard access, long translations and narrow screens. */
+.portal-header nav { flex-wrap: wrap; align-items: baseline; }
+.portal .language-switch { padding: 0; }
+.language-switch button { color: var(--green); background: transparent; padding: 4px 0; border: 0; text-decoration: underline; }
+.portal :is(.portal-intro, .portal-notice, form, nav, .submission-item) { overflow-wrap: anywhere; min-width: 0; }
+.portal :is(fieldset, input, textarea, select, button) { min-width: 0; max-width: 100%; }
+.portal:lang(am) :is(h1,h2,h3) { line-height: 1.3; letter-spacing: normal; }
+.portal .path-card input { width: 1px; height: 1px; padding: 0; }
+.portal .path-card:has(input:checked) strong::before { content: "✓ "; }
+@media (max-width: 760px) {
+  .portal-header { flex-wrap: wrap; }
+  .portal-header nav { align-items: flex-start; }
+}

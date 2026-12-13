@@ -14,6 +14,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const s = summarize(view.data, { now: view.now, pilot: view.pilot, holidays: view.holidays });
   const categories = [...new Set(view.data.offers.filter(o => o.verified_at).map(o => o.category))];
   return <div className="lk-app">
+    <a href="#pilot-content" className="lk-skip">Skip to dashboard content</a>
     <aside className="lk-side">
       <div className="lk-side__brand">
         <Link href="/" className="lk-logo" aria-label="Leake home"><span aria-hidden="true">✳</span> leake</Link>
@@ -42,9 +43,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <div className="lk-viewer"><Avatar name={view.viewer.name} /><span><strong>{view.viewer.name}</strong><small>{view.viewer.detail}</small></span></div>
       </div>
     </aside>
-    <div className="lk-main">
+    <main id="pilot-content" tabIndex={-1} className="lk-main">
       {view.mode === 'demo' && <p className="lk-demo" role="note"><strong>Demo data.</strong> A fictional cohort: no real hub, founder or result. {view.reason ? demoReasonText[view.reason] : ''} {view.reason === 'signed-out' && <Link href="/account">Sign in</Link>}</p>}
       {children}
-    </div>
+    </main>
   </div>;
 }

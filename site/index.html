@@ -104,6 +104,8 @@
   .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3b4366; border-top: 1px solid rgb(0 0 0 / .06); }
   .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e3e9ff; color: #2140c8; font-style: normal; font-size: 13px; font-weight: 500; }
   .d-note__line b { font-weight: 500; color: #0d1430; }
+  #language-switch { color: inherit; padding: 4px 0; font: inherit; cursor: pointer; border: 0; background: transparent; text-decoration: underline; margin-bottom: 12px; }
+  :is(h1,h2,h3,p,a.btn):lang(am) { line-height: 1.35; letter-spacing: normal; overflow-wrap: anywhere; white-space: normal; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
   @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
   @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .d-side { display: none; } .d-row:nth-child(n+2) { display: none; } }
@@ -273,6 +275,7 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
+        <button type="button" id="language-switch" hidden></button>
         <h1 id="hero-h">Open-source resource booking for startup hubs</h1>
         <p class="hero__lead">Founders request the desks, lab benches and expert hours a hub already offers. The hub confirms a slot, and sponsors see every confirmed use.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/join/waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/Yonas143/leake">Read the code</a></div>
@@ -601,7 +604,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Payments and fees</h3><p>Leake holds no money, arranges no investment and takes no fee. Hubs keep their own booking and payment terms.</p></div>
           <div class="faq__item"><h3>Pricing for founders</h3><p>Founders pay nothing during the pilot. Pricing after the pilot is not decided.</p></div>
-          <div class="faq__item"><h3>Request privacy</h3><p>Only the coordinator and the hub you asked see a request. Your contact details reach the provider only after you both accept.</p></div>
+          <div class="faq__item"><h3>Request privacy</h3><p>Only you and the coordinators see your private request. Contact details are shared only after both sides accept.</p></div>
           <div class="faq__item"><h3>Hosting your own copy</h3><p>Any hub can host its own copy. You need a Supabase project and a Node 22 host such as Vercel. The setup guide in the repository lists every step.</p></div>
           <div class="faq__item"><h3>The contributing guide</h3><p>Read the contributing guide, pick an open issue and send a pull request. Design, research and translation count as much as code.</p></div>
         </div>
@@ -748,5 +751,6 @@
     }
   }).catch(() => {});
 </script>
+<!-- language-script -->
 </body>
 </html>

@@ -80,7 +80,7 @@ export default async function Overview() {
 
       <article className="lk-card lk-card--table">
         <header className="lk-card__head"><div><h2>Request pipeline</h2><p>{s.requests.open} open of {s.requests.total}</p></div><Link className="lk-btn" href="/dashboard/requests">All requests</Link></header>
-        <div className="lk-table-wrap">
+        <div className="lk-table-wrap" role="region" aria-label="Recent requests" tabIndex={0}>
           <table className="lk-table">
             <thead><tr><th scope="col">Team</th><th scope="col">Need</th><th scope="col">Stage</th><th scope="col">Next step</th><th scope="col" className="lk-num">Idle</th></tr></thead>
             <tbody>{rows.map(r => <tr key={r.id} className={s.requests.stalledIds.includes(r.id) ? 'is-stalled' : ''}>

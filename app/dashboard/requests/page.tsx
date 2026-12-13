@@ -32,7 +32,7 @@ export default async function Requests({ searchParams }: { searchParams: Promise
     </nav>
     <article className="lk-card lk-card--table">
       <header className="lk-card__head"><div><h2>{rows.length} request{rows.length === 1 ? '' : 's'}</h2><p>{q ? `Matching “${q}”. ` : ''}Stalled requests are marked on the left and listed first.</p></div></header>
-      {rows.length ? <div className="lk-table-wrap"><table className="lk-table">
+      {rows.length ? <div className="lk-table-wrap" role="region" aria-label="Requests" tabIndex={0}><table className="lk-table">
         <thead><tr><th scope="col">Team</th><th scope="col">Need</th><th scope="col">Received</th><th scope="col">Stage</th><th scope="col">Owner</th><th scope="col">Next step</th><th scope="col" className="lk-num">Idle</th></tr></thead>
         <tbody>{rows.map(r => <tr key={r.id} className={s.requests.stalledIds.includes(r.id) ? 'is-stalled' : ''}>
           <td><span className="lk-team"><Avatar name={team(r.founder_id)} />{team(r.founder_id)}</span></td>
