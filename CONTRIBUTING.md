@@ -112,3 +112,5 @@ Fill in the [pull request template](.github/pull_request_template.md): what chan
 Leake is [MIT licensed](LICENSE). By contributing you agree that your contribution is licensed under the same terms, and you confirm you have the right to submit it. Don't submit code, text or images copied from projects whose licence doesn't allow it.
 
 Submitting a form or a pull request doesn't grant repository access or create employment, payment or equity terms. Maintainers can discuss next steps on the issue.
+
+For founder stories and the starter kit, follow the [curation checklist](content/CURATING.md), including permission, sources, privacy and qualified review of legal claims.

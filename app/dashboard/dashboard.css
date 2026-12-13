@@ -184,3 +184,10 @@
   .lk-side, .lk-demo a, .lk-top__actions { display: none; }
   .lk-card, .lk-report dl div { border-color: #ccc; background: #fff; color: #111; }
 }
+@media print {
+  .lk-main { padding: 0; }
+  .lk-card { break-inside: avoid; }
+  .lk-report { display: block; max-width: none; }
+  .lk-report .lk-card { margin-bottom: 12px; }
+  .lk-report dt, .lk-report .lk-caption, .lk-bullets li, .lk-rows, .lk-top p, .lk-demo { color: #222; }
+}

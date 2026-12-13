@@ -6,7 +6,7 @@ import { nextStep, ageInDays, byAttention, categoryLabel } from './helpers';
 
 export default async function Overview() {
   const view = await loadPilot();
-  const s = summarize(view.data, { now: view.now });
+  const s = summarize(view.data, { now: view.now, pilot: view.pilot, holidays: view.holidays });
   const report = view.costs ? sponsorReport(s, view.costs) : null;
   const rows = byAttention(view.data.requests, s.requests.stalledIds).slice(0, 6);
   const team = (id: string) => view.teams[id] ?? 'Founder';

@@ -11,7 +11,7 @@ export default async function Requests({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   const view = await loadPilot();
   const notes = view.mode === 'live' ? (await (await createClient()).from('leake_request_notes').select('id,request_id,body,created_at').order('created_at', {ascending:false}).limit(500)).data ?? [] : [];
-  const s = summarize(view.data, { now: view.now });
+  const s = summarize(view.data, { now: view.now, pilot: view.pilot, holidays: view.holidays });
   const status = requestStatuses.includes(params.status ?? '') ? params.status! : '';
   const q = (params.q ?? '').trim().toLowerCase().slice(0, 80);
   const team = (id: string) => view.teams[id] ?? 'Founder';

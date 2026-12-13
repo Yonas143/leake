@@ -67,3 +67,19 @@ The tests in `test/pilot-database.test.js` follow the brief’s acceptance check
 2. Identify one hub decision-maker and ask for a short conversation about one resource they manage today.
 3. Before recruiting: verify private intake with synthetic data, confirm at least five real slots, define costs and cancellation terms, agree how completed use is reported, and assign an owner to each request.
 4. At day 30: review completed uses, the baseline, staff effort and the hub’s willingness to fund a repeat. Automate only the biggest proven bottleneck.
+
+## Working days and public holidays
+
+`workingDaysBetween(from, to, holidays)` accepts Gregorian `YYYY-MM-DD` dates. `summarize(data, {now, pilot, holidays})` passes the same list to confirmation-time and stalled-request calculations. The start day is excluded, the end day included, weekends excluded and duplicate holidays ignored. Existing callers use an empty list until a pilot-specific calendar is supplied; do not describe those counts as holiday-adjusted.
+
+Before a cohort, the coordinator must confirm the Gregorian holiday dates with the host's published closure calendar and current Ethiopian official holiday announcements. Religious dates may need confirmation. Record the source, year and verification date alongside the pilot's list. Do not reuse a previous year's calendar or silently treat example test dates as an official calendar.
+
+The sponsor report offers a fixed, aggregate-only CSV and browser print/PDF. Live export uses the same coordinator-gated data loader as the page. Signed-out and unconfigured deployments export explicitly labelled fictional demo data; missing live cost records export as “Not recorded,” never zero.
+
+## Cohort settings, expiry and costs
+
+Coordinators use `/dashboard/settings` to confirm dates, targets, baseline, holidays and the unanswered-proposal expiry threshold (initially three working days). The migration seeds a clearly named draft cohort; its numbers are not evidence of a real hub agreement. One cohort is active at a time. Requests retain their cohort ID when a later cohort is activated; active dashboard metrics filter by that ID. Offers remain the shared hub catalogue. An administrator can create a later cohort and switch the active flag transactionally; there is no automatic cohort rollover.
+
+On coordinator dashboard/report loads, the operator-only expiry RPC marks overdue proposals expired and returns requests to reviewed. Expired introductions appear in reasons for non-use, with an explicit replacement next step. The coordinator should offer one replacement, then close with a reason if it cannot be fulfilled. No background schedule or email reminder is claimed. Cancelling a booking withdraws its accepted introduction and frees the request and slot for a new consent-based proposal.
+
+Weekly cost records contain actual minutes, a documented hourly valuation, expenses and an in-kind flag. The report includes contributed staff time in economic cost instead of treating it as free; no records means “Not recorded.” Cost entries are append-only from client sessions. An administrator must investigate/correct mistaken entries before sharing the report. Keep receipts and personal details out of note fields and aggregate exports.

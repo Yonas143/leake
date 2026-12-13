@@ -10,6 +10,7 @@ export default function DashboardNav({ counts }: { counts: { requests: number; o
     { href: '/dashboard/requests', label: 'Requests', icon: 'requests', count: counts.requests },
     { href: '/dashboard/offers', label: 'Offers & slots', icon: 'offers', count: counts.offers },
     { href: '/dashboard/reports', label: 'Safety reports', icon: 'requests' },
+    { href: '/dashboard/settings', label: 'Settings & costs', icon: 'offers' },
     { href: '/dashboard/report', label: 'Sponsor report', icon: 'report' },
   ];
   return <nav className="lk-nav" aria-label="Dashboard">

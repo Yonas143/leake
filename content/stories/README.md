@@ -35,3 +35,5 @@ You can also open a [story issue](https://github.com/Yonas143/leake/issues/new?t
 - Update your story when your stage changes, and change `updated`. Curators may mark a story `Paused` after a year without an update, and remove one on its founders' request.
 
 The [code of conduct](../../CODE_OF_CONDUCT.md) applies to every story and review.
+
+Curators: use the [review checklist](../CURATING.md) before approving a story, update or removal.
