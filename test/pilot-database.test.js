@@ -9,9 +9,9 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql', '20261213171512_credit_referrals.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql', '20261213171512_credit_referrals.sql', '20261213171802_request_closure_guard.sql'];
 
-async function database() {
+async function database(beforeCredit) {
   const db = new PGlite();
   await db.exec(`
     create role anon; create role authenticated;
@@ -23,7 +23,10 @@ async function database() {
     grant execute on all functions in schema auth to authenticated, anon;
     insert into auth.users values ('${founderA}'), ('${founderB}'), ('${provider}'), ('${coordinator}');
   `);
-  for (const file of migrations) await db.exec(await readFile(new URL(`../supabase/migrations/${file}`, import.meta.url), 'utf8'));
+  for (const file of migrations) {
+    if(file==='20261213171512_credit_referrals.sql' && beforeCredit) await beforeCredit(db);
+    await db.exec(await readFile(new URL(`../supabase/migrations/${file}`, import.meta.url), 'utf8'));
+  }
   await db.query('insert into leake_coordinators(user_id) values ($1)', [coordinator]);
   return db;
 }
@@ -67,6 +70,7 @@ test('founders submit, read and correct only their own requests', async () => {
     assert.equal(await count(db, 'leake_request_notes'), 0, 'coordinator notes stay private');
     const withdrawn = await one(db, "update leake_requests set status='closed', close_reason='withdrawn' where id=$1 returning status", [request.id]);
     assert.equal(withdrawn.status, 'closed');
+    await assert.rejects(db.query("update leake_requests set close_reason='invalid' where id=$1",[request.id]),/closure reason/);
     await assert.rejects(db.query('delete from leake_requests where id=$1', [request.id]), /permission denied/);
 
     await db.exec('reset role; set role anon');
@@ -90,6 +94,10 @@ test('offers are verified by coordinators, consent comes from both sides, and ca
 
     await as(db, coordinator);
     await db.query('update leake_offers set verified_at=now() where id=$1', [offer.id]);
+    await db.query("update leake_offers set status='paused' where id=$1",[offer.id]);
+    await as(db,provider);await db.query("update leake_offers set status='published' where id=$1",[offer.id]);
+    assert.equal((await one(db,'select verified_at from leake_offers where id=$1',[offer.id])).verified_at,null,'republishing cannot bypass coordinator pause');
+    await as(db,coordinator);await db.query('update leake_offers set verified_at=now() where id=$1',[offer.id]);
 
     const requests = {};
     for (const [founder, email] of [[founderA, 'a@example.invalid'], [founderB, 'b@example.invalid']]) {
@@ -193,6 +201,10 @@ test('proposals reject unreviewed requests, unverified offers, category mismatch
     await db.query("update leake_offers set category='workspace' where id=$1",[o.id]);
     await db.query("update leake_slots set starts_at='2020-01-01 09:00Z',ends_at='2020-01-01 17:00Z' where id=$1",[slot.id]);
     await assert.rejects(propose(), /eligible verified/);
+    await db.query("update leake_slots set starts_at='2099-01-01 09:00Z',ends_at='2099-01-01 17:00Z' where id=$1",[slot.id]);
+    await propose();
+    await as(db,founderA);await db.query("update leake_requests set status='closed',close_reason='withdrawn' where id=$1",[r.id]);
+    assert.equal((await one(db,'select status from leake_introductions where request_id=$1',[r.id])).status,'withdrawn');
   } finally {await db.close();}
 });
 
@@ -262,5 +274,16 @@ test('credit referral terms are mandatory and reported progress stays private',a
  await as(db,provider);assert.equal(await count(db,'leake_credit_referrals'),0);await db.query("update leake_offers set approved_uses='Testing only' where id=$1",[o.id]);
  assert.equal((await one(db,'select verified_at from leake_offers where id=$1',[o.id])).verified_at,null);
  await as(db,coordinator);assert.equal(await count(db,'leake_credit_referrals'),1);
+ }finally{await db.close();}
+});
+
+
+test('legacy credit offers migrate without invented terms and lose verification',async()=>{
+ const db=await database(async db=>{
+ await db.query("insert into leake_offers(provider_id,category,title,status,verified_at) values($1,'credit_referral','Legacy program','published',now())",[provider]);
+ });
+ try{
+ const o=await one(db,"select verified_at,approved_uses from leake_offers where title='Legacy program'");
+ assert.equal(o.verified_at,null);assert.equal(o.approved_uses,null);
  }finally{await db.close();}
 });

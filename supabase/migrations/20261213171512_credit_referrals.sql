@@ -1,6 +1,8 @@
 alter table public.leake_offers add column credit_expires_on date,
  add column approved_uses text check(char_length(approved_uses)<=1000),
  add column card_required boolean, add column outside_funding_required boolean;
+-- Existing credit listings must have their terms checked before they return to the catalogue.
+update public.leake_offers set verified_at=null where category='credit_referral';
 -- Existing rows need provider updates before re-verification; do not invent their terms.
 alter table public.leake_offers add constraint leake_credit_terms check(category<>'credit_referral' or (
  external_url is not null and eligibility is not null and char_length(btrim(eligibility))>0
@@ -30,5 +32,3 @@ create policy leake_referrals_insert on public.leake_credit_referrals for insert
 create policy leake_referrals_update on public.leake_credit_referrals for update to authenticated using(founder_id=(select auth.uid())) with check(founder_id=(select auth.uid()));
 create trigger leake_referrals_touch before update on public.leake_credit_referrals for each row execute function public.leake_touch();
 revoke all on function public.leake_referral_edit_guard() from public,anon,authenticated;
--- Existing credit listings must have their terms checked before they return to the catalogue.
-update public.leake_offers set verified_at=null where category='credit_referral';
