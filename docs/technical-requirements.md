@@ -68,6 +68,13 @@ The direct interest forms do not require Supabase Auth, Clerk, or email confirma
 | `/api/join` | Validates and privately stores anonymous interest submissions; write-only to public callers. |
 | `/account` | Registration/sign-in, submission creation, and a member's saved entries once database setup is complete. |
 | `/admin` | Authorized admin inbox, filters, pagination, and status changes once database/admin setup is complete. |
+| `/dashboard`, `/dashboard/requests`, `/dashboard/offers`, `/dashboard/report` | Pilot coordinator dashboard. Coordinators and admins see live data; everyone else sees a labelled fictional cohort. |
+| `/onboarding` | Choose a path (startup, provider, company, individual, team) and save a profile and private contact details. |
+| `/requests` | A founder's private requests, introduction answers and use confirmation. |
+| `/provider` | A provider's offers and slots, introduction answers, booking confirmation and recorded outcomes. |
+| `/explore` | Verified, published offers for signed-in members. |
+| `src/pilot.js`, `src/pilot-demo.js` | Pilot metrics and sponsor report arithmetic; the fictional demo cohort. |
+| `supabase/migrations/20261213102024_leake_pilot_core.sql` | Profiles, contacts, coordinators, offers, slots, requests, notes, introductions and bookings, with RLS and capacity locking. |
 | `/auth/callback` | Exchanges a confirmation callback code for a session when the configured Auth flow supplies one. |
 | `app/account/actions.ts` | Server actions for auth and private submission creation. |
 | `app/admin/actions.ts` | Authenticated, allowlisted status updates. |

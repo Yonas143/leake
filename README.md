@@ -39,7 +39,7 @@ Leake has a matching demo and public contribution forms. The Supabase implementa
 
 [Technical requirements and technology stack](docs/technical-requirements.md) maps each framework and service to its role, data, and setup status.
 
-Read the [product brief](docs/product-brief.md), [pain points](docs/pain-points.md), [feature roadmap](docs/feature-roadmap.md), and [illustrative case studies and alternatives](docs/case-studies.md). The public [Why Leake page](https://leake.vercel.app/why-leake) explains the purpose and work ahead.
+Read the [pilot plan](docs/pilot-plan.md), the [product brief](docs/product-brief.md), [pain points](docs/pain-points.md), [feature roadmap](docs/feature-roadmap.md), and [illustrative case studies and alternatives](docs/case-studies.md). The public [Why Leake page](https://leake.vercel.app/why-leake) explains the purpose and work ahead.
 
 ## Product roadmap
 
