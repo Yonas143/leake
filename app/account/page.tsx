@@ -1,3 +1,5 @@
+import AccountsUnavailable from '../accounts-unavailable';
+import { accountsConfigured } from '../../utils/supabase/config';
 import SubmitButton from '../submit-button';
 import Link from 'next/link';
 import { createClient } from '../../utils/supabase/server';
@@ -7,6 +9,7 @@ export const dynamic = 'force-dynamic';
 export default async function Account({ searchParams }: { searchParams: Promise<{ kind?: string; notice?: string }> }) {
   const params = await searchParams;
   const selected = kinds.includes(params.kind as Kind) ? params.kind : 'waitlist';
+  if (!accountsConfigured()) return <AccountsUnavailable />;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const [submissions, admin] = user ? await Promise.all([

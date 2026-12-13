@@ -1,3 +1,5 @@
+import AccountsUnavailable from '../accounts-unavailable';
+import { accountsConfigured } from '../../utils/supabase/config';
 import WebsiteInbox from './website-inbox';
 import SubmitButton from '../submit-button';
 import Link from 'next/link';
@@ -8,6 +10,7 @@ import { changeStatus } from './actions';
 export const dynamic = 'force-dynamic';
 export default async function Admin({ searchParams }: { searchParams: Promise<{ kind?: string; status?: string; q?: string; page?: string; notice?: string; intake_cursor?: string }> }) {
   const params = await searchParams;
+  if (!accountsConfigured()) return <AccountsUnavailable />;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/account?notice=Sign%20in%20with%20your%20admin%20account%20to%20continue.');
