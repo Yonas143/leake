@@ -5,4 +5,4 @@ export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === '/account' && kind && ['waitlist', 'team', 'partner'].includes(kind)) return NextResponse.redirect(new URL(`/join/${kind}`, request.url));
   return updateSession(request);
 }
-export const config = { matcher: ['/account/:path*', '/admin/:path*', '/auth/:path*'] };
+export const config = { matcher: ['/account/:path*', '/admin/:path*', '/auth/:path*', '/dashboard/:path*', '/onboarding/:path*', '/requests/:path*', '/provider/:path*', '/explore/:path*'] };

@@ -47,3 +47,15 @@ export async function submitInterest(form: FormData) {
   revalidatePath('/admin');
   notice('Saved privately. You can see your submission below.');
 }
+/** Google or GitHub sign-in through Supabase Auth. Each provider must be enabled in the Supabase project first. */
+export async function signInWithProvider(form: FormData) {
+  const provider = String(form.get('provider'));
+  if (provider !== 'google' && provider !== 'github') notice('Choose Google or GitHub.');
+  const supabase = await createClient();
+  const origin = (await headers()).get('origin');
+  const allowed = ['https://leake.vercel.app', 'http://localhost:3000', 'http://localhost:4389'];
+  const base = origin && allowed.includes(origin) ? origin : 'https://leake.vercel.app';
+  const { data, error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: `${base}/auth/callback` } });
+  if (error || !data.url) notice(`${provider === 'google' ? 'Google' : 'GitHub'} sign-in isn’t available yet. Use email for now.`);
+  redirect(data.url);
+}
