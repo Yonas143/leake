@@ -9,7 +9,7 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql'];
 
 async function database() {
   const db = new PGlite();
@@ -194,4 +194,34 @@ test('proposals reject unreviewed requests, unverified offers, category mismatch
     await db.query("update leake_slots set starts_at='2020-01-01 09:00Z',ends_at='2020-01-01 17:00Z' where id=$1",[slot.id]);
     await assert.rejects(propose(), /eligible verified/);
   } finally {await db.close();}
+});
+
+
+test('open request limits are database-enforced and withdrawal frees a place',async()=>{
+ const db=await database();try{
+ await as(db,founderA);const r=await newRequest(db,founderA);await newRequest(db,founderA);await newRequest(db,founderA);
+ await assert.rejects(newRequest(db,founderA),/at most three/);
+ await db.query("update leake_requests set status='closed',close_reason='withdrawn' where id=$1",[r.id]);await newRequest(db,founderA);
+ await as(db,founderB);await newRequest(db,founderB);
+ }finally{await db.close();}
+});
+
+test('either introduction party can report privately, revoke consent access and block future proposals',async()=>{
+ const db=await database();try{
+ await as(db,founderA);const r=await newRequest(db,founderA);
+ await as(db,provider);const o=await one(db,"insert into leake_offers(provider_id,category,title,status) values($1,'workspace','Example desk','published') returning id",[provider]);
+ const s=await one(db,"insert into leake_slots(offer_id,starts_at,ends_at) values($1,'2099-01-01 09:00Z','2099-01-01 17:00Z') returning id",[o.id]);
+ await as(db,coordinator);await db.query('update leake_offers set verified_at=now() where id=$1',[o.id]);await db.query("select leake_review_request($1,'valid',null)",[r.id]);
+ const propose=()=>one(db,"insert into leake_introductions(request_id,slot_id,summary,proposed_by) values($1,$2,'Safe summary for provider',$3) returning id",[r.id,s.id,coordinator]);
+ const intro=await propose();
+ await as(db,founderB);await assert.rejects(db.query('select leake_report_introduction($1,$2)',[intro.id,'Unrelated member report']),/party required/);
+ await as(db,provider);await db.query('select leake_report_introduction($1,$2)',[intro.id,'Unwanted repeated contact']);
+ assert.equal(await count(db,'leake_introduction_reports'),0);
+ await as(db,founderA);assert.equal(await count(db,'leake_introduction_reports'),0);
+ assert.equal((await one(db,'select status from leake_requests where id=$1',[r.id])).status,'valid');
+ assert.equal((await db.query('select * from leake_introduction_contacts($1)',[intro.id])).rows.length,0);
+ await as(db,coordinator);assert.equal(await count(db,'leake_introduction_reports'),1);await assert.rejects(propose(),/blocked/);
+ await as(db,founderA);await db.query('select leake_report_introduction($1,$2)',[intro.id,'I also want to report this']);
+ await as(db,coordinator);assert.equal(await count(db,'leake_introduction_reports'),2);
+ }finally{await db.close();}
 });
