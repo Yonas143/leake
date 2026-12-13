@@ -34,6 +34,7 @@ export default function ForYou() {
           <p className="ct-lead">What each team is trying to solve, what they tried first and where they are today, in a few minutes of reading. Every story is a markdown file in the open-source Leake repository.</p>
           <div className="ct-actions">
             <a className="ct-btn" href={`${REPO}/blob/main/content/stories/README.md`}>Add your story</a>
+            <a className="ct-btn ct-btn--ghost" href={`${REPO}/issues/new?template=story.yml`}>Tell a curator your story</a>
             <a className="ct-btn ct-btn--ghost" href="/starter-kit">Read the starter kit</a>
           </div>
         </div>
