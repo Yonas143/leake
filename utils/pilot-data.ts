@@ -1,0 +1,65 @@
+import 'server-only';
+import { cache } from 'react';
+import { createClient } from './supabase/server';
+import { demoData, demoNow, demoTeams, demoCosts } from '../src/pilot-demo.js';
+
+export type PilotRow = Record<string, any>;
+export type PilotData = { requests: PilotRow[]; bookings: PilotRow[]; slots: PilotRow[]; offers: PilotRow[]; introductions: PilotRow[] };
+export type PilotView = {
+  mode: 'demo' | 'live';
+  /** Why demo data is shown, for the banner. */
+  reason?: 'not-configured' | 'signed-out' | 'not-coordinator' | 'unavailable';
+  viewer: { name: string; detail: string };
+  data: PilotData;
+  teams: Record<string, string>;
+  now: string;
+  costs: { coordinatorHours: number; hourlyRateEtb: number; otherCostsEtb: number } | null;
+};
+
+const demo = (reason: PilotView['reason'], viewer = { name: 'Demo mode', detail: 'Fictional cohort' }): PilotView =>
+  ({ mode: 'demo', reason, viewer, data: demoData as PilotData, teams: demoTeams, now: demoNow, costs: demoCosts });
+
+/** Live pilot data for coordinators and admins; everyone else sees the fictional cohort, clearly labelled. */
+export const loadPilot = cache(async (): Promise<PilotView> => {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) return demo('not-configured');
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return demo('signed-out');
+    const { data: operator, error } = await supabase.rpc('leake_is_operator');
+    if (error) return demo('unavailable', { name: user.email ?? 'Signed in', detail: 'Pilot tables unavailable' });
+    if (!operator) return demo('not-coordinator', { name: user.email ?? 'Signed in', detail: 'Not a coordinator' });
+    const [requests, bookings, slots, offers, introductions, profiles] = await Promise.all([
+      supabase.from('leake_requests').select('id,founder_id,category,need,needed_by,status,close_reason,owner_id,reviewed_at,created_at,updated_at').order('created_at', { ascending: false }).limit(500),
+      supabase.from('leake_bookings').select('id,request_id,slot_id,status,confirmed_at,used_on,founder_confirmed').limit(1000),
+      supabase.from('leake_slots').select('id,offer_id,starts_at,ends_at,capacity,status').limit(1000),
+      supabase.from('leake_offers').select('id,provider_id,category,title,location,cancellation_terms,status,verified_at').limit(500),
+      supabase.from('leake_introductions').select('id,request_id,slot_id,status,founder_consent,provider_consent,created_at').limit(1000),
+      supabase.from('leake_profiles').select('user_id,display_name,organisation').limit(1000),
+    ]);
+    const failed = [requests, bookings, slots, offers, introductions, profiles].find(r => r.error);
+    if (failed) return demo('unavailable', { name: user.email ?? 'Signed in', detail: 'Pilot tables unavailable' });
+    const teams = Object.fromEntries((profiles.data ?? []).map(p => [p.user_id, p.organisation || p.display_name]));
+    const owner = (id: string | null) => (id && teams[id]) || (id ? 'Coordinator' : 'Unassigned');
+    return {
+      mode: 'live',
+      viewer: { name: teams[user.id] ?? user.email ?? 'Coordinator', detail: 'Coordinator' },
+      data: {
+        requests: (requests.data ?? []).map(r => ({ ...r, owner: owner(r.owner_id) })),
+        bookings: bookings.data ?? [], slots: slots.data ?? [], introductions: introductions.data ?? [],
+        offers: (offers.data ?? []).map(o => ({ ...o, provider: teams[o.provider_id] ?? 'Provider' })),
+      },
+      teams, now: new Date().toISOString(),
+      costs: null, // Coordinator time isn't recorded in the app yet; see the cost-tracking issue.
+    };
+  } catch {
+    return demo('unavailable');
+  }
+});
+
+export const demoReasonText: Record<NonNullable<PilotView['reason']>, string> = {
+  'not-configured': 'Supabase isn’t configured for this deployment.',
+  'signed-out': 'Sign in with a coordinator account to see live pilot data.',
+  'not-coordinator': 'This account isn’t a pilot coordinator.',
+  unavailable: 'The pilot tables aren’t available yet. Apply the pilot migration first.',
+};
