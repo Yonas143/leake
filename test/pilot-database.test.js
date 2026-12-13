@@ -9,14 +9,14 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql', '20261213171512_credit_referrals.sql', '20261213171802_request_closure_guard.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql', '20261213171512_credit_referrals.sql', '20261213171802_request_closure_guard.sql', '20261213173557_leake_members.sql', '20261213173837_leake_notifications.sql'];
 
 async function database(beforeCredit) {
   const db = new PGlite();
   await db.exec(`
-    create role anon; create role authenticated;
+    create role anon; create role authenticated; create role service_role;
     create schema auth;
-    create table auth.users(id uuid primary key);
+    create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
     grant usage on schema auth to authenticated, anon;
@@ -286,4 +286,85 @@ test('legacy credit offers migrate without invented terms and lose verification'
  const o=await one(db,"select verified_at,approved_uses from leake_offers where title='Legacy program'");
  assert.equal(o.verified_at,null);assert.equal(o.approved_uses,null);
  }finally{await db.close();}
+});
+
+test('invitations require verified ownership and explicit consent, members can leave and owners revoke', async t=>{
+ const db=await database(); t.after(()=>db.close());
+ for(const [id,email] of [[founderA,'owner@example.invalid'],[founderB,'join@example.invalid'],[provider,'third@example.invalid']])
+   await db.query('update auth.users set email=$2,email_confirmed_at=now() where id=$1',[id,email]);
+ await as(db,founderA);
+ await db.query("insert into leake_profiles(user_id,kind,display_name) values($1,'team','Owner')",[founderA]);
+ const team=await one(db,"insert into leake_teams(name) values('Test team') returning id");
+ const invite=()=>one(db,"insert into leake_team_invites(team_id,email) values($1,'join@example.invalid') returning id",[team.id]);
+ const answer=(id,d)=>db.query('select leake_answer_invite($1,$2)',[id,d]);
+ const first=await invite();
+ await as(db,provider);
+ await db.query("insert into leake_contacts(user_id,email) values($1,'join@example.invalid')",[provider]);
+ assert.equal(await count(db,'leake_team_invites'),0);
+ await assert.rejects(answer(first.id,'accept'),/unavailable/);
+ await assert.rejects(db.query('insert into leake_team_members values($1,$2)',[team.id,provider]),/permission denied/);
+ await assert.rejects(db.query("insert into leake_team_invites(team_id,email) values($1,'another@example.invalid')",[team.id]),/row-level security/);
+ await as(db,founderB); await answer(first.id,'decline');
+ assert.equal(await count(db,'leake_team_members'),0);
+ await as(db,founderA); const next=await invite();
+ await as(db,founderB); await answer(next.id,'accept');
+ await assert.rejects(answer(next.id,'accept'),/unavailable/);
+ await as(db,provider); await db.exec('delete from leake_team_members');
+ assert.equal(await count(db,'leake_team_members'),1);
+ await as(db,founderB); await db.exec('delete from leake_team_members');
+ assert.equal(await count(db,'leake_team_members'),0);
+ await as(db,founderA);const revoked=await invite();await answer(revoked.id,'revoke');
+ await as(db,founderB);await assert.rejects(answer(revoked.id,'accept'),/unavailable/);
+});
+
+test('portfolio stays private until moderation and can be removed by its owner',async t=>{
+ const db=await database();t.after(()=>db.close());
+ await as(db,founderA);
+ await db.query("insert into leake_profiles(user_id,kind,display_name) values($1,'startup','Test')",[founderA]);
+ const item=await one(db,"insert into leake_portfolio(id,kind,caption) values(gen_random_uuid(),'screenshot','Test work') returning id");
+ await db.exec('update leake_portfolio set approved=true');
+ await as(db,founderB); assert.equal(await count(db,'leake_portfolio'),0);
+ await as(db,coordinator);await db.exec('update leake_portfolio set approved=true');
+ await as(db,founderB);assert.equal(await count(db,'leake_portfolio'),1);
+ assert.equal((await one(db,'select leake_remove_work($1) as removed',[item.id])).removed,false);
+ await as(db,founderA);await db.query('select leake_remove_work($1)',[item.id]);
+ assert.equal(await count(db,'leake_portfolio'),0);
+});
+
+test('outbox checks consent again, leases once, and skips withdrawn or cancelled work',async t=>{
+ const db=await database();t.after(()=>db.close());
+ await db.exec("update auth.users set email=id::text||'@example.invalid',email_confirmed_at=now()");
+ const claim=async()=>{
+   await db.exec('reset role; set role service_role');
+   return (await db.query('select * from leake_claim_mail()')).rows;
+ };
+ await as(db,founderA);
+ const r=await newRequest(db,founderA);
+ await db.query("insert into leake_contacts(user_id,email) values($1,'contact@example.invalid')",[founderA]);
+ await assert.rejects(db.query('select * from leake_claim_mail()'),/permission denied/);
+ await as(db,provider);
+ const o=await one(db,"insert into leake_offers(provider_id,category,title,status) values($1,'workspace','Test desk','published') returning id",[provider]);
+ const slot=await one(db,"insert into leake_slots(offer_id,starts_at,ends_at) values($1,now()+interval '1 day',now()+interval '2 days') returning id",[o.id]);
+ await as(db,coordinator);
+ await db.query('update leake_offers set verified_at=now() where id=$1',[o.id]);
+ await db.query("select leake_review_request($1,'valid',null)",[r.id]);
+ const propose=()=>one(db,"insert into leake_introductions(request_id,slot_id,summary,proposed_by) values($1,$2,'This summary stays private',$3) returning id",[r.id,slot.id,coordinator]);
+ const intro=await propose();
+ const jobs=await claim();
+ assert.equal(jobs.length,2);assert.ok(jobs.every(j=>j.contact==null));
+ assert.equal((await claim()).length,0);
+ for(const j of jobs)await db.query('select leake_finish_mail($1,$2)',[j.job,j.token]);
+ await as(db,founderA);await db.query('update leake_introductions set founder_consent=true');
+ assert.equal((await claim()).length,0);
+ await as(db,provider);await db.query('update leake_introductions set provider_consent=true');
+ const accepted=await claim();
+ assert.equal(accepted.length,2);assert.equal(accepted.find(j=>j.audience==='provider').contact,'contact@example.invalid');
+ await as(db,provider);
+ await db.query('insert into leake_bookings(introduction_id,request_id,slot_id) values($1,$2,$3)',[intro.id,r.id,slot.id]);
+ await db.query("update leake_bookings set status='cancelled'");
+ await db.exec("reset role; update leake_private.outbox set due_at=now()");
+ assert.deepEqual(await claim(),[]);
+ await as(db,coordinator);await propose();
+ await as(db,provider);await db.query("update leake_introductions set provider_consent=false where status='proposed'");
+ const declined=await claim();assert.equal(declined.length,2);assert.ok(declined.every(j=>j.event_type==='declined'&&!j.contact));
 });

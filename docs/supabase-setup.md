@@ -5,7 +5,7 @@ The app uses `@supabase/supabase-js` and `@supabase/ssr` with Next.js. `proxy.ts
 ## Project configuration
 
 1. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` and the Vercel environment. Never add a service-role key to browser configuration.
-2. As the project owner, inspect existing tables and apply `supabase/migrations/20261212225238_leake_private_submissions.sql` through a connected Supabase administration tool, CLI migration workflow, or the SQL Editor. This creates only `leake_admins` and `leake_submissions`, with explicit grants and RLS.
+2. Follow [the member services runbook](member-services.md) to reconcile the existing schema and migration history, apply missing files in order, then test roles and private access.
 3. In Supabase Auth URL Configuration, set Site URL to `https://leake.vercel.app` and allow `https://leake.vercel.app/auth/callback`. For local testing allow `http://localhost:3000/auth/callback`. Add an exact preview callback only when testing that deployment.
 4. Keep email confirmation enabled. Verify production SMTP delivery and provider rate limits before inviting users. The application does not configure a mail provider.
 5. Create your own Leake account at `/account`, confirm the email, and sign in.
@@ -34,7 +34,7 @@ The app has no self-service admin promotion. Only project administrators can cha
 
 Each private submission contains its owner UUID, category, title, details, review status, and creation timestamp. Categories are waitlist, team, partner, feature, and issue. Members see their own entries. Explicitly authorized admins can read all submissions and change only their status. Statuses are new, reviewing, accepted, and closed. Closed acts as an archive; the UI does not delete records.
 
-No existing GitHub issues are imported. Public GitHub forms remain public. Matching-demo selections are examples and are not stored. Startup and investor profiles, attachments, marketing emails, and introduction workflows are outside this implementation.
+No existing GitHub issues are imported. Public GitHub forms remain public. Matching-demo selections are examples and are not stored. See [member services](member-services.md) for profiles, team membership, uploads and transactional email.
 
 ## Verify before production
 

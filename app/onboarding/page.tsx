@@ -44,7 +44,7 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
         </fieldset>
         <label>Contact email<input name="email" type="email" required maxLength={254} defaultValue={contact?.email ?? user.email ?? ''} /></label>
         <label>Phone (optional)<input name="phone" type="tel" maxLength={30} defaultValue={contact?.phone ?? ''} /></label>
-        <p className="caption">Product screenshots, case studies with images, and team invitations are planned. Don’t add ID documents, bank details or API keys anywhere in your profile.</p>
+        <p className="caption">After saving, <Link className="text-link" href="/members">add work and invite teammates</Link>. Don’t add ID documents, bank details or API keys anywhere in your profile.</p>
         <SubmitButton>Save and continue</SubmitButton>
       </form>
     </main>

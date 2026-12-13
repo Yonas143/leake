@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requireUser, back, text } from '../../utils/session';
 
 const kinds = ['startup', 'provider', 'individual', 'team', 'company'] as const;
-const nextPage: Record<string, string> = { startup: '/requests', provider: '/provider', company: '/provider', individual: '/explore', team: '/explore' };
+const nextPage: Record<string, string> = { startup: '/requests', provider: '/provider', company: '/provider', individual: '/explore', team: '/members' };
 
 export async function saveProfile(form: FormData) {
   const { supabase, user } = await requireUser('/onboarding');

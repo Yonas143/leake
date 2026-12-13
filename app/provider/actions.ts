@@ -1,4 +1,5 @@
 'use server';
+import {queueDelivery} from '../../utils/mailer';
 import { revalidatePath } from 'next/cache';
 import { requireUser, back, text } from '../../utils/session';
 import { categories } from '../../src/pilot.js';
@@ -46,6 +47,7 @@ export async function answerIntroduction(form: FormData) {
   const accept = form.get('answer') === 'yes';
   const { error } = await supabase.from('leake_introductions').update({ provider_consent: accept }).eq('id', text(form, 'id', 36));
   if (error) back(page, 'Your answer was not saved. You may already have answered.');
+  queueDelivery();
   done(accept ? 'Accepted. Contact details are shared once the founder also accepts.' : 'Declined. The coordinator will look for another option.');
 }
 

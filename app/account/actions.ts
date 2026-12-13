@@ -1,4 +1,5 @@
 'use server';
+import { providers } from '../../src/oauth.js';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -61,6 +62,8 @@ export async function signInWithProvider(form: FormData) {
   const origin = (await headers()).get('origin');
   const allowed = ['https://leake.vercel.app', 'http://localhost:3000', 'http://localhost:4389'];
   const base = origin && allowed.includes(origin) ? origin : 'https://leake.vercel.app';
+  const available = await providers(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
+  if (!available.includes(provider)) notice('This sign-in option is currently unavailable. Use email for now.');
   const { data, error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: `${base}/auth/callback` } });
   if (error || !data.url) notice(`${provider === 'google' ? 'Google' : 'GitHub'} sign-in isn’t available yet. Use email for now.`);
   redirect(data.url);
