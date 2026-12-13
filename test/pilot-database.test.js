@@ -9,7 +9,7 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql'];
 
 async function database() {
   const db = new PGlite();
@@ -155,4 +155,43 @@ test('offers are verified by coordinators, consent comes from both sides, and ca
     const replacement = await one(db, "insert into leake_introductions(request_id,slot_id,summary,proposed_by) values ($1,$2,'Replacement desk the next day',$3) returning id", [requests[founderA], slot2.id, coordinator]);
     await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [replacement.id, slot2.id, requests[founderA]]), /both sides accepted/);
   } finally { await db.close(); }
+});
+
+
+test('coordinator review RPC denies members and requires a reason before closing', async () => {
+  const db=await database();
+  try {
+    await as(db,founderA);
+    const r=await newRequest(db,founderA);
+    await assert.rejects(db.query("select leake_review_request($1,'valid',null)",[r.id]), /coordinator required/);
+    await as(db,provider);
+    await assert.rejects(db.query("select leake_review_request($1,'valid',null)",[r.id]), /coordinator required/);
+    await as(db,coordinator);
+    await assert.rejects(db.query("select leake_review_request($1,'closed',null)",[r.id]), /close reason required/);
+    await db.query("select leake_review_request($1,'valid',null)",[r.id]);
+    assert.ok((await one(db,'select reviewed_at from leake_requests where id=$1',[r.id])).reviewed_at);
+    await db.query("select leake_review_request($1,'closed','ineligible')",[r.id]);
+    assert.equal((await one(db,'select close_reason from leake_requests where id=$1',[r.id])).close_reason,'ineligible');
+    await assert.rejects(db.query("select leake_review_request($1,'valid',null)",[r.id]), /no longer reviewable/);
+  } finally {await db.close();}
+});
+
+test('proposals reject unreviewed requests, unverified offers, category mismatch and past slots', async () => {
+  const db=await database();
+  try {
+    await as(db,founderA); const r=await newRequest(db,founderA);
+    await as(db,provider);
+    const o=await one(db,"insert into leake_offers(provider_id,category,title,status) values ($1,'workspace','Example desk','published') returning id",[provider]);
+    const slot=await one(db,"insert into leake_slots(offer_id,starts_at,ends_at) values ($1,'2099-01-01 09:00Z','2099-01-01 17:00Z') returning id",[o.id]);
+    await as(db,coordinator);
+    const propose=()=>db.query("insert into leake_introductions(request_id,slot_id,summary,proposed_by) values ($1,$2,'A safe provider summary',$3)",[r.id,slot.id,coordinator]);
+    await assert.rejects(propose(), /review the request/);
+    await db.query("select leake_review_request($1,'valid',null)",[r.id]);
+    await assert.rejects(propose(), /eligible verified/);
+    await db.query("update leake_offers set verified_at=now(),category='mentorship' where id=$1",[o.id]);
+    await assert.rejects(propose(), /eligible verified/);
+    await db.query("update leake_offers set category='workspace' where id=$1",[o.id]);
+    await db.query("update leake_slots set starts_at='2020-01-01 09:00Z',ends_at='2020-01-01 17:00Z' where id=$1",[slot.id]);
+    await assert.rejects(propose(), /eligible verified/);
+  } finally {await db.close();}
 });

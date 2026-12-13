@@ -3,10 +3,12 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createClient } from '../../utils/supabase/server';
+import { accountsConfigured } from '../../utils/supabase/config';
 import { kinds } from '../../utils/submissions';
 
 function notice(message: string): never { redirect(`/account?notice=${encodeURIComponent(message)}`); }
 export async function signIn(form: FormData) {
+  if (!accountsConfigured()) notice('Accounts are not configured on this deployment yet. Public forms do not need an account.');
   const supabase = await createClient();
   const email = String(form.get('email') ?? '').trim();
   const password = String(form.get('password') ?? '');
@@ -15,6 +17,7 @@ export async function signIn(form: FormData) {
   redirect('/account');
 }
 export async function signUp(form: FormData) {
+  if (!accountsConfigured()) notice('Accounts are not configured on this deployment yet. Public forms do not need an account.');
   const supabase = await createClient();
   const email = String(form.get('email') ?? '').trim();
   const password = String(form.get('password') ?? '');
@@ -28,12 +31,14 @@ export async function signUp(form: FormData) {
   notice('Check your email to confirm your account, then return here to sign in.');
 }
 export async function signOut() {
+  if (!accountsConfigured()) notice('Accounts are not configured on this deployment yet. Public forms do not need an account.');
   const supabase = await createClient();
   const { error } = await supabase.auth.signOut();
   if (error) notice('Could not sign out. Please try again.');
   redirect('/account');
 }
 export async function submitInterest(form: FormData) {
+  if (!accountsConfigured()) notice('Accounts are not configured on this deployment yet. Public forms do not need an account.');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) notice('Please sign in before submitting.');
@@ -51,6 +56,7 @@ export async function submitInterest(form: FormData) {
 export async function signInWithProvider(form: FormData) {
   const provider = String(form.get('provider'));
   if (provider !== 'google' && provider !== 'github') notice('Choose Google or GitHub.');
+  if (!accountsConfigured()) notice('Accounts are not configured on this deployment yet. Public forms do not need an account.');
   const supabase = await createClient();
   const origin = (await headers()).get('origin');
   const allowed = ['https://leake.vercel.app', 'http://localhost:3000', 'http://localhost:4389'];

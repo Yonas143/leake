@@ -33,7 +33,7 @@ export const loadPilot = cache(async (): Promise<PilotView> => {
       supabase.from('leake_requests').select('id,founder_id,category,need,needed_by,status,close_reason,owner_id,reviewed_at,created_at,updated_at').order('created_at', { ascending: false }).limit(500),
       supabase.from('leake_bookings').select('id,request_id,slot_id,status,confirmed_at,used_on,founder_confirmed').limit(1000),
       supabase.from('leake_slots').select('id,offer_id,starts_at,ends_at,capacity,status').limit(1000),
-      supabase.from('leake_offers').select('id,provider_id,category,title,location,cancellation_terms,status,verified_at').limit(500),
+      supabase.from('leake_offers').select('id,provider_id,category,title,description,eligibility,accessibility,cost_note,external_url,location,cancellation_terms,status,verified_at').limit(500),
       supabase.from('leake_introductions').select('id,request_id,slot_id,status,founder_consent,provider_consent,created_at').limit(1000),
       supabase.from('leake_profiles').select('user_id,display_name,organisation').limit(1000),
     ]);
