@@ -40,8 +40,9 @@ export default function StarterKit() {
           <div className="ct-actions">
             <a className="ct-btn" href="#local-founders">I live in Ethiopia</a>
             <a className="ct-btn ct-btn--ghost" href="#diaspora-founders">I live abroad</a>
+            <a className="ct-btn ct-btn--ghost" href="/starter-kit/report">Report fees and timing</a>
           </div>
-          <p className="ct-note">This guide is general information, not legal or tax advice. Rules and fees change: check each step with the office it names, and with a licensed Ethiopian lawyer or accountant before you sign or pay. Last reviewed {page.data.reviewed}.</p>
+          <p className="ct-note">This guide is general information, not legal or tax advice. Rules and fees change: check each step with the office it names, and with a licensed Ethiopian lawyer or accountant before you sign or pay. Sources checked {page.data.reviewed}. Independent local professional review is still pending.</p>
         </div>
       </section>
       <div className="ct-wrap ct-doc ct-doc--kit">

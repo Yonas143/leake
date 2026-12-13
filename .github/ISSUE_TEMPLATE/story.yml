@@ -21,6 +21,19 @@ body:
     validations:
       required: true
   - type: input
+    id: city
+    attributes:
+      label: City or region (optional, no street address)
+  - type: input
+    id: sector
+    attributes:
+      label: Sector (optional)
+  - type: dropdown
+    id: location
+    attributes:
+      label: Founder location (optional)
+      options: [Prefer not to say, Ethiopia, Diaspora]
+  - type: input
     id: solving
     attributes:
       label: The problem you solve, in one sentence

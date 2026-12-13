@@ -1,6 +1,7 @@
 ---
 title: Register your startup in Ethiopia
-lead: The steps, the offices and the documents to go from an idea to a registered company, for founders living in Ethiopia and in the diaspora. Every claim links to its source.
+lead: A working checklist for local and diaspora founders. Check the rules for your business form and activity before paying a fee or signing a lease.
+
 reviewed: 13 December 2026
 ---
 
@@ -9,23 +10,13 @@ reviewed: 13 December 2026
 - **Pick your track.** If you live in Ethiopia, follow *Local founders*. If you live abroad, as an Ethiopian citizen or as a foreign national of Ethiopian origin (Yellow Card holder), read *Diaspora founders* as well; most steps are the same.
 - **Write down your activity in one line.** The trade office licenses specific activities, and some activities need a competence certificate or a sector licence first.
 - **Talk to a licensed lawyer or accountant before you sign or pay.** Sources disagree on some points below, and those are marked *Check with a lawyer*.
-- **Start at Mesob.** Many of the offices you need sit in one building; see the next section.
+- **Check your service location.** The federal and city centres may offer different services.
 
 # Use Mesob, the one-stop service centre
 
-Mesob puts federal offices under one roof so you can finish several steps in one visit. The federal centre opened in Addis Ababa on 26 April 2025 with 12 institutions, among them the Ministry of Trade and Regional Integration, the Ministry of Revenues, the Documents Authentication and Registration Service, the Ethiopian Investment Commission, Immigration and Citizenship, National ID, the Ministry of Labour and Skills and the Commercial Bank of Ethiopia ([ENA, April 2025](https://www.ena.et/web/eng/w/eng_6481092)). It has since grown to more than a hundred centres across the regions and a digital service app ([AllAfrica, July 2026](https://allafrica.com/stories/202607090662.html)). Addis Ababa's city government runs its own **Addis Mesob** centres in the sub-cities ([ENA, March 2026](https://www.ena.et/web/eng/w/eng_8541846)).
+The [federal Mesob overview](https://id.gov.et/mesob) lists tax registration, identity documents and investment services among its pilot services. [Addis Mesob](https://www.ena.et/web/eng/w/eng_8541846) is a separate city initiative. The federal overview does not establish which desk is operating at a particular branch today.
 
-| Step | At Mesob | Source |
-| --- | --- | --- |
-| National ID (Fayda) | Yes | [Mesob on id.gov.et](https://id.gov.et/mesob) |
-| Tax registration (TIN) | Yes | [Mesob on id.gov.et](https://id.gov.et/mesob) |
-| Authenticating your lease and other documents | Yes, for leases and sales documents | [AMECO, August 2026](https://www.ameco.et/english/?p=2332) |
-| Investment permit (EIC) | Yes | [AMECO, August 2026](https://www.ameco.et/english/?p=2332) |
-| Ethiopian-origin ID (Yellow Card), passport, work permits | Yes | [AMECO, August 2026](https://www.ameco.et/english/?p=2332) |
-| Name reservation, registration, business licence | Online on [eTrade](https://etrade.gov.et); the trade ministry sits at Mesob, but no source lists these as Mesob services yet | [2merkato](https://www.2merkato.com/news/alerts/8860-ethiopia-over-29-million-business-registration-and-licensing-services-provided-online-in-nine-months) |
-| Pension registration (POESSA) | Not listed: go to POESSA | |
-
-A Mesob official said all services are open to diaspora citizens as well ([AMECO, August 2026](https://www.ameco.et/english/?p=2332)). The service list grows often: check [mesobcenter.et](https://mesobcenter.et/) or ask at the desk before you go. *Check with a lawyer* whether an agent holding your power of attorney can act for you there.
+Before travelling, ask the branch to confirm its address, hours and the exact service. Check name reservation, commercial registration and licensing through [eTrade](https://etrade.gov.et). Ask the branch separately about your TIN, authentication of the memorandum or lease, power of attorney and pension enrolment. If an agent will attend, confirm their authority and required originals with each receiving office first.
 
 # Choose a business form
 
@@ -37,17 +28,17 @@ The Commercial Code, [Proclamation No. 1243/2021](https://www.wipo.int/wipolex/e
 - **Share company (S.C.).** At least 5 shareholders and a board of 3 to 13 directors; required for banks and insurers.
 - **Partnerships.** General, limited and limited liability partnerships, and joint ventures without a separate legal personality.
 
-> Minimum capital for a PLC: one guide says ETB 15,000, another ETB 15,000 or 50,000, and others say the 2021 Code removed it. *Check with a lawyer* and with your bank before you deposit.
+> [Commercial Code, Articles 496 and 535](https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf) set a floor of ETB 15,000 for both a private limited company and a one-member private limited company. Confirm whether later changes, sector rules or the bank require more, and when proof of deposit is due.
 
 A company exists only once it is entered in the Commercial Register. Anyone who signs contracts for it before then can be personally liable.
 
 # Find an office
 
-**You need an address before you register.** Commercial registration asks for an authenticated lease contract, or a title deed if you own the office, and a licence can be suspended if the business cannot be found at its registered address ([2merkato](https://www.2merkato.com/articles/starting-a-business/139-business-registration-and-licensing-procedures-in-ethiopia)). Have the lease authenticated at Mesob or a DARS office.
+Ask the registering office what proof of address it accepts for your activity. Take a sample lease or title deed and ask whether it requires authentication, an inspection or kebele verification. Confirm the requirements again for licensing. A desk booking alone may be insufficient.
 
 ## Coworking spaces in Addis Ababa
 
-A coworking desk gives you a lease, a desk and a community for much less than an office. Some spaces sell a plan made for registration.
+Ask for the exact agreement offered with a desk or virtual address. Check whether it names your business and permits registration.
 
 - **[iceaddis](https://iceaddis.com)**, Bole. Ethiopia's first innovation hub, since 2011: coworking, incubation and events.
 - **[NUNA Ethiopia](https://nunaethiopia.et/pricing)**, Legehar. Its pricing page lists hot desks from ETB 450 a day or ETB 10,000 a month, and a *Monthly + Licensing* plan for new companies at ETB 8,600 a month (read 13 December 2026).
@@ -59,7 +50,7 @@ Ask each space in writing whether its contract is accepted for commercial regist
 
 - **Free incubation.** The government's Innobiz-K incubation centre at the [Ethiopian IT Park](https://ethiopianitpark.et/incubation) has offered selected tech startups 12 months of free office space ([Shega](https://shega.co/opportunities/free-12-month-startup-incubation-at-innobiz-k-ethiopia-incubation-center)). Addis Ababa University's [technology business incubator](https://iltt.aau.edu.et/?p=497) takes students, staff and alumni through an annual competition.
 - **Day passes and weekly plans** while you test the idea, then a monthly desk once you register.
-- **Share an office.** Splitting a small office with one or two other startups often costs less than a coworking desk each. Put every company on the lease, and authenticate it.
+- **Share an office.** Splitting a small office with one or two other startups often costs less than a coworking desk each. Confirm the landlord and trade office accept multiple businesses at that address.
 - **Ask around.** Prices change often and newer spaces open every year: compare at least three quotes, and tell us what you found in a [starter kit issue](https://github.com/Yonas143/leake/issues?q=is%3Aissue+label%3Astarter-kit).
 
 # Local founders
@@ -68,11 +59,11 @@ The registration and licensing law is [Proclamation No. 980/2016](https://chambe
 
 ## 1. Reserve a name
 
-Submit three names in order of preference on eTrade. The reservation lapses if you do not go on to register.
+Use the [government business portal](https://www.business.gov.et/business/need/946b03bf-ee08-47c8-9a28-c86129175782) and eTrade to confirm the current name process and reservation period. Sole proprietors should request the individual trader checklist, including identification, tax registration, trade name and business address. The company formation steps below concern incorporated businesses.
 
 ## 2. Draft and authenticate the memorandum
 
-Write the memorandum of association (and articles where your form needs them), listing the shareholders, capital, shares and managers. Have it authenticated by the Documents Authentication and Registration Service (DARA) or the trade office; Mesob hosts the authentication service too. Authenticate your office lease at the same visit.
+Prepare the memorandum or single-member declaration with your ownership, capital and management information. Ask the trade office which documents it authenticates in the portal and which must go to the Documents Authentication and Registration Service. Check the lease separately.
 
 ## 3. Open a bank account and deposit the capital
 
@@ -84,15 +75,17 @@ Apply for commercial registration on eTrade with the name confirmation, the auth
 
 ## 5. Get a tax identification number (TIN)
 
-The [Ministry of Revenues](https://www.mor.gov.et) issues the TIN, more and more often as part of registration, and its desk at Mesob handles tax registration. You must register for tax within 21 days of becoming liable ([secondary source](https://www.lookuptax.com/docs/tax-identification-number/ethiopia-tax-id-guide)). *Check with a lawyer* whether eTrade issues yours automatically.
+Check your registration receipt for a TIN. If it is missing, ask the [Ministry of Revenues](https://www.mor.gov.et) or the local tax office to check for an existing record before you apply. Confirm your filing portal and first due date there.
 
 ## 6. Get your business licence
 
 The licence comes through eTrade, or from the city or regional trade bureau for local licences. Some activities need a competence certificate first, for example in food, health or environment ([Addis Fortune](https://addisfortune.news/trade-bureau-to-launch-online-registration-easing-hassles)). Regulated sectors such as finance or telecoms also need their regulator's licence.
 
-## 7. Register for VAT when you pass the threshold
+## 7. Check VAT registration before trading
 
-Under [VAT Proclamation No. 1341/2024](https://www.ey.com/en_gl/technical/tax-alerts/ethiopia-introduces-new-vat-proclamation-introducing-raft-of-changes) you must register once taxable sales pass ETB 2,000,000 in any 12 months. See *Stay compliant* below for what you file once you are registered.
+[Federal VAT Amendment Regulation 596/2026](https://justice.gov.et/wp-content/uploads/2026/12/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-596-2019.pdf) lists several grounds for mandatory registration for people carrying on taxable activities. These include Category A taxpayers, specified bookkeeping categories above ETB 100,000 in annual supplies, and taxpayers whose combined taxable and exempt supplies exceed ETB 2 million. Ask the tax office to classify your business before relying on a turnover threshold.
+
+[VAT Proclamation 1341/2024, Article 13](https://www.mofed.gov.et/media/filer_public/af/45/af45af2f-7959-4e8b-b736-9494dda9f017/vat_proclamation_no_1341-2016_with_annex.pdf) provides a voluntary application route for those outside mandatory registration. The text sets an annual taxable supply test above ETB 1 million, subject to ministerial adjustment. Confirm the current amount and eligibility.
 
 ## 8. Register employees for pension
 
@@ -101,62 +94,55 @@ Every private employer registers with the Private Organization Employees' Social
 ### Documents to keep ready
 
 - Three proposed names, then the name reservation confirmation
-- The authenticated memorandum (and articles)
+- The authenticated memorandum and any required articles, for companies
 - IDs of every shareholder and manager
 - The bank's confirmation of capital
 - The authenticated lease, or title deed, for your office
 
 ### Time and fees
 
-We found no official fee schedule or timeline for eTrade. One law firm estimates 3 to 6 weeks in total. If you register, tell us what you paid and how long it took in a [starter kit issue](https://github.com/Yonas143/leake/issues?q=is%3Aissue+label%3Astarter-kit).
+We have too few comparable reports to publish a range. If you registered in 2025 or 2026, [share your time and fees privately](https://leake.vercel.app/starter-kit/report). We will group similar steps by month and publish ranges only after checking enough reports. Keep documents and identifying information out of submissions.
 
 # Diaspora founders
 
 ## Ethiopian citizens living abroad
 
-You are a domestic investor by default, and you follow the same steps as local founders. The investment law lets you choose to be treated as a foreign investor instead ([Investment Proclamation No. 1180/2020, analysis](https://eyasulaw.com/insights/legal-insight-on-the-new-investment-proclamation-1180-2020-part-3)).
+[Investment Proclamation 1180/2020, Article 2](https://investethiopia.gov.et/wp-content/uploads/2022/11/Investment-Proclamation-No.-1180_2020-Copy.pdf) includes Ethiopian nationals in its definition of a domestic investor. Confirm your status and any election to use a different route with the investment authority before applying.
 
 ## Foreign nationals of Ethiopian origin (Yellow Card holders)
 
-- [Proclamation No. 270/2002](https://www.refworld.org/docid/4c5844de2.html) gives Yellow Card holders rights to live and work in Ethiopia, and Proclamation 1180/2020 treats them as domestic investors ([Ethiolex, July 2025](https://ethiolex.com/overview-of-investment-proclamation-no-1180-2020/)).
-- You can register through the normal trade office and eTrade route. You need an investment permit from the Ethiopian Investment Commission (EIC) only to claim investment incentives.
-- You can invest in most areas reserved for Ethiopians. Two exceptions noted in the [Journal of Ethiopian Law](https://ejol.aau.edu.et/index.php/JEL/article/download/12468/8954): in banking and finance you must invest in foreign currency, and in legal services you are treated as a foreign investor.
+A Yellow Card alone does not establish that you can skip an investment permit. [Articles 2(5)(f) and 10(1)](https://investethiopia.gov.et/wp-content/uploads/2022/11/Investment-Proclamation-No.-1180_2020-Copy.pdf) cover foreign nationals treated as domestic investors under another law or treaty. The permit list expressly includes investors under Article 2(5)(f) through (i), separately from applicants seeking incentives.
 
-*Check with a lawyer* whether the trade office asks for your Ethiopian-origin ID at registration, and which reserved sectors your company can enter.
+Ask the Ethiopian Investment Commission which classification applies under the current law, which proof of origin to present and which office handles the permit. Article 6 allows reserved sectors to change. Check your precise activity and funding currency with the relevant regulator, particularly for finance, media and customs work.
 
 ## Signing from abroad
 
 - Sign the memorandum, or a power of attorney for someone in Ethiopia, at an Ethiopian embassy or consulate. Documents issued abroad usually need your host country's authentication first ([Ethiopian Embassy in Washington](https://ethiopianembassy.org/?p=4379)).
 - Some embassies now handle power of attorney and authentication only online through [Digital MoFA](https://digitalmofa.com). Ethio Telecom's Telesign service also offers online authentication and power of attorney ([AllAfrica, April 2026](https://allafrica.com/stories/202604010012.html)).
-- A trusted person in Ethiopia holding your power of attorney can usually handle the bank account and any in-person step. Name reservation and registration are online. *Check with a lawyer* whether every step can be done without anyone in the country.
+- Ask the receiving bank and trade office separately which powers, original documents and personal appearances they require. Confirm the authentication service directly with the consulate where you live before signing.
 
 ## Moving money
 
-The National Bank of Ethiopia's foreign exchange directive [FXD/01/2024](https://nbe.gov.et/wp-content/uploads/2024/07/FXD012024-FOREIGN-EXCHANGE-.pdf) covers foreign currency accounts for non-resident Ethiopians and people of Ethiopian origin. It was eased in February 2026 by [FXD/04/2026](https://nbe.gov.et/wp-content/uploads/2026/02/DIRECTIVE-NO.-FXD042026-1.pdf), which removed the minimum deposit to open an account. Ask your bank which account fits a founder bringing in capital.
+[National Bank directive FXD/04/2026](https://nbe.gov.et/wp-content/uploads/2026/02/DIRECTIVE-NO.-FXD042026-1.pdf) leaves the account-opening minimum to each bank. [FXD/05/2026](https://nbe.gov.et/files/fxd-05-2026/) addresses import arrangements for foreign-currency account holders. Ask the bank separately about account eligibility, capital transfers and proof of funds.
 
 # Foreign co-founders
 
-A co-founder who is not Ethiopian and not of Ethiopian origin makes the company a foreign investment ([Chambers, 2026](https://chambers.com/practice-guides/guides/investing-in-2026/ethiopia/law-and-practice)):
+[Investment Proclamation 1180/2020, Articles 9 and 10](https://investethiopia.gov.et/wp-content/uploads/2022/11/Investment-Proclamation-No.-1180_2020-Copy.pdf) sets a general USD 200,000 minimum for a foreign investor per project and USD 150,000 when investing jointly with a domestic investor. Article 9 also specifies reduced amounts for certain activities and lists exceptions. Article 10 addresses permits for foreign and joint investments.
 
-- The company needs an EIC investment permit before commercial registration. Applications start at [investethiopia.gov.et](https://investethiopia.gov.et/).
-- The usual minimum capital is USD 200,000 for a wholly foreign-owned project and USD 150,000 jointly with a domestic investor, with lower amounts for some consulting and publishing work. Some sectors are open to foreigners only in joint ventures, and some stay reserved for Ethiopians.
-- A designated startup may be exempt from these minimums under the startup law below. *Check with a lawyer* before you set the shareholding.
+Confirm the applicable sector, capital registration and any startup-specific exception with the [Ethiopian Investment Commission](https://investethiopia.gov.et/) before choosing ownership shares. Ask for the written authority for any exemption.
 
 # Stay compliant
 
-Once the company exists, filing starts, even in a month with no sales. You file and pay on the Ministry of Revenues' e-tax system ([Addis Fortune, March 2026](https://addisfortune.news/a-tax-season-for-atrophied-economy)). The tax year runs from 8 July to 7 July ([PwC](https://taxsummaries.pwc.com/ethiopia/corporate/tax-administration)).
+Ask the tax office to confirm your taxpayer category, portal, filing calendar and whether nil returns are required. Record deadlines in the calendar the office uses. The [gazetted income tax amendment 1395/2025](https://www.ffic.gov.et/Portals/0/1395-2017.pdf) distinguishes new taxpayers from continuing businesses.
 
-The 2025 [Income Tax (Amendment) Proclamation No. 1395/2025](https://www.ey.com/en_gl/technical/tax-alerts/ethiopia-issues-a-new-income-tax-proclamation) changed many rates and abolished turnover tax. The figures below follow EY and PwC summaries of that law; *check with an accountant* against the gazetted text before you file.
-
-| Tax | What you do | Rate | When |
-| --- | --- | --- | --- |
-| VAT | Charge VAT on sales once registered and file a return every month, even a nil return | 15% | By the last day of the next month ([Proclamation 1341/2024, Art. 58](https://www.metaappz.com/References/ethiopian_laws/federal/pr_1341_2024/en/txt)) |
-| Withholding tax | Withhold from payments to suppliers and pay it to the Ministry | 3% on goods over ETB 20,000 and services over ETB 10,000; 30% if the supplier has no TIN | Monthly ([PwC](https://taxsummaries.pwc.com/ethiopia/corporate/withholding-taxes)) |
-| Salary tax (PAYE) | Withhold employment income tax from every salary | 0% up to ETB 2,000 a month, rising to 35% above ETB 14,000 | By the end of the next month ([PwC](https://taxsummaries.pwc.com/ethiopia/individual/taxes-on-personal-income)) |
-| Pension | Pay 11% as employer and withhold 7% from Ethiopian employees | 18% of basic salary in total | Within 30 days ([PwC](https://taxsummaries.pwc.com/ethiopia/individual/other-taxes)) |
-| Profit tax | File the annual business income tax return; pay quarterly advances | 30% of taxable profit, or at least 2.5% of turnover | Annual return within four months of year end ([PwC](https://taxsummaries.pwc.com/ethiopia/corporate/taxes-on-corporate-income)) |
-| Dividend tax | Withhold tax when you pay dividends to shareholders | 15% for residents | When you pay ([EY](https://www.ey.com/en_gl/technical/tax-alerts/ethiopia-issues-a-new-income-tax-proclamation)) |
-| Undistributed profit | Pay tax on profit not distributed, capitalised or reinvested within 12 months | 15% | After the 12 months ([PwC](https://taxsummaries.pwc.com/ethiopia/corporate/taxes-on-corporate-income)) |
+| Topic | Check with your accountant |
+| --- | --- |
+| VAT | Confirm registration using the rules above. Verify taxable, zero-rated and exempt transactions separately before applying the standard rate. |
+| Supplier withholding | Amended Article 97 sets 3% for covered payments. It treats goods over ETB 20,000 and services at the ETB 10,000 contract threshold separately. Check the boundary, payer exemptions and the 30% rule for missing TIN and licence documentation. |
+| Payroll | Confirm taxable benefits, withholding deadlines and pension coverage for each employee. |
+| Profit tax | Article 23 provides for a 2.5% minimum alternative tax with distinct bases and exceptions. Confirm your calculation and applicable credits before filing. |
+| Quarterly advances | Amended Article 89 gives the general continuing Category A rule of 25% of prior tax within 30 working days after each applicable quarter. A first-year Category A taxpayer instead pays at annual filing. Confirm any implementing directive and the start of your cycle. |
+| Dividends | Confirm the recipient’s residence, permanent establishment, group relationship and applicable treaty before withholding. Review undistributed profit separately. |
 
 ### Salary tax brackets
 
@@ -169,12 +155,9 @@ The 2025 [Income Tax (Amendment) Proclamation No. 1395/2025](https://www.ey.com/
 | 10,001 to 14,000 | 30% |
 | Over 14,000 | 35% |
 
-### Habits that keep you out of trouble
+### Records and filing
 
-- **Keep full books from day one.** A company is a Category A taxpayer and must keep complete accounts.
-- **Pay suppliers through a bank.** Cash payments over ETB 50,000 must go through a bank or an electronic channel ([PwC](https://taxsummaries.pwc.com/ethiopia/corporate/withholding-taxes)).
-- **Get your invoicing software approved.** E-invoicing Directive No. 1142/2026 requires invoices registered with the Ministry and accredited software; the rollout schedule is still to be published ([VATupdate, September 2026](https://www.vatupdate.com/2026/09/03/ethiopia-establishes-legal-and-operational-framework-for-electronic-invoicing/)).
-- **Put every deadline in one calendar.** VAT, withholding, salary tax and pension all fall monthly; profit tax yearly, with quarterly advances.
+Keep invoices, payroll, payment records and filing receipts together. Confirm payment channel limits, e-invoicing rollout, accredited software, late penalties and the current filing portal directly with the [Ministry of Revenues](https://www.mor.gov.et) before relying on software or a calendar.
 
 [[yaltopia-bill]]
 
@@ -192,7 +175,7 @@ Ethiopia's **Startup Proclamation No. 1396/2025** was passed in July 2025 ([Lega
 - [Ministry of Revenues](https://www.mor.gov.et): TIN and tax
 - [Ethiopian Investment Commission](https://investethiopia.gov.et/): investment permits and incentives
 - [Mesob](https://mesobcenter.et/): the one-stop service centre
-- [Yaltopia Bill](https://yaltopiabill.com) (sponsor): invoices, payroll and tax records
+- [Yaltopia Bill](https://yaltopiabill.com) (sponsor): product information
 - [StartupET](https://startupethiopia.et/): startup designation
 - [National Bank of Ethiopia, foreign exchange](https://nbe.gov.et/fx): directives for diaspora and foreign currency accounts
 - [Commercial Code, Proclamation 1243/2021](https://www.wipo.int/wipolex/en/legislation/details/21658)
