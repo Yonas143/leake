@@ -1,71 +1,72 @@
 # Leake
 
-Open-source matchmaking for startups, investors, and in-kind contributors.
+Open-source resource booking for startup hubs.
 
-Leake connects startup needs with capital, equipment, workspace, software development, professional services, and mentorship.
+Founders request the desks, lab benches and expert hours a hub already offers. A coordinator proposes a slot, both sides agree before any contact details are shared, the provider confirms the use, and sponsors see an aggregated report of what was delivered. Leake holds no money and arranges no investment.
 
-[Join the waitlist](https://leake.vercel.app/join/waitlist) · [Join the team](https://leake.vercel.app/join/team)
+**Production: https://leake.vercel.app/** · [Join the waitlist](https://leake.vercel.app/join/waitlist) · [Join the team](https://leake.vercel.app/join/team) · [Bring Leake to your hub](https://leake.vercel.app/join/partner)
 
-These are simple private forms: no account or sign-in required. See [public form setup and storage](docs/public-forms.md). Public GitHub forms remain available for people who prefer issues.
+The forms are private and need no account. See [public form setup and storage](docs/public-forms.md).
 
-## Website and database integration
+## Status
 
-**Production: https://leake.vercel.app/**
+A 30-day pilot is being prepared: one hub in Addis Ababa, ten founders, one resource category, with a target of five uses the provider confirms across at least three teams. No hub partner is confirmed yet. See the [pilot plan](docs/pilot-plan.md) and the [roadmap](ROADMAP.md).
+
+| Works today | Needs setup by the owner | Planned |
+| --- | --- | --- |
+| Landing and purpose pages, private interest forms, matching engine, coordinator dashboard with a fictional demo cohort | Supabase accounts, private submissions, admin inbox, live pilot data ([#7](https://github.com/Yonas143/leake/issues/7), [#8](https://github.com/Yonas143/leake/issues/8)) | Profiles, needs and in-kind offers, discovery, consent-based introductions |
+
+Match scores measure how many of a founder's needs an offer covers. They don't assess investment suitability, promise availability or create agreements. All examples are fictional.
+
+## Run it locally
 
 Requires Node.js 22 or newer.
 
-The landing page is maintained in `site/`. Next.js serves it alongside cookie-based Supabase authentication, private member submissions at `/account`, and a role-protected admin inbox at `/admin`.
-
 ```sh
 npm ci
-cp .env.example .env.local
-# Set your Supabase project URL and publishable key in .env.local.
-npm run dev
+cp .env.example .env.local   # Supabase project URL and publishable key, for account pages
+npm run dev                  # http://localhost:3000
 npm test
+npm run typecheck
 npm run build
 ```
 
-See [Supabase setup and admin access](docs/supabase-setup.md) before enabling private submissions. Applying the migration, configuring Auth redirect URLs, and granting your admin account are required. Source code alone does not prove the remote database is configured.
+The landing page and `/join/*` forms run without Supabase. For accounts, the admin inbox and the pilot pages, follow [Supabase setup and admin access](docs/supabase-setup.md): apply the migrations, configure Auth redirect URLs and grant your admin account. Source code alone does not prove the remote database is configured.
 
-Vercel uses the tracked `vercel.json`. No Supabase service-role key is used by the app. The direct interest forms use a private Vercel Blob store, separate from the setup-dependent Supabase account workflow. Public GitHub forms continue to be available as an alternative and existing issues are not automatically imported.
+## How it is built
 
-The visual direction is inspired by [Ethiack](https://ethiack.com/), with original Leake content and graphics. No Ethiack source code, brand assets, or claims are included.
+- **Next.js** (App Router) serves the account, pilot, dashboard and admin pages, with cookie-based **Supabase** auth and Postgres row-level security. No service-role key is used by the app.
+- **The landing page** is one static document, `site/index.html`, on a small design kit in `site/assets/`. `scripts/prepare-web.js` copies both into `public/` and `next.config.ts` rewrites `/` to it.
+- **Vercel** hosts production from `main` using the tracked `vercel.json`; the interest forms store submissions in a private **Vercel Blob** store.
 
-## Current status
+[Technical requirements and technology stack](docs/technical-requirements.md) maps each service to its role, data and setup status.
 
-Leake has a matching demo and public contribution forms. The Supabase implementation adds authentication and private submissions once the project owner completes the database and Auth setup. Full startup/investor profiles and introductions remain planned.
+## Documentation
 
-## Product documentation
-
-[Technical requirements and technology stack](docs/technical-requirements.md) maps each framework and service to its role, data, and setup status.
-
-Read the [pilot plan](docs/pilot-plan.md), the [product brief](docs/product-brief.md), [pain points](docs/pain-points.md), [feature roadmap](docs/feature-roadmap.md), and [illustrative case studies and alternatives](docs/case-studies.md). The public [Why Leake page](https://leake.vercel.app/why-leake) explains the purpose and work ahead.
-
-## Product roadmap
-
-- Registration and startup, investor, and contributor profiles.
-- Search and matches based on needs, sector, stage, and contribution type.
-- In-kind offers with quantities, availability, location, indicative value, and proposed terms.
-- Introduction requests with consent from both participants.
-- Startup issue boards for needs, tasks, and proposed features.
-- Pull requests for proposed contributions, with discussion and owner review.
-- GitHub integration as a separate option; platform proposals must not imply merged code or committed investment.
-
-Match scores currently measure tag coverage only. They do not assess investment suitability or create agreements. Examples are fictional.
+- [Pilot plan](docs/pilot-plan.md) and [feature roadmap](docs/feature-roadmap.md) with acceptance criteria
+- [Product brief](docs/product-brief.md), [pain points](docs/pain-points.md) and [illustrative case studies](docs/case-studies.md)
+- [Proposed user flow](docs/user-flow.md)
+- The public [Why Leake page](https://leake.vercel.app/why-leake)
 
 ## Contribute
 
-[Open an issue](https://github.com/Yonas143/leake/issues) to propose a feature or report a bug. Fork the repository and submit a pull request to contribute code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Everyone is welcome: code, design, research, testing, translation and documentation all count.
+
+- Start with the [contributing guide](CONTRIBUTING.md) and a [good first issue](https://github.com/Yonas143/leake/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- [Report a bug](https://github.com/Yonas143/leake/issues/new?template=bug-report.yml) or [request a feature](https://github.com/Yonas143/leake/issues/new?template=feature-request.yml). Issues are public: leave out private contact details.
+- Report vulnerabilities privately as [SECURITY.md](SECURITY.md) describes.
+
+## Project rules
+
+| Document | Covers |
+| --- | --- |
+| [Code of conduct](CODE_OF_CONDUCT.md) | How we treat each other, and how to report a problem privately |
+| [Contributing guide](CONTRIBUTING.md) | Data and privacy rules, setup, checks, commits and review |
+| [Security policy](SECURITY.md) | Private vulnerability reports, scope and testing rules |
+| [Governance](GOVERNANCE.md) | Roles, how decisions are made, and how to become a maintainer |
+| [Support](SUPPORT.md) | Where to ask for help |
+| [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md) | What is next and what has shipped |
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-## Community and progress
-
-- [Product timeline](https://leake.vercel.app/#timeline)
-- [Report an issue](https://github.com/Yonas143/leake/issues/new?template=bug-report.yml)
-- [Request a feature](https://github.com/Yonas143/leake/issues/new?template=feature-request.yml)
-- [Become a partner](https://github.com/Yonas143/leake/issues/new?template=partner.yml)
-
-GitHub issues are public. Partnership interest creates no agreement or commitment. Timeline entries are maintained in `site/index.html`; link shipped milestones to commits and keep planned items separate. Vercel is connected to this repository's `main` branch.
+MIT. See [LICENSE](LICENSE). Product names and logos shown on the website are trademarks of their owners.

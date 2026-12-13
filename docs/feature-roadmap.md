@@ -4,8 +4,8 @@ Updated 13 December 2026. Status reflects implementation and verification, not a
 
 | Feature | Status | Intended behavior | Acceptance criteria before calling it operational |
 | --- | --- | --- | --- |
-| Website, purpose page, timeline, animated journey | Available with this change | Explain the product and its current state. | Production routes load, controls work, content remains readable without animation, and planned features stay labeled. |
-| Matching demo | Available | Rank fictional offers by selected-need coverage. | Ranking and empty states work; no real investment or suitability claims. |
+| Website and purpose page | Available | Explain the product, the pilot and how to contribute. | Production routes load, controls work, content remains readable without animation, and planned features stay labeled. |
+| Matching engine | Available (`npm run demo`) | Rank fictional offers by selected-need coverage. | Ranking and empty states work; no real investment or suitability claims. |
 | GitHub issues and pull requests | Available | Collect public bug reports, feature ideas, partnership/team interest, and source contributions. | Dedicated templates are accessible and public visibility is explained. |
 | No-sign-in interest forms | Available | Save waitlist, team, and partner interest privately through a short form. | Verify successful storage, input validation, error states, and no public read access. |
 | Account signup and sign-in | Deployed; setup/verification incomplete | Provide account access through Supabase. | Confirm the intended project settings, exercise the configured email-confirmation behavior, and test registration, login, session refresh, and logout live. |

@@ -1,0 +1,8 @@
+# Maintainers review every change; these paths always need the lead maintainer.
+*                       @Yonas143
+/supabase/              @Yonas143
+/utils/supabase/        @Yonas143
+/proxy.ts               @Yonas143
+/app/auth/              @Yonas143
+/GOVERNANCE.md          @Yonas143
+/SECURITY.md            @Yonas143

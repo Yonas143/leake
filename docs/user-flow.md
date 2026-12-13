@@ -15,4 +15,4 @@ This is a product explainer, not a claim that all platform workflows have shippe
 
 The walkthrough plays while visible, with pause, previous/next, direct step selection, and selectable journeys. Manual interaction pauses playback. It pauses in background tabs and offscreen. Reduced-motion users start with playback stopped, and CSS motion is disabled. Without JavaScript, all six panels remain visible as a readable explanation.
 
-Source: `site/index.html`, `site/flow.js`, and the flow styles in `site/style.css`. `scripts/prepare-web.js` copies the module into Next.js public assets.
+The animated walkthrough of this flow was on the landing page until the December 2026 redesign; its source (`site/flow.js`) is in the Git history. The landing page now shows the pilot flow instead: request privately, agree before contact, confirm the use.

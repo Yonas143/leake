@@ -62,7 +62,7 @@ The direct interest forms do not require Supabase Auth, Clerk, or email confirma
 
 | Route or source | Purpose |
 | --- | --- |
-| `/` | Landing page, matching demo, animated journey, product timeline, and community links. |
+| `/` | Static landing page (`site/index.html`, served from `public/index.html` by a rewrite in `next.config.ts`): the coordinator dashboard, the request steps, the pilot, and how to contribute. |
 | `/why-leake` | Purpose, pain points, feature status, illustrative scenarios, and alternatives. |
 | `/join/waitlist`, `/join/team`, `/join/partner` | Direct forms without an account. |
 | `/api/join` | Validates and privately stores anonymous interest submissions; write-only to public callers. |
@@ -103,7 +103,7 @@ The email-confirmation requirement is a Supabase project setting. The user reque
 | Google, GitHub, and Fayda authentication | Planned; no configured provider integrations are claimed. |
 | Marketing email or SMS | No dedicated provider or subscription delivery flow is configured. Supabase Auth email delivery settings require owner review. |
 | Payments, investment execution, or escrow | Not implemented; no payment provider is selected. |
-| AI recommendations | Not implemented; the matching demo uses deterministic tag coverage. |
+| AI recommendations | Not implemented; matching (`src/match.js`) uses deterministic tag coverage. |
 | Live chat and introduction messaging | Planned product work; no messaging provider is selected. |
 | Product analytics and error tracking | No dedicated integration is configured in this repository. |
 | Scheduled database backup and restore verification | Not configured or verified by this implementation. Confirm project backup/retention settings before collecting live private data. |

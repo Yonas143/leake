@@ -7,6 +7,7 @@ dist/
 .vercel/
 .next/
 public/
-src/landing.generated.ts
 *.tsbuildinfo
 supabase/.temp/
+.taste-skill/
+shots/

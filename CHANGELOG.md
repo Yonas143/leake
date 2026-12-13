@@ -1,0 +1,28 @@
+# Changelog
+
+Notable changes to Leake. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); dates are when the change reached `main`. Add your change under **Unreleased** in the same pull request.
+
+## Unreleased
+
+### Changed
+
+- The landing page is rebuilt as a static page on a design kit: the coordinator's request queue in the hero, the dashboard with its booking calendar, the three steps of a request, the 30-day pilot, what Leake does for founders, hubs and sponsors, and how to contribute. It is served at `/` from `site/index.html`.
+- The matching demo and the animated journey moved off the landing page; the matching engine itself is unchanged.
+
+### Added
+
+- Project rules: [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), [governance](GOVERNANCE.md), [support](SUPPORT.md), [roadmap](ROADMAP.md) and this changelog.
+- A fuller [contributing guide](CONTRIBUTING.md) with data rules, setup, project layout, checks and review.
+- A pull request template, code owners, and an issue chooser that points security and conduct reports to private channels.
+- Type checking in CI.
+
+## 0.1.0 - 2026-12-13
+
+### Added
+
+- Pilot MVP: private requests, offers and slots, consent before contact, bookings, confirmed use with a closing reason, and a coordinator dashboard with an aggregated sponsor report (#27).
+- Landing page focused on the resources founders use (#5).
+- Purpose page, pain points, roadmap and illustrative case studies (#2), and the technology stack (#3).
+- Private Supabase submissions and an authorised admin inbox (#1).
+- Waitlist, team and partner forms that need no sign-in (#4).
+- Matching engine, matching demo, public issue forms and the first landing page.

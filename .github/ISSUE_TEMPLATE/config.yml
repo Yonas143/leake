@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Yonas143/leake/blob/main/SECURITY.md
+    about: Report vulnerabilities privately. Never open a public issue for one.
+  - name: Report a conduct problem
+    url: https://github.com/Yonas143/leake/blob/main/CODE_OF_CONDUCT.md#reporting
+    about: Conduct reports are private and read only by maintainers.
+  - name: Join the waitlist or bring Leake to your hub
+    url: https://leake.vercel.app/join/waitlist
+    about: Private forms, no account needed.
