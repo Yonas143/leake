@@ -1,0 +1,55 @@
+name: Share a founder story
+description: Tell your startup's journey for the For you page; a curator helps turn it into a markdown file.
+title: "Story: "
+labels: [content, story]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public, and so is the published story. Leave out phone numbers, personal email addresses, home addresses, ID numbers and investment terms. Only facts you can stand behind. If you can, open a pull request with a file instead: see content/stories/README.md.
+  - type: input
+    id: company
+    attributes:
+      label: Startup name
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage today
+      options: [Idea, Building, Pilot, Launched, Revenue, Paused]
+    validations:
+      required: true
+  - type: input
+    id: solving
+    attributes:
+      label: The problem you solve, in one sentence
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried, and what you changed
+    validations:
+      required: true
+  - type: input
+    id: now
+    attributes:
+      label: Where you are now, in one sentence
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: What would help you (optional)
+  - type: input
+    id: people
+    attributes:
+      label: Names and GitHub handles to show (optional)
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I am a founder of this startup, or I have its founders' written permission to share this story.
+          required: true

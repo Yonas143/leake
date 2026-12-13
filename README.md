@@ -47,6 +47,8 @@ The landing page and `/join/*` forms run without Supabase. For accounts, the adm
 - [Product brief](docs/product-brief.md), [pain points](docs/pain-points.md) and [illustrative case studies](docs/case-studies.md)
 - [Proposed user flow](docs/user-flow.md)
 - The public [Why Leake page](https://leake.vercel.app/why-leake)
+- [Founder stories](https://leake.vercel.app/for-you): one markdown file each in [`content/stories`](content/stories/README.md); add yours with a pull request
+- [Starter kit](https://leake.vercel.app/starter-kit) for registering a company in Ethiopia, for local and diaspora founders, in [`content/starter-kit`](content/starter-kit/ethiopia.md). It is general information, not legal advice; reviews are tracked in [issues labelled starter-kit](https://github.com/Yonas143/leake/issues?q=is%3Aissue+label%3Astarter-kit)
 
 ## Contribute
 
@@ -55,6 +57,21 @@ Everyone is welcome: code, design, research, testing, translation and documentat
 - Start with the [contributing guide](CONTRIBUTING.md) and a [good first issue](https://github.com/Yonas143/leake/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 - [Report a bug](https://github.com/Yonas143/leake/issues/new?template=bug-report.yml) or [request a feature](https://github.com/Yonas143/leake/issues/new?template=feature-request.yml). Issues are public: leave out private contact details.
 - Report vulnerabilities privately as [SECURITY.md](SECURITY.md) describes.
+
+## Sponsors
+
+Leake's pilot is sponsored by **inbirr** and **Yaltopia Tech**.
+
+## Contributors
+
+| | Name | Role |
+| --- | --- | --- |
+| <img src="https://github.com/Yonas143.png?size=80" width="40" height="40" alt=""> | Yonas Mulugeta ([@Yonas143](https://github.com/Yonas143)) | Lead maintainer |
+| <img src="https://github.com/kirukib.png?size=80" width="40" height="40" alt=""> | Kirubel Kibru Mesfin ([@kirukib](https://github.com/kirukib)) | Maintainer |
+
+Every person whose pull request is merged joins this list and the contributor wall on [leake.vercel.app](https://leake.vercel.app/#community). The full history is in the [contributors graph](https://github.com/Yonas143/leake/graphs/contributors).
+
+The maintainers used Claude and Codex to help with the project's initial setup.
 
 ## Project rules
 
