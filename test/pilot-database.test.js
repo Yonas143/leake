@@ -1,0 +1,158 @@
+// Pilot acceptance checks from the launch brief, run against the real migrations in an isolated PGlite
+// database with synthetic users. They do not prove a remote project is configured.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+
+const founderA = '00000000-0000-4000-8000-00000000000a';
+const founderB = '00000000-0000-4000-8000-00000000000b';
+const provider = '00000000-0000-4000-8000-00000000000c';
+const coordinator = '00000000-0000-4000-8000-00000000000d';
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql'];
+
+async function database() {
+  const db = new PGlite();
+  await db.exec(`
+    create role anon; create role authenticated;
+    create schema auth;
+    create table auth.users(id uuid primary key);
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+    create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to authenticated, anon;
+    grant execute on all functions in schema auth to authenticated, anon;
+    insert into auth.users values ('${founderA}'), ('${founderB}'), ('${provider}'), ('${coordinator}');
+  `);
+  for (const file of migrations) await db.exec(await readFile(new URL(`../supabase/migrations/${file}`, import.meta.url), 'utf8'));
+  await db.query('insert into leake_coordinators(user_id) values ($1)', [coordinator]);
+  return db;
+}
+async function as(db, id) {
+  await db.exec('reset role');
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [id]);
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ is_anonymous: false })]);
+  await db.exec('set role authenticated');
+}
+const one = async (db, sql, params) => (await db.query(sql, params)).rows[0];
+const count = async (db, table) => (await db.query(`select count(*)::int as n from ${table}`)).rows[0].n;
+const newRequest = (db, founder, need = 'A desk for two people for one week') =>
+  one(db, "insert into leake_requests(founder_id,category,need) values ($1,'workspace',$2) returning id,status", [founder, need]);
+
+test('founders submit, read and correct only their own requests', async () => {
+  const db = await database();
+  try {
+    await as(db, founderA);
+    const request = await newRequest(db, founderA);
+    assert.equal(request.status, 'submitted');
+    await assert.rejects(newRequest(db, founderB), /row-level security/);
+    await assert.rejects(db.query("insert into leake_requests(founder_id,category,need,status) values ($1,'workspace','A desk for a week please','used')", [founderA]), /permission denied/);
+    assert.equal((await one(db, 'update leake_requests set need=$1 where id=$2 returning need', ['A desk for three people, one week', request.id])).need, 'A desk for three people, one week');
+    await assert.rejects(db.query("update leake_requests set status='valid' where id=$1", [request.id]), /withdraw an open request/);
+    await assert.rejects(db.query('update leake_requests set owner_id=$1 where id=$2', [founderA, request.id]), /coordinator/);
+
+    for (const id of [founderB, provider]) {
+      await as(db, id);
+      assert.equal(await count(db, 'leake_requests'), 0, 'an unrelated account must not see the request');
+      assert.equal((await db.query('update leake_requests set need=$1 where id=$2 returning id', ['Changed by someone else', request.id])).rows.length, 0);
+    }
+
+    await as(db, coordinator);
+    assert.equal(await count(db, 'leake_requests'), 1, 'a non-admin coordinator can review requests');
+    const reviewed = await one(db, "update leake_requests set status='valid', owner_id=$1 where id=$2 returning reviewed_at", [coordinator, request.id]);
+    assert.ok(reviewed.reviewed_at, 'review time is recorded for time-to-confirmation');
+    await db.query("insert into leake_request_notes(request_id,author_id,body) values ($1,$2,'Prefers mornings')", [request.id, coordinator]);
+
+    await as(db, founderA);
+    await assert.rejects(db.query('update leake_requests set need=$1 where id=$2', ['Too late to change this', request.id]), /before it is reviewed/);
+    assert.equal(await count(db, 'leake_request_notes'), 0, 'coordinator notes stay private');
+    const withdrawn = await one(db, "update leake_requests set status='closed', close_reason='withdrawn' where id=$1 returning status", [request.id]);
+    assert.equal(withdrawn.status, 'closed');
+    await assert.rejects(db.query('delete from leake_requests where id=$1', [request.id]), /permission denied/);
+
+    await db.exec('reset role; set role anon');
+    await assert.rejects(db.query('select * from leake_requests'), /permission denied/);
+  } finally { await db.close(); }
+});
+
+test('offers are verified by coordinators, consent comes from both sides, and capacity is never double-booked', async () => {
+  const db = await database();
+  try {
+    await as(db, provider);
+    await db.query("insert into leake_profiles(user_id,kind,display_name) values ($1,'provider','Example Hub')", [provider]);
+    await db.query("insert into leake_contacts(user_id,email) values ($1,'hub@example.invalid')", [provider]);
+    await assert.rejects(db.query("insert into leake_offers(provider_id,category,title,verified_at) values ($1,'workspace','Hot desk',now())", [provider]), /permission denied/);
+    const offer = await one(db, "insert into leake_offers(provider_id,category,title,location,status) values ($1,'workspace','Hot desk','Addis Ababa','published') returning id", [provider]);
+    await assert.rejects(db.query('update leake_offers set verified_at=now() where id=$1', [offer.id]), /only a coordinator/);
+    const slot = await one(db, "insert into leake_slots(offer_id,starts_at,ends_at,capacity) values ($1,'2027-01-12 09:00+03','2027-01-12 17:00+03',1) returning id", [offer.id]);
+
+    await as(db, founderB);
+    assert.equal(await count(db, 'leake_offers'), 0, 'unverified offers are not listed');
+
+    await as(db, coordinator);
+    await db.query('update leake_offers set verified_at=now() where id=$1', [offer.id]);
+
+    const requests = {};
+    for (const [founder, email] of [[founderA, 'a@example.invalid'], [founderB, 'b@example.invalid']]) {
+      await as(db, founder);
+      await db.query("insert into leake_profiles(user_id,kind,display_name) values ($1,'startup',$2)", [founder, `Startup ${email[0].toUpperCase()}`]);
+      await db.query('insert into leake_contacts(user_id,email) values ($1,$2)', [founder, email]);
+      assert.equal(await count(db, 'leake_offers'), 1, 'verified, published offers are listed to members');
+      requests[founder] = (await newRequest(db, founder)).id;
+    }
+    assert.equal(await count(db, 'leake_contacts'), 1, 'members see only their own contact details');
+
+    await as(db, coordinator);
+    const intros = {};
+    for (const founder of [founderA, founderB]) {
+      await db.query("update leake_requests set status='valid' where id=$1", [requests[founder]]);
+      intros[founder] = (await one(db, "insert into leake_introductions(request_id,slot_id,summary,proposed_by) values ($1,$2,'Two founders need a desk next week',$3) returning id", [requests[founder], slot.id, coordinator])).id;
+    }
+    assert.equal((await one(db, 'select status from leake_requests where id=$1', [requests[founderA]])).status, 'proposed');
+
+    await as(db, founderA);
+    assert.equal(await count(db, 'leake_introductions'), 1, 'a founder sees only their own introductions');
+    assert.equal((await db.query('select * from leake_introduction_contacts($1)', [intros[founderA]])).rows.length, 0, 'no contact details before both accept');
+    await assert.rejects(db.query('update leake_introductions set provider_consent=true where id=$1', [intros[founderA]]), /only the provider/);
+    await db.query('update leake_introductions set founder_consent=true where id=$1', [intros[founderA]]);
+    await assert.rejects(db.query('update leake_introductions set founder_consent=false where id=$1', [intros[founderA]]), /once/);
+
+    await as(db, provider);
+    assert.equal(await count(db, 'leake_requests'), 0, 'providers never read requests directly');
+    assert.equal(await count(db, 'leake_introductions'), 2, 'providers see introductions for their own slots');
+    await assert.rejects(db.query('update leake_introductions set founder_consent=true where id=$1', [intros[founderB]]), /only the founder/);
+    for (const founder of [founderA, founderB]) await db.query('update leake_introductions set provider_consent=true where id=$1', [intros[founder]]);
+    await as(db, founderB);
+    await db.query('update leake_introductions set founder_consent=true where id=$1', [intros[founderB]]);
+
+    await as(db, founderA);
+    const contacts = await one(db, 'select * from leake_introduction_contacts($1)', [intros[founderA]]);
+    assert.deepEqual([contacts.founder_email, contacts.provider_email], ['a@example.invalid', 'hub@example.invalid']);
+    await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [intros[founderA], slot.id, requests[founderA]]), /row-level security/);
+    await as(db, founderB);
+    assert.equal((await db.query('select * from leake_introduction_contacts($1)', [intros[founderA]])).rows.length, 0, 'a third party gets nothing');
+
+    await as(db, provider);
+    const bookingA = await one(db, 'insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3) returning id', [intros[founderA], slot.id, requests[founderA]]);
+    await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [intros[founderB], slot.id, requests[founderB]]), /slot is full/);
+    await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [intros[founderB], slot.id, requests[founderA]]), /does not match|duplicate key/);
+    await db.query("update leake_bookings set status='cancelled' where id=$1", [bookingA.id]);
+    const bookingB = await one(db, 'insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3) returning id', [intros[founderB], slot.id, requests[founderB]]);
+    await assert.rejects(db.query("update leake_bookings set status='confirmed' where id=$1", [bookingA.id]), /slot is full/);
+    await assert.rejects(db.query("update leake_bookings set status='used' where id=$1", [bookingB.id]), /check constraint/);
+    await db.query("update leake_bookings set status='used', used_on='2027-01-12', evidence='Signed in at reception' where id=$1", [bookingB.id]);
+
+    await as(db, founderB);
+    await assert.rejects(db.query("update leake_bookings set status='no_show' where id=$1", [bookingB.id]), /only the provider or a coordinator/);
+    await db.query('update leake_bookings set founder_confirmed=true where id=$1', [bookingB.id]);
+
+    await as(db, coordinator);
+    const statuses = Object.fromEntries((await db.query('select founder_id,status from leake_requests')).rows.map(r => [r.founder_id, r.status]));
+    assert.deepEqual(statuses, { [founderA]: 'valid', [founderB]: 'used' }, 'a cancellation releases the request for a replacement; use is recorded');
+
+    // A replacement proposal cannot be booked until both sides accept it.
+    await db.query("update leake_introductions set status='withdrawn' where id=$1", [intros[founderA]]);
+    const slot2 = await one(db, "insert into leake_slots(offer_id,starts_at,ends_at) values ($1,'2027-01-13 09:00+03','2027-01-13 17:00+03') returning id", [offer.id]);
+    const replacement = await one(db, "insert into leake_introductions(request_id,slot_id,summary,proposed_by) values ($1,$2,'Replacement desk the next day',$3) returning id", [requests[founderA], slot2.id, coordinator]);
+    await assert.rejects(db.query('insert into leake_bookings(introduction_id,slot_id,request_id) values ($1,$2,$3)', [replacement.id, slot2.id, requests[founderA]]), /both sides accepted/);
+  } finally { await db.close(); }
+});
