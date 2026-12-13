@@ -84,6 +84,7 @@ export default async function Provider({ searchParams }: { searchParams: Promise
               <label>Cancellation terms<input name="cancellation_terms" maxLength={500} placeholder="24 hours notice" /></label>
               <label>Cost or sponsor cover<input name="cost_note" maxLength={300} placeholder="Free for the cohort; covered by the sponsor" /></label>
               <label>Link for credit programs (https)<input name="external_url" type="url" maxLength={500} /></label>
+              <fieldset><legend>Credit referral terms (required for credit programs only)</legend><label>Expiry date<input type="date" name="credit_expires_on"/></label><label>Approved uses<input name="approved_uses" maxLength={1000}/></label><label>Payment card required?<select name="card_required"><option value="">Confirm with the program</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Outside funding required?<select name="outside_funding_required"><option value="">Confirm with the program</option><option value="yes">Yes</option><option value="no">No</option></select></label><p>No sharing, pooling or resale. Never submit account keys, organization IDs or credit balances.</p></fieldset>
               <label>Details<textarea name="description" rows={3} maxLength={2000} /></label>
               <p className="caption">Leake never holds money. If there is a fee, it stays between you and the founder or sponsor.</p>
               <SubmitButton>Save offer</SubmitButton></form></details>

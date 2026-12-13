@@ -21,8 +21,12 @@ Validation: synthetic PGlite users exercise migrations and permission denials. T
 - #30, #31, #36: licensed/local expert review of registration, diaspora, Mesob and tax claims remains required. Keep uncertain guide statements qualified.
 - #32: requires actual dated, anonymised registration reports. No fee or timing data has been fabricated.
 
+## Additional work prepared in follow-up PRs
+
+#22: private reporting, blocking and open-request limits. #13–#16: weekly costs, expiry, cohort settings/baseline and aggregate export. #26: holiday-aware metrics. #33: curation checklist. #19: sourced Fayda research decision, deferring production integration. #21: explicit credit referral terms and self-reported progress. #20: public draft policy and private deletion-request path; host agreement and a hosted deletion dry run remain blockers.
+
 ## Remaining implementation work
 
-#13 time/expense tracking; #14 expiry; #15 pilot configuration/baseline; #16 aggregate report export; #17 safe profile images; #18 consent-based team membership; #19 Fayda research decision; #21 credit-referral fields and outcomes; #22 reporting/blocking/request limits; #25 assisted accessibility review; #26 holiday-aware working days; #33 curation checklist.
+#17 safe profile images; #18 consent-based team membership; #25 assisted accessibility review. The external acceptance gates above remain open.
 
 Leave issues open until their acceptance criteria have been met and reviewed. PR closing references take effect only if an authorized maintainer later merges them.

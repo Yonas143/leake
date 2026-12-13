@@ -9,7 +9,7 @@ const founderA = '00000000-0000-4000-8000-00000000000a';
 const founderB = '00000000-0000-4000-8000-00000000000b';
 const provider = '00000000-0000-4000-8000-00000000000c';
 const coordinator = '00000000-0000-4000-8000-00000000000d';
-const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql'];
+const migrations = ['20261212225238_leake_private_submissions.sql', '20261213102024_leake_pilot_core.sql', '20261213170730_coordinator_workflow.sql', '20261213170956_pilot_safety.sql', '20261213171219_pilot_operations.sql', '20261213171512_credit_referrals.sql'];
 
 async function database() {
   const db = new PGlite();
@@ -246,5 +246,21 @@ test('pilot settings and costs are coordinator-only; expiry uses the cohort cale
  assert.equal((await one(db,'select status from leake_requests where id=$1',[r.id])).status,'valid');
  await as(db,founderA);assert.equal(await count(db,'leake_pilot_costs'),0);
  await assert.rejects(db.query("insert into leake_pilot_costs(pilot_id,week_of,minutes,hourly_rate_etb) values($1,'2027-01-11',10,100)",[p.id]),/row-level security/);
+ }finally{await db.close();}
+});
+
+
+test('credit referral terms are mandatory and reported progress stays private',async()=>{
+ const db=await database();try{
+ await as(db,provider);
+ await assert.rejects(db.query("insert into leake_offers(provider_id,category,title,status) values($1,'credit_referral','Example credit','published')",[provider]),/leake_credit_terms/);
+ const o=await one(db,"insert into leake_offers(provider_id,category,title,status,eligibility,external_url,credit_expires_on,approved_uses,card_required,outside_funding_required) values($1,'credit_referral','Example credit','published','Cohort founders','https://example.invalid/credit','2099-01-01','Development only',false,true) returning id",[provider]);
+ await as(db,founderA);await assert.rejects(db.query("insert into leake_credit_referrals(offer_id,status) values($1,'applied')",[o.id]),/row-level security/);
+ await as(db,coordinator);await db.query('update leake_offers set verified_at=now() where id=$1',[o.id]);
+ await as(db,founderA);await db.query("insert into leake_credit_referrals(offer_id,status) values($1,'applied')",[o.id]);await db.query("update leake_credit_referrals set status='received' where offer_id=$1",[o.id]);
+ await as(db,founderB);assert.equal(await count(db,'leake_credit_referrals'),0);
+ await as(db,provider);assert.equal(await count(db,'leake_credit_referrals'),0);await db.query("update leake_offers set approved_uses='Testing only' where id=$1",[o.id]);
+ assert.equal((await one(db,'select verified_at from leake_offers where id=$1',[o.id])).verified_at,null);
+ await as(db,coordinator);assert.equal(await count(db,'leake_credit_referrals'),1);
  }finally{await db.close();}
 });
