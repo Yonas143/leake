@@ -13,7 +13,12 @@ export async function createOffer(form: FormData) {
   const externalUrl = text(form, 'external_url', 500) || null;
   if (!categories.includes(category) || title.length < 3) back(page, 'Choose a resource type and give the offer a title of at least 3 characters.');
   if (externalUrl && !externalUrl.startsWith('https://')) back(page, 'Links must start with https://');
+  if(category==='credit_referral' && (!text(form,'eligibility',1000) || !externalUrl || !text(form,'approved_uses',1000) || !text(form,'credit_expires_on',10) || !['yes','no'].includes(text(form,'card_required',3)) || !['yes','no'].includes(text(form,'outside_funding_required',3)))) back(page,'Credit referrals need eligibility, expiry, approved uses, a provider link and confirmed card/funding requirements.');
   const { error } = await supabase.from('leake_offers').insert({
+    credit_expires_on: category==='credit_referral'?text(form,'credit_expires_on',10)||null:null,
+    approved_uses: category==='credit_referral'?text(form,'approved_uses',1000)||null:null,
+    card_required: category==='credit_referral'?form.get('card_required')==='yes':null,
+    outside_funding_required: category==='credit_referral'?form.get('outside_funding_required')==='yes':null,
     provider_id: user.id, category, title, status: 'published', external_url: externalUrl,
     description: text(form, 'description', 2000), location: text(form, 'location', 200) || null,
     eligibility: text(form, 'eligibility', 1000) || null, accessibility: text(form, 'accessibility', 500) || null,

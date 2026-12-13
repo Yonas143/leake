@@ -10,7 +10,7 @@ export type PilotData = { requests: PilotRow[]; bookings: PilotRow[]; slots: Pil
 export type PilotView = {
   mode: 'demo' | 'live';
   /** Why demo data is shown, for the banner. */
-  reason?: 'not-configured' | 'signed-out' | 'not-coordinator' | 'unavailable';
+  reason?: 'not-configured' | 'signed-out' | 'not-coordinator' | 'unavailable' | 'too-large';
   viewer: { name: string; detail: string };
   data: PilotData;
   teams: Record<string, string>;
@@ -41,16 +41,19 @@ export const loadPilot = cache(async (): Promise<PilotView> => {
     if(expiryError) return demo('unavailable');
     const {data: costRows,error: costError}=await supabase.from('leake_pilot_costs').select('minutes,hourly_rate_etb,expense_etb,staff_in_kind').eq('pilot_id',settings.id).limit(10000);
     if(costError) return demo('unavailable');
-    const [requests, bookings, slots, offers, introductions, profiles] = await Promise.all([
-      supabase.from('leake_requests').select('id,founder_id,category,need,needed_by,status,close_reason,owner_id,reviewed_at,created_at,updated_at').eq('pilot_id',settings.id).order('created_at', { ascending: false }).limit(500),
-      supabase.from('leake_bookings').select('id,request_id,slot_id,status,confirmed_at,used_on,founder_confirmed').limit(1000),
+    const requests=await supabase.from('leake_requests').select('id,founder_id,category,need,needed_by,status,close_reason,owner_id,reviewed_at,created_at,updated_at').eq('pilot_id',settings.id).order('created_at',{ascending:false}).limit(500);
+    if(requests.error) return demo('unavailable');
+    const requestIds=(requests.data??[]).map(r=>r.id);
+    const [bookings, slots, offers, introductions, profiles] = await Promise.all([
+      requestIds.length ? supabase.from('leake_bookings').select('id,request_id,slot_id,status,confirmed_at,used_on,founder_confirmed').in('request_id',requestIds).limit(1000) : Promise.resolve({data:[],error:null}),
       supabase.from('leake_slots').select('id,offer_id,starts_at,ends_at,capacity,status').limit(1000),
-      supabase.from('leake_offers').select('id,provider_id,category,title,description,eligibility,accessibility,cost_note,external_url,location,cancellation_terms,status,verified_at').limit(500),
-      supabase.from('leake_introductions').select('id,request_id,slot_id,status,founder_consent,provider_consent,created_at').limit(1000),
+      supabase.from('leake_offers').select('id,provider_id,category,title,description,eligibility,accessibility,cost_note,external_url,credit_expires_on,approved_uses,card_required,outside_funding_required,location,cancellation_terms,status,verified_at').limit(500),
+      requestIds.length ? supabase.from('leake_introductions').select('id,request_id,slot_id,status,founder_consent,provider_consent,created_at').in('request_id',requestIds).limit(1000) : Promise.resolve({data:[],error:null}),
       supabase.from('leake_profiles').select('user_id,display_name,organisation').limit(1000),
     ]);
     const failed = [requests, bookings, slots, offers, introductions, profiles].find(r => r.error);
     if (failed) return demo('unavailable', { name: user.email ?? 'Signed in', detail: 'Pilot tables unavailable' });
+    if((requests.data?.length??0)>=500 || (bookings.data?.length??0)>=1000 || (slots.data?.length??0)>=1000 || (offers.data?.length??0)>=500 || (introductions.data?.length??0)>=1000 || (profiles.data?.length??0)>=1000 || (costRows?.length??0)>=10000) return demo('too-large');
     const teams = Object.fromEntries((profiles.data ?? []).map(p => [p.user_id, p.organisation || p.display_name]));
     const owner = (id: string | null) => (id && teams[id]) || (id ? 'Coordinator' : 'Unassigned');
     return {
@@ -76,5 +79,6 @@ export const demoReasonText: Record<NonNullable<PilotView['reason']>, string> = 
   'not-configured': 'Supabase isn’t configured for this deployment.',
   'signed-out': 'Sign in with a coordinator account to see live pilot data.',
   'not-coordinator': 'This account isn’t a pilot coordinator.',
+  'too-large': 'This deployment’s pilot data limit was reached. Live metrics are hidden until the loader is paginated; these numbers are fictional.',
   unavailable: 'The pilot tables aren’t available yet. Apply the pilot migration first.',
 };
