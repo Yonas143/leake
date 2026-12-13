@@ -40,14 +40,31 @@ export function renderMarkdown(markdown) {
   let para = [];
   let list = null; // { tag, items }
   let quote = [];
+  let table = null; // rows of cells
+  const flushTable = () => {
+    if (!table) return;
+    const [head, ...rows] = table;
+    html.push(`<div class="table"><table><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    table = null;
+  };
   const flushPara = () => { if (para.length) { html.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
   const flushList = () => { if (list) { html.push(`<${list.tag}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; } };
   const flushQuote = () => { if (quote.length) { html.push(`<blockquote><p>${inline(quote.join(' '))}</p></blockquote>`); quote = []; } };
-  const flush = () => { flushPara(); flushList(); flushQuote(); };
+  const flush = () => { flushPara(); flushList(); flushQuote(); flushTable(); };
 
   for (const raw of lines) {
     const line = raw.trimEnd();
     if (!line.trim()) { flush(); continue; }
+    const slot = /^\[\[([a-z][a-z0-9-]*)\]\]$/.exec(line.trim());
+    if (slot) { flush(); html.push(`<div data-slot="${slot[1]}"></div>`); continue; }
+    if (/^\|.*\|$/.test(line.trim())) {
+      flushPara(); flushList(); flushQuote();
+      const cells = line.trim().slice(1, -1).split('|').map(c => c.trim());
+      if (cells.every(c => /^:?-{3,}:?$/.test(c))) continue; // the header separator row
+      (table ||= []).push(cells);
+      continue;
+    }
+    flushTable();
     const heading = /^(#{1,4})\s+(.*)$/.exec(line);
     if (heading) {
       flush();

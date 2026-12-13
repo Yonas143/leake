@@ -36,3 +36,10 @@ test('every story in content/stories is valid', () => {
   assert.ok(stories.length >= 1);
   for (const s of stories) assert.match(s.slug, /^[a-z0-9-]+$/);
 });
+
+test('pipe tables and slots render', () => {
+  const { html } = renderMarkdown('| Tax | Rate |\n| --- | --- |\n| VAT | **15%** |\n\n[[sponsor]]');
+  assert.match(html, /<th scope="col">Tax<\/th>/);
+  assert.match(html, /<td><strong>15%<\/strong><\/td>/);
+  assert.match(html, /<div data-slot="sponsor"><\/div>/);
+});
