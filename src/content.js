@@ -159,9 +159,76 @@ export function getStory(slug) {
   return existsSync(file) ? toStory(slug, readFileSync(file, 'utf8')) : null;
 }
 
-/** The starter kit page under content/starter-kit, with its front matter. */
-export function getPage(name) {
-  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`content/starter-kit/${name}.md: bad page name`);
-  const { data, body } = parseFrontMatter(readFileSync(join(process.cwd(), 'content', 'starter-kit', `${name}.md`), 'utf8'));
-  return { data, ...renderMarkdown(body) };
+// The starter kit: one markdown file per topic in content/starter-kit/<kit>/, named "NN-slug.md" so the
+// number sets the reading order. _kit.md holds the kit's own title, lead and review date.
+
+/** The categories a topic can sit in, in the order the hub shows them. */
+export const KIT_CATEGORIES = [
+  { id: 'plan', name: 'Plan', blurb: 'Decide what you are registering and how, before you spend anything.' },
+  { id: 'office', name: 'Office and address', blurb: 'The registered address comes first. Where to find one, and what it costs.' },
+  { id: 'register', name: 'Register', blurb: 'From a reserved name to a licensed company, with the offices and papers on the way.' },
+  { id: 'abroad', name: 'From abroad', blurb: 'For diaspora founders, Yellow Card holders and teams with a foreign co-founder.' },
+  { id: 'tax', name: 'Tax and compliance', blurb: 'What you file every month and year once the company exists, and how to keep up.' },
+  { id: 'grow', name: 'Grow', blurb: 'Startup designation, its benefits, and the official portals you will keep using.' },
+];
+
+/** Who the reader is: the first question the hub asks. */
+export const KIT_AUDIENCES = [
+  { id: 'local', name: 'I live in Ethiopia', short: 'Living in Ethiopia', hint: 'Founding at home, as a citizen or resident' },
+  { id: 'diaspora', name: 'Ethiopian citizen abroad', short: 'Citizen abroad', hint: 'You hold an Ethiopian passport and live outside the country' },
+  { id: 'origin', name: 'Ethiopian origin, foreign passport', short: 'Yellow Card holder', hint: 'You hold, or can get, the Ethiopian-origin ID (Yellow Card)' },
+  { id: 'foreign', name: 'With a foreign co-founder', short: 'Foreign co-founder', hint: 'Someone on the cap table is not Ethiopian or of Ethiopian origin' },
+];
+
+/** Where the reader is: the second question. */
+export const KIT_STAGES = [
+  { id: 'idea', name: 'Exploring', hint: 'Deciding whether, and how, to register' },
+  { id: 'registering', name: 'Registering', hint: 'Ready to file, get a TIN and a licence' },
+  { id: 'running', name: 'Already registered', hint: 'Running the company: tax, staff and growth' },
+];
+
+const ids = items => items.map(i => i.id);
+const plainText = html => html.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+/** One topic file's fields, checked. Throws with the file name when a field is missing or unknown. */
+export function toTopic(file, source) {
+  const where = `content/starter-kit/…/${file}`;
+  const named = /^(\d+)-([a-z0-9-]+)\.md$/.exec(file);
+  if (!named) throw new Error(`${where}: name topic files "NN-slug.md"`);
+  const { data, body } = parseFrontMatter(source);
+  for (const key of ['title', 'summary', 'category', 'for', 'stage']) {
+    if (!data[key]) throw new Error(`${where}: "${key}" is missing from the front matter`);
+  }
+  if (!ids(KIT_CATEGORIES).includes(data.category)) throw new Error(`${where}: category must be one of ${ids(KIT_CATEGORIES).join(', ')}`);
+  const audience = data.for.trim() === 'everyone' ? ids(KIT_AUDIENCES) : list(data.for);
+  for (const a of audience) if (!ids(KIT_AUDIENCES).includes(a)) throw new Error(`${where}: "for" must be "everyone" or some of ${ids(KIT_AUDIENCES).join(', ')}`);
+  const stages = list(data.stage);
+  for (const s of stages) if (!ids(KIT_STAGES).includes(s)) throw new Error(`${where}: stage must be some of ${ids(KIT_STAGES).join(', ')}`);
+  const rendered = renderMarkdown(body);
+  const text = plainText(rendered.html);
+  return {
+    slug: named[2], order: Number(named[1]), title: data.title, summary: data.summary, category: data.category,
+    audience, everyone: audience.length === KIT_AUDIENCES.length, stages,
+    minutes: Math.max(1, Math.ceil(text.split(' ').length / 220)), text, file, ...rendered,
+  };
 }
+
+/** A kit's front matter, closing note and topics in reading order. */
+export function getKit(name = 'ethiopia') {
+  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`content/starter-kit/${name}: bad kit name`);
+  const dir = join(process.cwd(), 'content', 'starter-kit', name);
+  const { data, body } = parseFrontMatter(readFileSync(join(dir, '_kit.md'), 'utf8'));
+  const topics = readdirSync(dir)
+    .filter(f => f.endsWith('.md') && !f.startsWith('_') && f.toLowerCase() !== 'readme.md')
+    .map(f => toTopic(f, readFileSync(join(dir, f), 'utf8')))
+    .sort((a, b) => a.order - b.order);
+  const seen = new Set();
+  for (const t of topics) {
+    if (seen.has(t.slug)) throw new Error(`content/starter-kit/${name}: two topics are called "${t.slug}"`);
+    seen.add(t.slug);
+  }
+  return { name, data, closing: renderMarkdown(body).html, topics };
+}
+
+/** The topics for one kind of reader at one stage, in reading order. */
+export const kitPath = (topics, audience, stage) => topics.filter(t => t.audience.includes(audience) && t.stages.includes(stage));
