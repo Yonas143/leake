@@ -1,10 +1,11 @@
 import 'server-only';
+import { accountsConfigured } from './supabase/config';
 import { redirect } from 'next/navigation';
 import { createClient } from './supabase/server';
 
 /** The signed-in user and a Supabase client, or a redirect to the account page with a message. */
 export async function requireUser(returnTo: string) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) redirect(`/account?notice=${encodeURIComponent('Accounts are not configured on this deployment yet.')}`);
+  if (!accountsConfigured()) redirect(`/account?notice=${encodeURIComponent('Accounts are not configured on this deployment yet.')}`);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/account?notice=${encodeURIComponent('Sign in to continue.')}&next=${encodeURIComponent(returnTo)}`);

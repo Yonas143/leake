@@ -38,9 +38,9 @@ export default function StarterKit() {
           <ul className="kt-facts">
             <li><strong>{kit.topics.length}</strong> short topics</li>
             <li><strong>{KIT_CATEGORIES.length}</strong> categories</li>
-            <li>Reviewed <strong>{kit.data.reviewed}</strong></li>
+            <li>Sources checked <strong>{kit.data.reviewed}</strong></li>
           </ul>
-          <p className="kt-disclaimer">General information, not legal or tax advice. Check each step with the office it names, and with a licensed Ethiopian lawyer or accountant before you sign or pay.</p>
+          <p className="kt-disclaimer">General information, not legal or tax advice. Check each step with the office it names, and with a licensed Ethiopian lawyer or accountant before you sign or pay. Independent local professional review is still pending.</p>
         </>}
         closing={<div className="kt-close__box">
           <div>
@@ -49,6 +49,7 @@ export default function StarterKit() {
           </div>
           <div className="ct-actions">
             <a className="ct-btn" href={`${REPO}/issues/new?template=starter-kit.yml`}>Suggest a correction</a>
+            <a className="ct-btn ct-btn--ghost" href="/starter-kit/report">Report fees and timing</a>
             <a className="ct-btn ct-btn--ghost" href="/for-you">Read founder stories</a>
           </div>
         </div>}

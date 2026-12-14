@@ -1,7 +1,7 @@
 /* Pilot dashboard. Scoped to .lk-app so the landing page styles and these never collide. */
 .lk-app {
   --lk-bg: #070b1c; --lk-side: #0a0f24; --lk-card: #0e1530; --lk-card-2: #121a3a; --lk-line: #1e2850; --lk-line-2: #2a3663;
-  --lk-text: #eef1ff; --lk-muted: #a3acd3; --lk-faint: #6c76a3;
+  --lk-text: #eef1ff; --lk-muted: #a3acd3; --lk-faint: #99a5cf;
   --lk-green: #6c8cff; --lk-blue: #5ad1ff; --lk-amber: #ff8a3d; --lk-violet: #ffc857; --lk-red: #ff6b7a;
   --lk-radius: 14px; --lk-font: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; background: var(--lk-bg); color: var(--lk-text);
@@ -11,10 +11,12 @@
 .lk-app h1, .lk-app h2, .lk-app h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--lk-text); }
 .lk-app h1 { font-size: 20px; } .lk-app h2 { font-size: 15px; } .lk-app h3 { font-size: 14px; }
 .lk-app p { margin: 0; } .lk-app a { color: inherit; text-decoration: none; }
-.lk-app :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--lk-green); outline-offset: 2px; }
+.lk-app :is(a, button, input, select, textarea, summary, .lk-table-wrap):focus-visible { outline: 2px solid var(--lk-green); outline-offset: 2px; }
 .lk-icon { flex: none; }
 
 /* sidebar */
+.lk-app .lk-skip { position: fixed; z-index: 10; left: 12px; top: 12px; transform: translateY(-200%); padding: 12px; background: var(--lk-card); color: var(--lk-text); }
+.lk-app .lk-skip:focus { transform: none; }
 .lk-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 14px; padding: 18px 14px; overflow-y: auto;
   background: var(--lk-side); border-right: 1px solid var(--lk-line); }
 .lk-logo { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.04em; color: var(--lk-green) !important; }
@@ -183,4 +185,11 @@
   .lk-app { display: block; background: #fff; color: #111; }
   .lk-side, .lk-demo a, .lk-top__actions { display: none; }
   .lk-card, .lk-report dl div { border-color: #ccc; background: #fff; color: #111; }
+}
+@media print {
+  .lk-main { padding: 0; }
+  .lk-card { break-inside: avoid; }
+  .lk-report { display: block; max-width: none; }
+  .lk-report .lk-card { margin-bottom: 12px; }
+  .lk-report dt, .lk-report .lk-caption, .lk-bullets li, .lk-rows, .lk-top p, .lk-demo { color: #222; }
 }

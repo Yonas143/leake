@@ -6,4 +6,4 @@ for: diaspora, origin
 stage: registering, running
 ---
 
-The National Bank of Ethiopia's foreign exchange directive [FXD/01/2024](https://nbe.gov.et/wp-content/uploads/2024/07/FXD012024-FOREIGN-EXCHANGE-.pdf) covers foreign currency accounts for non-resident Ethiopians and people of Ethiopian origin. It was eased in February 2026 by [FXD/04/2026](https://nbe.gov.et/wp-content/uploads/2026/02/DIRECTIVE-NO.-FXD042026-1.pdf), which removed the minimum deposit to open an account. Ask your bank which account fits a founder bringing in capital.
+[National Bank directive FXD/04/2026](https://nbe.gov.et/wp-content/uploads/2026/02/DIRECTIVE-NO.-FXD042026-1.pdf) leaves the account-opening minimum to each bank. [FXD/05/2026](https://nbe.gov.et/files/fxd-05-2026/) addresses import arrangements for foreign-currency account holders. Ask the bank separately about account eligibility, capital transfers and proof of funds.

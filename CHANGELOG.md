@@ -11,6 +11,7 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 
 ### Added
 
+- Added [contributor instructions](AGENTS.md), a [marketplace PRD](docs/PRD.md) and a [short software design](docs/SDD.md) for review. No marketplace feature is enabled by this change.
 - Project rules: [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), [governance](GOVERNANCE.md), [support](SUPPORT.md), [roadmap](ROADMAP.md) and this changelog.
 - A fuller [contributing guide](CONTRIBUTING.md) with data rules, setup, project layout, checks and review.
 - A pull request template, code owners, and an issue chooser that points security and conduct reports to private channels.

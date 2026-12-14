@@ -36,7 +36,7 @@ Private request → coordinator review → provider confirms capacity → both s
 
 | Step | Table and rule | Page |
 | --- | --- | --- |
-| Profile and private contact details | `leake_profiles` (visible to members), `leake_contacts` (owner and coordinators only) | `/onboarding` |
+| Profile and private contact details | `leake_profiles` (visible to members), `leake_contacts` (owner only) | `/onboarding` |
 | Offer real capacity | `leake_offers` and `leake_slots`. Only coordinators set `verified_at`; editing what’s offered clears it. Unverified offers aren’t listed or counted. | `/provider`, `/explore` |
 | Private request | `leake_requests`. Founders read and correct only their own, and only until review. Providers never read requests. | `/requests` |
 | Coordinator review | Coordinators (`leake_coordinators`) and admins review, assign and propose. Private notes live in `leake_request_notes`. | `/dashboard/requests` |
@@ -67,3 +67,42 @@ The tests in `test/pilot-database.test.js` follow the brief’s acceptance check
 2. Identify one hub decision-maker and ask for a short conversation about one resource they manage today.
 3. Before recruiting: verify private intake with synthetic data, confirm at least five real slots, define costs and cancellation terms, agree how completed use is reported, and assign an owner to each request.
 4. At day 30: review completed uses, the baseline, staff effort and the hub’s willingness to fund a repeat. Automate only the biggest proven bottleneck.
+
+## Working days and public holidays
+
+`workingDaysBetween(from, to, holidays)` accepts Gregorian `YYYY-MM-DD` dates. `summarize(data, {now, pilot, holidays})` passes the same list to confirmation-time and stalled-request calculations. The start day is excluded, the end day included, weekends excluded and duplicate holidays ignored. Existing callers use an empty list until a pilot-specific calendar is supplied; do not describe those counts as holiday-adjusted.
+
+Before a cohort, the coordinator must confirm the Gregorian holiday dates with the host's published closure calendar and current Ethiopian official holiday announcements. Religious dates may need confirmation. Record the source, year and verification date alongside the pilot's list. Do not reuse a previous year's calendar or silently treat example test dates as an official calendar.
+
+The sponsor report offers a fixed, aggregate-only CSV and browser print/PDF. Live export uses the same coordinator-gated data loader as the page. Signed-out and unconfigured deployments export explicitly labelled fictional demo data; missing live cost records export as “Not recorded,” never zero.
+
+## Cohort settings, expiry and costs
+
+Coordinators use `/dashboard/settings` to confirm dates, targets, baseline, holidays and the unanswered-proposal expiry threshold (initially three working days). The migration seeds a clearly named draft cohort; its numbers are not evidence of a real hub agreement. One cohort is active at a time. Requests retain their cohort ID when a later cohort is activated; active dashboard metrics filter by that ID. Offers remain the shared hub catalogue. An administrator can create a later cohort and switch the active flag transactionally; there is no automatic cohort rollover.
+
+On coordinator dashboard/report loads, the operator-only expiry RPC marks overdue proposals expired and returns requests to reviewed. Expired introductions appear in reasons for non-use, with an explicit replacement next step. The coordinator should offer one replacement, then close with a reason if it cannot be fulfilled. No background schedule or email reminder is claimed. Cancelling a booking withdraws its accepted introduction and frees the request and slot for a new consent-based proposal.
+
+Weekly cost records contain actual minutes, a documented hourly valuation, expenses and an in-kind flag. The report includes contributed staff time in economic cost instead of treating it as free; no records means “Not recorded.” Cost entries are append-only from client sessions. An administrator must investigate/correct mistaken entries before sharing the report. Keep receipts and personal details out of note fields and aggregate exports.
+
+The current small-cohort loader refuses to display live aggregate totals when a query reaches its row cap (500 requests/offers, 1,000 bookings/slots/introductions/profiles, 10,000 weekly costs). It shows explicitly fictional demo data with a capacity warning instead of silently exporting truncated totals. Paginate these queries before expanding beyond the pilot. Bookings and introductions are filtered by the active cohort's request IDs in the database.
+
+## Acceptance record for 13 December 2026
+
+The hosted API responded to Auth settings. Its Data API returned PGRST205 for the request and submission tables. Existing migrations and schema exposure need inspection with the owning project account. No pilot participants were enrolled. No hosted acceptance, advisor clearance or live coordinator dashboard has been verified.
+
+A local check found that the operator role could answer for another person and read raw contacts. The mutual consent migration restricts each answer to its owner. Only the accepted pair can request the contact emails. A coordinator can still propose, withdraw or expire an introduction. Phone numbers stay private. Existing accepted records lacking consent must be reviewed separately. Never backfill consent on behalf of participants.
+
+The local PostgreSQL test in `test/pilot-acceptance.test.js` passed using all migrations, two unrelated synthetic founders, a provider and a non-admin coordinator. It exercised private read and correction, note isolation, single and mutual consent, decline, expiry, cancellation, reuse of a single place and scoped removal of a cancelled case. It verified that rollback left no test accounts or pilot data. The removal check covers only requests, related notes, introductions, bookings and contacts. Auth, Blob, backups, safety holds and partner copies still require operational review.
+
+### Hosted verification
+
+1. Confirm the project identity, take an inventory of existing tables, permissions, hooks and migration history, and inspect the security advisors. Apply only missing migrations in timestamp order after reviewing differences. Validate that the new tables are exposed to the intended roles. Do not use a public API key for administration.
+2. Check for accepted rows without both decisions. Resolve them with fresh consent or withdrawal and validate the constraint only when the count is zero.
+
+```sql
+select count(*) from public.leake_introductions
+where status = 'accepted' and (founder_consent is not true or provider_consent is not true);
+```
+
+3. On a disposable hosted test branch with matching schema and no external hooks, run the whole `supabase/tests/pilot_acceptance.sql` file in one database session. It uses synthetic addresses, switches roles to exercise RLS and rolls back. Do not run individual statements or replace the final rollback. Record any errors without personal data. This checks database roles. It does not establish that deployed sessions or email work.
+4. Verify a separate non-admin coordinator account by its confirmed Auth UUID before assigning it. Repeat the intake, correction, decline, replacement, mutual acceptance and cancellation flow with four isolated browser sessions and synthetic accounts. Confirm that the coordinator sees live records, that neither member sees another person's private requests, and that cancellation removes access to the contact. Check security advisors again. Record project, revision, date, outcomes and cleanup before inviting the cohort.

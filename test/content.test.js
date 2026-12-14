@@ -70,7 +70,7 @@ test('the Ethiopia kit gives every reader at every stage a path, and fills every
 
 test('links between starter kit topics point at topics that exist', () => {
   const kit = getKit('ethiopia');
-  const slugs = new Set(kit.topics.map(t => t.slug));
+  const slugs = new Set([...kit.topics.map(t => t.slug), 'report']); // report is the private fee form, not a topic
   for (const t of kit.topics) {
     for (const [, slug] of t.html.matchAll(/href="\/starter-kit\/([a-z0-9-]+)/g)) assert.ok(slugs.has(slug), `${t.file} links to missing topic ${slug}`);
   }

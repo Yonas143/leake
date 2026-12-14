@@ -6,7 +6,7 @@ import { nextStep, ageInDays, byAttention, categoryLabel } from './helpers';
 
 export default async function Overview() {
   const view = await loadPilot();
-  const s = summarize(view.data, { now: view.now });
+  const s = summarize(view.data, { now: view.now, pilot: view.pilot, holidays: view.holidays });
   const report = view.costs ? sponsorReport(s, view.costs) : null;
   const rows = byAttention(view.data.requests, s.requests.stalledIds).slice(0, 6);
   const team = (id: string) => view.teams[id] ?? 'Founder';
@@ -80,7 +80,7 @@ export default async function Overview() {
 
       <article className="lk-card lk-card--table">
         <header className="lk-card__head"><div><h2>Request pipeline</h2><p>{s.requests.open} open of {s.requests.total}</p></div><Link className="lk-btn" href="/dashboard/requests">All requests</Link></header>
-        <div className="lk-table-wrap">
+        <div className="lk-table-wrap" role="region" aria-label="Recent requests" tabIndex={0}>
           <table className="lk-table">
             <thead><tr><th scope="col">Team</th><th scope="col">Need</th><th scope="col">Stage</th><th scope="col">Next step</th><th scope="col" className="lk-num">Idle</th></tr></thead>
             <tbody>{rows.map(r => <tr key={r.id} className={s.requests.stalledIds.includes(r.id) ? 'is-stalled' : ''}>

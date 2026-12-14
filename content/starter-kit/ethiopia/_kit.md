@@ -1,6 +1,7 @@
 ---
 title: Register your startup in Ethiopia
-lead: The steps, the offices and the documents to go from an idea to a registered company, for founders living in Ethiopia and in the diaspora. Every claim links to its source.
+lead: A working checklist for local and diaspora founders. Check the rules for your business form and activity before paying a fee or signing a lease.
+
 reviewed: 13 December 2026
 ---
 

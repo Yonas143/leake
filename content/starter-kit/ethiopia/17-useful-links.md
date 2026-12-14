@@ -10,7 +10,7 @@ stage: registering, running
 - [Ministry of Revenues](https://www.mor.gov.et): TIN and tax
 - [Ethiopian Investment Commission](https://investethiopia.gov.et/): investment permits and incentives
 - [Mesob](https://mesobcenter.et/): the one-stop service centre
-- [Yaltopia Bill](https://yaltopiabill.com) (sponsor): invoices, payroll and tax records
+- [Yaltopia Bill](https://yaltopiabill.com) (sponsor): product information
 - [StartupET](https://startupethiopia.et/): startup designation
 - [National Bank of Ethiopia, foreign exchange](https://nbe.gov.et/fx): directives for diaspora and foreign currency accounts
 - [Commercial Code, Proclamation 1243/2021](https://www.wipo.int/wipolex/en/legislation/details/21658)

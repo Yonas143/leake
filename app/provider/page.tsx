@@ -1,3 +1,4 @@
+import ReportIntroduction from '../report-introduction';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import SubmitButton from '../submit-button';
@@ -22,6 +23,17 @@ export default async function Provider({ searchParams }: { searchParams: Promise
     supabase.from('leake_bookings').select('id,introduction_id,slot_id,status,used_on').in('slot_id', slotIds),
   ]) : [{ data: [], error: null }, { data: [], error: null }];
   const unavailable = offers.error || slots.error || intros.error || bookings.error;
+  const founderEmails = new Map<string, string>();
+  const completed = new Set((bookings.data ?? []).filter(b => b.status !== 'confirmed').map(b => b.introduction_id));
+  const accepted = (intros.data ?? []).filter(i => i.status === 'accepted' && !completed.has(i.id));
+  await Promise.all(accepted.map(async intro => {
+    const { data } = await supabase.rpc('leake_introduction_contacts', { intro: intro.id });
+    if (data?.[0]?.founder_email) founderEmails.set(intro.id, data[0].founder_email);
+  }));
+  function founderContact(id: string) {
+    const email = founderEmails.get(id);
+    return email ? <p className="portal-notice">Contact the founder at <a href={`mailto:${email}`}>{email}</a> to confirm the details.</p> : null;
+  }
   const slotLabel = (id: string) => { const s = (slots.data ?? []).find(x => x.id === id); return s ? when(s.starts_at) : ''; };
 
   return <div className="portal wrap">
@@ -41,15 +53,18 @@ export default async function Provider({ searchParams }: { searchParams: Promise
           {(intros.data ?? []).filter(i => i.status === 'accepted' && !(bookings.data ?? []).some(b => b.introduction_id === i.id && b.status !== 'cancelled')).map(i => <article className="submission-item" key={i.id}>
             <div className="submission-meta"><span>{slotLabel(i.slot_id)}</span><span className="stage">Both accepted</span></div>
             <p className="submission-message">{i.summary}</p>
+            {founderContact(i.id)}
             <form action={confirmBooking}><input type="hidden" name="intro" value={i.id} /><input type="hidden" name="slot" value={i.slot_id} /><input type="hidden" name="request" value={i.request_id} />
               <SubmitButton>Confirm the booking</SubmitButton></form>
           </article>)}
           {!(intros.data ?? []).some(i => (i.status === 'proposed' && i.provider_consent == null) || i.status === 'accepted') && <p>Nothing is waiting for you.</p>}
         </section>
 
+        <section className="saved-submissions"><h2>Report an introduction</h2>{(intros.data??[]).map(i=><div key={i.id}><p>{i.summary}</p><ReportIntroduction id={i.id} returnTo="/provider"/></div>)}</section>
         <section className="saved-submissions"><h2>Bookings</h2>
           {(bookings.data ?? []).filter(b => b.status === 'confirmed').map(b => <article className="submission-item" key={b.id}>
             <div className="submission-meta"><span>{slotLabel(b.slot_id)}</span><span className="stage">Booked</span></div>
+            {founderContact(b.introduction_id)}
             <form action={recordOutcome} className="portal-form"><input type="hidden" name="id" value={b.id} />
               <label>What happened?<select name="outcome" defaultValue="used"><option value="used">The resource was used</option><option value="no_show">No-show</option><option value="cancelled">Cancelled</option></select></label>
               <label>Date used<input type="date" name="used_on" /></label>
@@ -82,6 +97,7 @@ export default async function Provider({ searchParams }: { searchParams: Promise
               <label>Cancellation terms<input name="cancellation_terms" maxLength={500} placeholder="24 hours notice" /></label>
               <label>Cost or sponsor cover<input name="cost_note" maxLength={300} placeholder="Free for the cohort; covered by the sponsor" /></label>
               <label>Link for credit programs (https)<input name="external_url" type="url" maxLength={500} /></label>
+              <fieldset><legend>Credit referral terms (required for credit programs only)</legend><label>Expiry date<input type="date" name="credit_expires_on"/></label><label>Approved uses<input name="approved_uses" maxLength={1000}/></label><label>Payment card required?<select name="card_required"><option value="">Confirm with the program</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Outside funding required?<select name="outside_funding_required"><option value="">Confirm with the program</option><option value="yes">Yes</option><option value="no">No</option></select></label><p>No sharing, pooling or resale. Never submit account keys, organization IDs or credit balances.</p></fieldset>
               <label>Details<textarea name="description" rows={3} maxLength={2000} /></label>
               <p className="caption">Leake never holds money. If there is a fee, it stays between you and the founder or sponsor.</p>
               <SubmitButton>Save offer</SubmitButton></form></details>

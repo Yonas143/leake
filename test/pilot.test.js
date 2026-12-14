@@ -41,3 +41,13 @@ test('the sponsor report is aggregated and prices each verified use', () => {
   assert.ok(!JSON.stringify(report).includes('demo-founder'), 'no founder identifiers in the report');
   assert.equal(sponsorReport(summarize({ requests: [], bookings: [], slots: [], offers: [] }), demoCosts).cost.perUseEtb, null);
 });
+
+test('holiday weeks exclude supplied holidays without double-counting weekends or duplicates',()=>{
+ assert.equal(workingDaysBetween('2027-01-06','2027-01-11',['2027-01-07','2027-01-07','2027-01-09']),2);
+ assert.equal(workingDaysBetween('2027-01-07','2027-01-07',['2027-01-07']),0);
+ const regular=summarize(demoData,{now:demoNow});
+ const holidays=['2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-25','2027-01-26','2027-01-27','2027-01-28'];
+ const holiday=summarize(demoData,{now:demoNow,holidays});
+ assert.ok(holiday.timeToConfirmation.medianDays<regular.timeToConfirmation.medianDays);
+ assert.ok(holiday.requests.stalled<regular.requests.stalled);
+});

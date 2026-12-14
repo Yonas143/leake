@@ -8,7 +8,7 @@ stage: registering
 
 # 5. Get a tax identification number (TIN)
 
-The [Ministry of Revenues](https://www.mor.gov.et) issues the TIN, more and more often as part of registration, and its desk at Mesob handles tax registration. You must register for tax within 21 days of becoming liable ([secondary source](https://www.lookuptax.com/docs/tax-identification-number/ethiopia-tax-id-guide)). *Check with a lawyer* whether eTrade issues yours automatically.
+Check your registration receipt for a TIN. If it is missing, ask the [Ministry of Revenues](https://www.mor.gov.et) or the local tax office to check for an existing record before you apply. Confirm your filing portal and first due date there.
 
 # 6. Get your business licence
 

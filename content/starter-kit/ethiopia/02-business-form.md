@@ -14,6 +14,6 @@ The Commercial Code, [Proclamation No. 1243/2021](https://www.wipo.int/wipolex/e
 - **Share company (S.C.).** At least 5 shareholders and a board of 3 to 13 directors; required for banks and insurers.
 - **Partnerships.** General, limited and limited liability partnerships, and joint ventures without a separate legal personality.
 
-> Minimum capital for a PLC: one guide says ETB 15,000, another ETB 15,000 or 50,000, and others say the 2021 Code removed it. *Check with a lawyer* and with your bank before you deposit.
+> [Commercial Code, Articles 496 and 535](https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf) set a floor of ETB 15,000 for both a private limited company and a one-member private limited company. Confirm whether later changes, sector rules or the bank require more, and when proof of deposit is due.
 
 A company exists only once it is entered in the Commercial Register. Anyone who signs contracts for it before then can be personally liable.

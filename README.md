@@ -43,6 +43,7 @@ The landing page and `/join/*` forms run without Supabase. For accounts, the adm
 
 ## Documentation
 
+- [Marketplace product requirements](docs/PRD.md) and [short software design](docs/SDD.md) for proposed startup, investor and in-kind introductions beyond the pilot.
 - [Pilot plan](docs/pilot-plan.md) and [feature roadmap](docs/feature-roadmap.md) with acceptance criteria
 - [Product brief](docs/product-brief.md), [pain points](docs/pain-points.md) and [illustrative case studies](docs/case-studies.md)
 - [Proposed user flow](docs/user-flow.md)

@@ -10,11 +10,11 @@ The registration and licensing law is [Proclamation No. 980/2016](https://chambe
 
 # 1. Reserve a name
 
-Submit three names in order of preference on eTrade. The reservation lapses if you do not go on to register.
+Use the [government business portal](https://www.business.gov.et/business/need/946b03bf-ee08-47c8-9a28-c86129175782) and eTrade to confirm the current name process and reservation period. Sole proprietors should request the individual trader checklist, including identification, tax registration, trade name and business address. The company formation steps below concern incorporated businesses.
 
 # 2. Draft and authenticate the memorandum
 
-Write the memorandum of association (and articles where your form needs them), listing the shareholders, capital, shares and managers. Have it authenticated by the Documents Authentication and Registration Service (DARA) or the trade office; Mesob hosts the authentication service too. Authenticate your office lease at the same visit.
+Prepare the memorandum or single-member declaration with your ownership, capital and management information. Ask the trade office which documents it authenticates in the portal and which must go to the Documents Authentication and Registration Service. Check the lease separately.
 
 # 3. Open a bank account and deposit the capital
 

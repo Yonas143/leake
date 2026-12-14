@@ -60,7 +60,7 @@ export default async function Topic({ params }: { params: Promise<{ topic: strin
             <div><dt>For</dt><dd>{who}</dd></div>
             <div><dt>Stage</dt><dd>{when}</dd></div>
             <div><dt>Reading</dt><dd>{t.minutes} min</dd></div>
-            <div><dt>Reviewed</dt><dd>{kit.data.reviewed}</dd></div>
+            <div><dt>Sources checked</dt><dd>{kit.data.reviewed}</dd></div>
           </dl>
         </div>
       </section>
