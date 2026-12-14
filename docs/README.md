@@ -1,5 +1,7 @@
 # Leake documentation
 
+- [Marketplace PRD](PRD.md) and [short software design](SDD.md) describe the proposed expansion beyond the [hub pilot](pilot-plan.md).
+- [Working on Leake](../AGENTS.md) covers repository conventions and verification.
 - [Technical requirements and technology stack](technical-requirements.md): which services we use, what each does, data ownership, and incomplete setup.
 - [Product brief](product-brief.md): why we build, who we serve, scope, and principles.
 - [Pain-point register](pain-points.md): hypotheses and questions for participant research.
