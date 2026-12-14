@@ -391,3 +391,10 @@ article > .kt-disclaimer { max-width: 68ch; margin-top: 32px; }
 .ct-chip { min-height: 44px; }
 .kt-onpage a { padding-block: 0; }
 .kt-cat li a { min-height: 44px; }
+.kt-crumbs { align-items: center; gap: 4px 10px; }
+.ct-foot__row { align-items: center; }
+.kt-side ol a { padding-block: 12px; }
+.ct .intake-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* the join forms' main button takes the shell's action colour */
+.ct .portal .button { background: var(--c-action); border-color: var(--c-action); color: #fff; font-weight: 600; border-radius: 10px; }
+.ct .portal .button:hover { background: var(--c-action-hover); color: #fff; }

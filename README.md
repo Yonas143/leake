@@ -49,7 +49,7 @@ The landing page and `/join/*` forms run without Supabase. For accounts, the adm
 - [Proposed user flow](docs/user-flow.md)
 - The public [Why Leake page](https://leake.vercel.app/why-leake)
 - [Founder stories](https://leake.vercel.app/for-you): one markdown file each in [`content/stories`](content/stories/README.md); add yours with a pull request
-- [Starter kit](https://leake.vercel.app/starter-kit) for registering a company in Ethiopia, for local and diaspora founders, in [`content/starter-kit`](content/starter-kit/ethiopia.md). It is general information, not legal advice; reviews are tracked in [issues labelled starter-kit](https://github.com/Yonas143/leake/issues?q=is%3Aissue+label%3Astarter-kit)
+- [Starter kit](https://leake.vercel.app/starter-kit) for registering a company in Ethiopia, for local and diaspora founders, in [`content/starter-kit/ethiopia`](content/starter-kit/ethiopia), one markdown file per topic. Readers answer two questions (who is founding, and at what stage) and get their own reading path, or browse six categories and search every topic. It is general information, not legal advice; reviews are tracked in [issues labelled starter-kit](https://github.com/Yonas143/leake/issues?q=is%3Aissue+label%3Astarter-kit)
 
 ## Contribute
 
