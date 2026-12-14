@@ -15,6 +15,16 @@ const OLD_ANCHORS: Record<string, string> = {
   'startup-designation': 'startup-designation', 'useful-links': 'useful-links',
 };
 
+/** A line icon for each category, drawn on a 24px grid. */
+const ICONS: Record<string, React.ReactNode> = {
+  plan: <><path d="M5 4h11l3 3v13H5z" /><path d="M9 10h6M9 14h6M9 18h3" /></>,
+  office: <><path d="M4 20V8l8-4 8 4v12" /><path d="M9 20v-6h6v6M4 20h16" /></>,
+  register: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
+  abroad: <><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16" /></>,
+  tax: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2" /></>,
+  grow: <><path d="M4 18l6-6 4 4 6-7" /><path d="M15 9h5v5" /></>,
+};
+
 const SUGGESTIONS = ['VAT', 'Yellow Card', 'coworking', 'TIN', 'power of attorney', 'salary tax'];
 
 const words = (q: string) => q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -233,7 +243,7 @@ export default function KitHub({ hero, topics, categories, audiences, stages, cl
               const readHere = items.filter(t => read.has(t.slug)).length;
               return (
                 <article className="kt-cat" key={c.id} data-cat={c.id} aria-labelledby={`cat-${c.id}`}>
-                  <div className="kt-cat__top"><span className="kt-cat__n">{String(i + 1).padStart(2, '0')}</span><span>{items.length} topics{readHere ? ` · ${readHere} read` : ''}</span></div>
+                  <div className="kt-cat__top"><span className="kt-cat__icon" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[c.id]}</svg></span><span className="kt-cat__n">{String(i + 1).padStart(2, '0')}</span><span>{items.length} topics{readHere ? ` · ${readHere} read` : ''}</span></div>
                   <h3 id={`cat-${c.id}`}>{c.name}</h3>
                   <p>{c.blurb}</p>
                   <ul>
