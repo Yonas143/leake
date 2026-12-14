@@ -107,6 +107,9 @@ Fill in the [pull request template](.github/pull_request_template.md): what chan
 - Reply to each review comment, push fixes as new commits, and let the reviewer resolve the thread.
 - Maintainers squash-merge, so the pull request title becomes the commit message: make it read well.
 
+- Curators reviewing founder stories or starter-kit guides follow the [curating checklist](content/CURATING.md).
+
+
 ## Licence
 
 Leake is [MIT licensed](LICENSE). By contributing you agree that your contribution is licensed under the same terms, and you confirm you have the right to submit it. Don't submit code, text or images copied from projects whose licence doesn't allow it.
