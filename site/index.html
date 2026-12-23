@@ -113,8 +113,8 @@
   .hero__art .ui-pause:focus-visible { outline-color: #0a0f24; }
   /* the name in the close: Manrope's ascenders need more than the kit's .86 line */
   .close__word { line-height: 1.04; }
-  #contribute .frame { min-height: 520px; }
-  @media (min-width: 1024px) { #contribute .frame { min-height: 664px; } #contribute .frame .at-rise { --ay: 96px; } }
+  #contribute .frame { min-height: 300px; }
+  @media (min-width: 1024px) { #contribute .frame { min-height: 528px; } #contribute .frame .at-rise { --ay: 128px !important; } }
 
   /* the app frame (sections-library.md, app-frame): the request list beside the open booking calendar */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -123,6 +123,8 @@
   .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
   .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
   .app .ui-calendar { max-width: 560px; margin-inline: auto; }
+  /* a marked day at the end of the range sits on the filled disc, so its number takes the disc's own text colour */
+  .app .ui-cal__d.is-mark:is(.is-start, .is-end) b { color: var(--u-bg); }
   @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
   @media (max-width: 1023px) {
     .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
@@ -148,7 +150,7 @@
 
   /* Pilot goals and readiness */
   #pilot .pilot-figures { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
-  #pilot .pilot-panel { --p-h: 520px; height: var(--p-h); }
+  #pilot .pilot-panel { --p-h: 500px; height: var(--p-h); }
   @media (max-width: 1023px) { #pilot .pilot-panel { --p-h: 300px; margin-top: var(--s-7); } }
 
   /* Roadmap phases use native disclosure controls, including without scripts. */
@@ -181,7 +183,13 @@
   }
 
   /* the open-source split: the test run on the lit ground */
-    #contribute .rows { margin-top: var(--s-6); }
+  #contribute .rows { margin-top: var(--s-6); }
+  #contribute .rows > li { align-items: center; }
+  /* stacked columns: the list keeps clear of the words above it */
+  @media (max-width: 1023px) { #faq .faq, #roadmap .map-intro + div { margin-top: var(--s-6); } }
+  @media (max-width: 479px) { #contribute .rows > li { grid-template-columns: minmax(0, 1fr); } #contribute .rows__value { grid-column: 1; grid-row: 2; max-width: none; text-align: left; color: var(--muted); } }
+  /* a phone's first screen ends with the hero */
+  @media (max-width: 639px) { .hero { --hgap: 28px; } }
   /* the nav: a compact 60px bar, the GitHub star count beside the one button */
   @media (min-width: 640px) { :root { --nav: 60px; } }
   .gh-star { display: inline-flex; align-items: stretch; height: 36px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 14px; font-weight: 500; color: var(--ink); overflow: hidden;
@@ -191,6 +199,7 @@
   .gh-star__logo { width: 16px; height: 16px; fill: currentColor; align-self: center; margin-left: 10px; }
   .gh-star__label { display: inline-flex; align-items: center; padding: 0 10px 0 6px; }
   .gh-star__count { display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; border-left: 1px solid var(--line); background: var(--surface); font-variant-numeric: tabular-nums; }
+  .gh-star__count[hidden] { display: none; }
   .gh-star__count svg { width: 13px; height: 13px; fill: var(--accent); transition: transform 400ms var(--ease); }
   .gh-star.is-live .gh-star__count svg { transform: rotate(72deg); }
   .gh-star:hover .gh-star__count svg { transform: rotate(144deg) scale(1.15); }
@@ -511,7 +520,7 @@
           </div>
         </div>
         <div class="panel pilot-panel span-6 start-7" data-visual>
-          <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:64px;--ay-sm:24px">
+          <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:110px;--ay-sm:24px">
             <div class="ui ui-panel ui-checks">
               <div class="ui-checks__head"><div class="ui-title">Pilot milestones</div><span class="ui-spacer"></span><div class="ui-meta">2 of 5</div></div>
               <div class="ui-checks__bar"><i style="--k:0.4"></i></div>
@@ -655,12 +664,12 @@
           <a class="link" href="https://github.com/Yonas143/leake/issues/new/choose">Open an issue</a>
         </div>
         <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Joining the waitlist</h3><p>Fill in one private form, with no account. You get a reference, and we email you if we need to follow up. Joining does not guarantee a place in the pilot.</p></div>
           <div class="faq__item"><h3>Payments and fees</h3><p>Leake holds no money, arranges no investment and takes no fee. Hubs keep their own booking and payment terms.</p></div>
           <div class="faq__item"><h3>Pricing for founders</h3><p>Founders pay nothing during the pilot. Pricing after the pilot is not decided.</p></div>
           <div class="faq__item"><h3>Request privacy</h3><p>Only you and the coordinators see your private request. Contact details are shared only after both sides accept.</p></div>
           <div class="faq__item"><h3>Hosting your own copy</h3><p>Any hub can host its own copy. You need a Supabase project and a Node 22 host such as Vercel. The setup guide in the repository lists every step.</p></div>
-          <div class="faq__item"><h3>The contributing guide</h3><p>Read the contributing guide, pick an open issue and send a pull request. Design, research and translation count as much as code.</p></div>
-        </div>
+                  </div>
       </div>
     </div>
   </section>
@@ -694,16 +703,13 @@
               <div class="ui-term__screen" data-term-screen>
                 <div class="ui-term__track" data-term-track>
                   <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">Yonas143/</span>leake</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>npm test</span></div>
-                  <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5 of 5 files</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/match.test.js</span><span class="ui-term__n">2 tests</span><span class="ui-term__t">46ms</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/pilot.test.js</span><span class="ui-term__n">4 tests</span><span class="ui-term__t">48ms</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/public-intake.test.js</span><span class="ui-term__n">3 tests</span><span class="ui-term__t">74ms</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/database.test.js</span><span class="ui-term__n">2 tests</span><span class="ui-term__t">2.72s</span></div>
-                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/pilot-database.test.js</span><span class="ui-term__n">2 tests</span><span class="ui-term__t">2.85s</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/match.test.js</span><span class="ui-term__n">offer ranking</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/pilot-database.test.js</span><span class="ui-term__n">access and consent</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/public-intake.test.js</span><span class="ui-term__n">private forms</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/content.test.js</span><span class="ui-term__n">stories and guides</span></div>
+                  <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test/report-csv.test.js</span><span class="ui-term__n">sponsor export</span></div>
                   <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">5 passed</span><span class="ui-term__dim">(5)</span></div>
-                  <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">13 passed</span><span class="ui-term__dim">(13)</span></div>
-                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 3.56s</span></div>
+                  <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>All tests passed</b></div>
                   <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">Yonas143/</span>leake</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
                 </div>
               </div>
@@ -779,7 +785,7 @@
   const cached = async (key, url) => {
     const hit = sessionStorage.getItem(key);
     if (hit) return JSON.parse(hit);
-    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json(); sessionStorage.setItem(key, JSON.stringify(data)); return data;
   };

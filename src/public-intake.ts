@@ -7,6 +7,14 @@ export const roleOptions: Record<JoinKind, string[]> = {
   team: ['Design', 'Development', 'Product and research', 'Testing', 'Documentation', 'Community', 'Other'],
   partner: ['Workspace or equipment', 'Expertise or services', 'Capital connections', 'Ecosystem support', 'Other'],
 };
+// What each waitlist role means, so hubs and sponsors can see which one is theirs. The stored value is the role itself.
+export const waitlistHints: Record<string, string> = {
+  'Startup founder': 'I need a desk, lab time or expert hours',
+  'In-kind contributor': 'I can offer space, equipment or time',
+  'Ecosystem partner': 'I run a hub or sponsor founders',
+  Investor: 'I want to follow what founders are building',
+  Exploring: 'I’m looking around for now',
+};
 export function validateIntake(raw: unknown): { ok: true; data: JoinData } | { ok: false; error: string; fields: Record<string, string> } {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: 'Please complete the form.', fields: {} };
   const input = raw as Record<string, unknown>;
@@ -21,9 +29,9 @@ export function validateIntake(raw: unknown): { ok: true; data: JoinData } | { o
   const portfolio = text('portfolio');
   const availability = text('availability');
   const message = text('message');
-  if (name.length < 2 || name.length > 100) fields.name = 'Use 2–100 characters.';
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = 'Enter a valid email address.';
-  if (joinKinds.includes(kind) && !roleOptions[kind].includes(role)) fields.role = 'Choose an option from the list.';
+  if (name.length < 2 || name.length > 100) fields.name = 'Enter your name, using 2–100 characters.';
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.email = 'Enter an email address like name@example.com.';
+  if (joinKinds.includes(kind) && !roleOptions[kind].includes(role)) fields.role = 'Choose one option.';
   if (organization.length > 120) fields.organization = 'Use no more than 120 characters.';
   if (availability.length > 120) fields.availability = 'Use no more than 120 characters.';
   if (message.length > 2000 || (kind === 'team' && message.length < 10)) fields.message = kind === 'team' ? 'Tell us a little about your contribution (10–2,000 characters).' : 'Use no more than 2,000 characters.';
@@ -33,6 +41,6 @@ export function validateIntake(raw: unknown): { ok: true; data: JoinData } | { o
   }
   if (input.consent !== true && input.consent !== 'on') fields.consent = 'Please allow us to store these details and contact you about this request.';
   if (text('website')) fields.form = 'The form could not be submitted. Please try again.';
-  if (Object.keys(fields).length) return { ok: false, error: 'Please check the highlighted fields.', fields };
+  if (Object.keys(fields).length) return { ok: false, error: fields.form ?? 'Please check the highlighted fields.', fields };
   return { ok: true, data: { kind, name, email, role, organization, portfolio, availability, message, consent: true } };
 }

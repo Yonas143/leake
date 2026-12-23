@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateIntake } from '../src/public-intake.ts';
+import { roleOptions, validateIntake, waitlistHints } from '../src/public-intake.ts';
 const sample = { kind: 'waitlist', name: 'Test Visitor', email: ' visitor@example.invalid ', role: 'Startup founder', consent: 'on' };
 test('public waitlist accepts a minimal form without credentials and strips unknown fields', () => {
   const result = validateIntake({ ...sample, status: 'accepted', user_id: 'forged', extra: 'ignored' });
@@ -21,4 +21,10 @@ test('team interest requires a contribution summary but not an account', () => {
   const team={...sample,kind:'team',role:'Development'};
   assert.equal(validateIntake(team).ok,false);
   assert.equal(validateIntake({...team,message:'I can help build accessible forms.'}).ok,true);
+});
+test('the waitlist form offers exactly the roles the server accepts', () => {
+  assert.deepEqual(Object.keys(waitlistHints).sort(), [...roleOptions.waitlist].sort());
+});
+test('a tripped spam trap says the form was not submitted instead of pointing at a missing field', () => {
+  assert.match(validateIntake({ ...sample, website: 'spam' }).error, /could not be submitted/);
 });

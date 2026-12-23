@@ -5,7 +5,7 @@ import SubmitButton from '../submit-button';
 import { requireUser } from '../../utils/session';
 import { saveProfile } from './actions';
 
-export const metadata: Metadata = { title: 'Your profile · Leake', robots: { index: false } };
+export const metadata: Metadata = { title: 'Your profile', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 const paths = [

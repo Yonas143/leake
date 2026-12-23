@@ -6,6 +6,8 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- The waitlist, team and partner forms check each field in place, explain what happens next, and give a confirmation with a reference. The waitlist shows founders, contributors, hubs and sponsors which option is theirs. Stored fields and values are unchanged.
+- The landing page fits a phone's first screen again, fills its pilot and open-source panels, answers what joining the waitlist means, and no longer shows test counts that go out of date.
 - The landing page is rebuilt as a static page on a design kit: the coordinator's request queue in the hero, the dashboard with its booking calendar, the three steps of a request, the 30-day pilot, what Leake does for founders, hubs and sponsors, and how to contribute. It is served at `/` from `site/index.html`.
 - The matching demo and the animated journey moved off the landing page; the matching engine itself is unchanged.
 
@@ -19,6 +21,12 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 - A fuller [contributing guide](CONTRIBUTING.md) with data rules, setup, project layout, checks and review.
 - A pull request template, code owners, and an issue chooser that points security and conduct reports to private channels.
 - Type checking in CI.
+
+### Fixed
+
+- The GitHub star count disappears when GitHub can't be reached, instead of showing a dash.
+- The selected day in the landing page calendar is readable.
+- Page titles on the account pages no longer repeat the site name.
 
 ## 0.1.0 - 2026-12-13
 

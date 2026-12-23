@@ -6,7 +6,7 @@ import { Icon, Meter, Avatar } from './ui';
 import { loadPilot, demoReasonText } from '../../utils/pilot-data';
 import { summarize, categoryLabels } from '../../src/pilot.js';
 
-export const metadata: Metadata = { title: 'Pilot dashboard · Leake', robots: { index: false } };
+export const metadata: Metadata = { title: 'Pilot dashboard', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
