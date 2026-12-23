@@ -79,6 +79,8 @@ The landing page and `/join/*` forms work without Supabase. Account, dashboard a
 
 ### Landing page changes
 
+The build generates the homepage roadmap from [ROADMAP.md](ROADMAP.md). For each phase, use a `## Status · Title` heading, a short summary paragraph and a list of tasks. Keep each checkbox, title, suggested owner and issue links on one line. Put the longer acceptance check on the next indented line. Change `[ ]` to `[x]` only with evidence. Run `node scripts/prepare-web.js` to refresh the static preview.
+
 The landing page is plain HTML on a design kit, not React. Edit `site/index.html` and its inline `<style>`; don't edit files in `site/assets/`. Keep each section to one or two screens at 1440×900, keep the left and right edges on the grid, and check 1440, 1024, 768 and 390 widths before you open the pull request. Examples in the page use the fictional demo cohort from `src/pilot-demo.js`.
 
 ## Check your work

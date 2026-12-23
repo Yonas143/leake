@@ -146,10 +146,39 @@
   @media (max-width: 639px) { #process { --hm: 2 } #process .panel { --p-h: 200px; } #features .panel { --p-h: 176px; } }
 
 
-  /* the pilot: four figures beside the 30 days as a timeline */
+  /* Pilot goals and readiness */
   #pilot .pilot-figures { display: grid; gap: var(--s-6); margin-top: var(--s-7); }
   #pilot .pilot-panel { --p-h: 520px; height: var(--p-h); }
   @media (max-width: 1023px) { #pilot .pilot-panel { --p-h: 300px; margin-top: var(--s-7); } }
+
+  /* Roadmap phases use native disclosure controls, including without scripts. */
+  #roadmap { border-top: 1px solid var(--line); }
+  :is(#pilot, #roadmap, #contribute) { height: auto; min-height: 100svh; }
+  :is(#pilot, #roadmap, #contribute) > .wrap { height: auto; }
+  .map-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+  #roadmap summary + p { margin-top: var(--s-2); }
+  #roadmap .map-intro { align-self: start; }
+  #roadmap .map-stage { display: block; color: var(--accent); margin-bottom: var(--s-2); }
+  #roadmap .map-count { margin-left: auto; white-space: nowrap; color: var(--muted); }
+  #roadmap details { border-bottom: 1px solid var(--line); }
+  #roadmap details:first-child { border-top: 1px solid var(--line); }
+  #roadmap summary { display: flex; align-items: center; gap: var(--s-4); padding-block: var(--s-5); cursor: pointer; list-style: none; }
+  #roadmap summary::-webkit-details-marker { display: none; }
+  #roadmap summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 var(--s-2) 4px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  #roadmap details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+  #roadmap summary:hover, #roadmap .map-done { color: var(--accent); }
+  #roadmap summary:focus-visible, #roadmap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #roadmap ul { list-style: none; margin: var(--s-5) 0; padding: 0; border-left: 2px solid var(--line); }
+  #roadmap li { padding-inline-start: var(--s-4); }
+  #roadmap li + li { margin-top: var(--s-4); }
+  #roadmap li a { display: inline-block; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); padding: var(--s-1); }
+  #roadmap li a:hover { color: var(--accent); }
+  @media (min-width: 1024px) {
+    #roadmap .map-intro { position: sticky; top: calc(var(--nav) + var(--s-6)); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #roadmap summary::after { transition: transform var(--dur) var(--ease); }
+  }
 
   /* the open-source split: the test run on the lit ground */
     #contribute .rows { margin-top: var(--s-6); }
@@ -237,7 +266,7 @@
               <p class="t-label">Repository</p>
               <a href="https://github.com/Yonas143/leake">Source code<span>Next.js, Supabase and Vercel</span></a>
               <a href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md">Contributing guide<span>Propose, test and review a change</span></a>
-              <a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Roadmap<span>Shipped, next and later</span></a>
+              <a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Launch checklist<span>Tasks and acceptance criteria on GitHub</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Project rules</p>
@@ -254,6 +283,7 @@
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#roadmap">Roadmap</a></div>
       <div class="nav__item"><a class="nav__link" href="/for-you">For you</a></div>
       <div class="nav__item"><a class="nav__link" href="#community">Community</a></div>
     </nav>
@@ -470,7 +500,10 @@
           <div class="stack-4">
             <h2 id="pilot-h">The 30-day pilot in Addis Ababa</h2>
             <p class="muted">One hub and one resource category. No hub partner is confirmed yet, so the pilot starts when one says yes.</p>
-            <a class="link" href="/join/partner">Suggest a hub</a>
+            <div class="map-links">
+              <a class="link" href="/join/partner">Suggest a hub</a>
+              <a class="link" href="#roadmap">See the roadmap</a>
+            </div>
           </div>
           <div class="pilot-figures" data-moment="counter-rolls">
             <div class="stack-2"><p class="t-stat">10</p><p>founders, each with a need in the next 30 days</p></div>
@@ -479,18 +512,38 @@
         </div>
         <div class="panel pilot-panel span-6 start-7" data-visual>
           <div class="stage"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:64px;--ay-sm:24px">
-            <div class="ui ui-panel ui-checks" data-ui="checklist">
-              <div class="ui-checks__head"><div class="ui-title">Before the first request</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+            <div class="ui ui-panel ui-checks">
+              <div class="ui-checks__head"><div class="ui-title">Pilot milestones</div><span class="ui-spacer"></span><div class="ui-meta">2 of 5</div></div>
+              <div class="ui-checks__bar"><i style="--k:0.4"></i></div>
               <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Private requests with consent</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Coordinator dashboard and report</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Apply the pilot database migration</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Test private intake end to end</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Public interest forms</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Demo dashboard and sample report</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verify accounts and database access</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Test private booking and cancellation</span></li>
                 <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Confirm a hub with five real slots</span></li>
               </ul>
             </div>
           </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="map-intro span-5 stack-4">
+          <p class="t-label muted">Product roadmap</p>
+          <h2 id="roadmap-h">What’s next for Leake</h2>
+          <p class="t-lead">The waitlist is open. You can try the demo while we look for a hub with five available slots and test the booking process from request to confirmed use.</p>
+          <p class="muted">The pilot will guide what we build next. In-kind matching and investor introductions are proposals.</p>
+          <div class="map-links">
+            <a class="link" href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">View the checklist on GitHub</a>
+            <a class="link" href="/join/team">Help build Leake</a>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <!-- roadmap-phases -->
         </div>
       </div>
     </div>
@@ -618,9 +671,10 @@
         <div class="span-5">
           <div class="stack-4">
             <h2 id="contribute-h">Open source under the MIT license</h2>
-            <p class="t-lead">Every line is public. Clone it, run the tests, or pick one of 20 open issues; two are marked good first issue.</p>
+            <p class="t-lead">Read the code, run the tests or choose an open issue. We welcome help with design, research and translation too.</p>
           </div>
           <ul class="rows">
+            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/issues">Open issues</a></span><span class="rows__value">Find a task</span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md">Contributing guide</a></span><span class="rows__value">Branches, tests, review</span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></span><span class="rows__value">Issues, reviews, events</span></li>
             <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/SECURITY.md">Security policy</a></span><span class="rows__value">Private reports</span></li>
@@ -700,8 +754,8 @@
           <a class="nav__logo" href="#top"><img src="/mark.svg" alt="" width="28" height="28">leake</a>
           <p class="footer__lede">Open-source resource booking for startup hubs, built in the open by Yonas Mulugeta, Kirubel Kibru Mesfin and contributors. Sponsored by inbirr and Yaltopia Tech.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="/for-you">Founder stories</a></li><li><a href="/starter-kit">Starter kit</a></li><li><a href="/dashboard">Demo dashboard</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/Yonas143/leake">GitHub</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Roadmap</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="/for-you">Founder stories</a></li><li><a href="/starter-kit">Starter kit</a></li><li><a href="/dashboard">Demo dashboard</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/Yonas143/leake">GitHub</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Launch checklist</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Rules</h3><ul><li><a href="/privacy">Data &amp; deletion</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/CODE_OF_CONDUCT.md">Conduct</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/SECURITY.md">Security</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/GOVERNANCE.md">Governance</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Join</h3><ul><li><a href="/join/team">Team</a></li><li><a href="/join/partner">Partners</a></li><li><a href="#community">Contributors</a></li></ul></div>
       </div>

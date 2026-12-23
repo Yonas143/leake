@@ -10,11 +10,13 @@ The forms are private and need no account. See [public form setup and storage](d
 
 ## Status
 
+Follow the [homepage roadmap](https://leake.vercel.app/#roadmap) or open the [launch checklist](ROADMAP.md) for suggested owners, related issues and acceptance checks.
+
 A 30-day pilot is being prepared: one hub in Addis Ababa, ten founders, one resource category, with a target of five uses the provider confirms across at least three teams. No hub partner is confirmed yet. See the [pilot plan](docs/pilot-plan.md) and the [roadmap](ROADMAP.md).
 
 | Works today | Needs setup by the owner | Planned |
 | --- | --- | --- |
-| Landing and purpose pages, private interest forms, matching engine, coordinator dashboard with a fictional demo cohort | Supabase accounts, private submissions, admin inbox, live pilot data ([#7](https://github.com/Yonas143/leake/issues/7), [#8](https://github.com/Yonas143/leake/issues/8)) | Profiles, needs and in-kind offers, discovery, consent-based introductions |
+| Landing and purpose pages, private interest forms, matching engine, dashboard with a fictional cohort | Hosted verification of accounts, profiles, teams, private requests, bookings, admin access and notifications | Multi-need projects, partial in-kind delivery and private investor introductions subject to review |
 
 Match scores measure how many of a founder's needs an offer covers. They don't assess investment suitability, promise availability or create agreements. All examples are fictional.
 
@@ -36,7 +38,7 @@ The landing page and `/join/*` forms run without Supabase. For accounts, the adm
 ## How it is built
 
 - **Next.js** (App Router) serves the account, pilot, dashboard and admin pages, with cookie-based **Supabase** auth and Postgres row-level security. No service-role key is used by the app.
-- **The landing page** is one static document, `site/index.html`, on a small design kit in `site/assets/`. `scripts/prepare-web.js` copies both into `public/` and `next.config.ts` rewrites `/` to it.
+- **The landing page** is one static document, `site/index.html`, on a small design kit in `site/assets/`. `scripts/prepare-web.js` fills in the phases from `ROADMAP.md` and writes the page and assets into `public/` and `next.config.ts` rewrites `/` to it.
 - **Vercel** hosts production from `main` using the tracked `vercel.json`; the interest forms store submissions in a private **Vercel Blob** store.
 
 [Technical requirements and technology stack](docs/technical-requirements.md) maps each service to its role, data and setup status.
