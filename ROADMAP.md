@@ -1,55 +1,92 @@
-# Roadmap
+# Leake roadmap
 
-What ships next, in order. Updated 13 December 2026. Nothing here has a promised date: the 30-day hub pilot decides what follows it. Detailed acceptance criteria live in [docs/feature-roadmap.md](docs/feature-roadmap.md) and the plan for the pilot in [docs/pilot-plan.md](docs/pilot-plan.md).
+The [public forms](docs/public-forms.md), [founder stories](https://leake.vercel.app/for-you), [starter kit](https://leake.vercel.app/starter-kit) and [demo dashboard](https://leake.vercel.app/dashboard) are available. The dashboard shows a fictional cohort to signed-out visitors. The [pilot](docs/pilot-plan.md) still needs a hub and hosted verification.
 
-To pick something up, comment on its issue. To suggest a change to the order, open a [feature request](https://github.com/Yonas143/leake/issues/new?template=feature-request.yml) with the problem it solves.
+The checklist tracks outcomes. Some steps already have code and still need a hosted test or a partner decision. Check a task only after recording evidence in a pull request or issue. Keep private records out of GitHub.
 
-## Shipped
+The [homepage roadmap](https://leake.vercel.app/#roadmap) shows these tasks and their suggested owners. The steps below explain how to verify each one.
 
-- Matching engine that ranks offers by how many of a founder's needs they cover (`src/match.js`).
-- Private waitlist, team and partner forms with no sign-in, stored in a private Vercel Blob store.
-- Supabase accounts, private member submissions and an admin inbox.
-- Pilot MVP: private requests, provider offers and slots, consent before contact, bookings, confirmed use with a closing reason, and a coordinator dashboard with an aggregated sponsor report ([#27](https://github.com/Yonas143/leake/pull/27)).
-- Landing page that shows the product, the pilot and how to contribute, plus the project rules: code of conduct, security policy and governance.
+## Before enrollment · Verify the pilot
 
-## Now: ready for the pilot
+Use fictional participants on a hosted test project. Check a complete booking before inviting founders.
 
-These must be done before the first founder is invited.
+- [ ] **Connect the pilot database** · Owner · [#7](https://github.com/Yonas143/leake/issues/7)
+  Compare the hosted schema and migration history with the repository. Apply only missing migrations in order. Review permissions and database findings on both a new install and an upgrade.
+- [ ] **Verify administrator and coordinator access** · Engineering · [#7](https://github.com/Yonas143/leake/issues/7)
+  Grant access to verified accounts. A separate non-admin coordinator must see live cohort data and have no access to the private admin inbox.
+- [ ] **Test signup and account recovery** · Engineering
+  Check email confirmation, signup, sign-out, sign-in, profile edits and password recovery. Confirm that a member can regain access without losing their records.
+- [ ] **Enable Google and GitHub sign-in** · Engineering · [#8](https://github.com/Yonas143/leake/issues/8)
+  Test both providers, onboarding, cancellation, errors and linking to an existing verified account. Preserve the account ID and private records.
+- [ ] **Check the three private interest forms** · QA · [#9](https://github.com/Yonas143/leake/issues/9)
+  Submit waitlist, team and partner forms while signed out. Check each receipt and status in the admin inbox. Confirm failed saves do not show success and remove only test records.
+- [ ] **Complete a booking in separate sessions** · QA · [#9](https://github.com/Yonas143/leake/issues/9)
+  Use two founders, a provider, a non-admin coordinator and an unrelated member. Request and correct a need, propose a slot, accept on both sides, book, confirm use and verify one aggregate outcome. Reject a second booking for the last place.
+- [ ] **Check consent, cancellation and blocking** · QA · [#9](https://github.com/Yonas143/leake/issues/9)
+  Keep email hidden until both accept. Test decline, expiry, cancellation, blocking and replacement. Verify contact access ends, reminders stop and unused capacity returns. Keep requests, notes and files private.
+- [ ] **Rehearse data deletion with the hub** · Owner and hub · [#20](https://github.com/Yonas143/leake/issues/20)
+  Agree on retention, partner sharing, backups and a monthly review owner. Test removal across accounts, records, invitations, notifications and private files. Record the result without personal data.
+- [ ] **Confirm follow-up and reminders** · Operations · [#12](https://github.com/Yonas143/leake/issues/12)
+  Test delivery, retries, duplicates and suppression after withdrawal using controlled addresses. Assign someone to follow up manually until delivery works reliably.
+- [ ] **Secure five real slots with one hub** · Owner and hub
+  Pick one resource category in Addis Ababa. Confirm the coordinator, dates, baseline, holiday calendar, costs, cancellation rules and how the provider will confirm use. Obtain the hub’s agreement before recruitment.
 
-| Issue | Work | Who can do it |
-| --- | --- | --- |
-| [#7](https://github.com/Yonas143/leake/issues/7) | Apply the pilot migration and add a coordinator | Owner access |
-| [#8](https://github.com/Yonas143/leake/issues/8) | Enable Google and GitHub sign-in in Supabase Auth | Owner access |
-| [#9](https://github.com/Yonas143/leake/issues/9) | Verify private intake end to end before inviting the cohort | Anyone, with a test project |
-| [#10](https://github.com/Yonas143/leake/issues/10) | Coordinator actions in the dashboard: review, assign, propose a slot, close | Anyone |
-| [#11](https://github.com/Yonas143/leake/issues/11) | Let coordinators verify, pause and archive offers | Anyone |
-| [#20](https://github.com/Yonas143/leake/issues/20) | Pilot data retention and deletion | Anyone |
-| [#24](https://github.com/Yonas143/leake/issues/24) | Show a friendly message when Supabase isn't configured | Good first issue |
-| [#25](https://github.com/Yonas143/leake/issues/25) | Accessibility check of the dashboard and new pages | Anyone |
+## Pilot targets · Run the 30-day pilot
 
-## Next: while the pilot runs
+Start with one hub, one resource category and ten founders. The figures below are goals.
 
-| Issue | Work |
-| --- | --- |
-| [#12](https://github.com/Yonas143/leake/issues/12) | Email notifications for introductions, bookings and use |
-| [#13](https://github.com/Yonas143/leake/issues/13) | Record coordinator time and expenses for cost per verified use |
-| [#14](https://github.com/Yonas143/leake/issues/14) | Expire stale introductions and offer one replacement |
-| [#15](https://github.com/Yonas143/leake/issues/15) | Move pilot settings out of code and record the hub's baseline |
-| [#16](https://github.com/Yonas143/leake/issues/16) | Export the sponsor report |
-| [#22](https://github.com/Yonas143/leake/issues/22) | Report and block on introductions; rate-limit requests |
-| [#26](https://github.com/Yonas143/leake/issues/26) | Exclude Ethiopian public holidays from working-day counts (good first issue) |
+- [ ] **Follow ten founders from request to use** · Coordinator
+  Track waiting time, owner, replacement, outcome and reason for non-use. Aim for a median time to booking of three working days or less.
+- [ ] **Confirm five uses across at least three teams** · Owner and hub
+  Count only provider-confirmed uses. Compare costs and staff time with the baseline. Share an aggregate report and record whether the hub will fund a second cohort.
 
-## Later: if the pilot shows the need
+## In parallel · Improve the founder experience
 
-| Issue | Work |
-| --- | --- |
-| [#17](https://github.com/Yonas143/leake/issues/17) | Product screenshots and case-study images on profiles |
-| [#18](https://github.com/Yonas143/leake/issues/18) | Team profiles with member invitations |
-| [#19](https://github.com/Yonas143/leake/issues/19) | Research and plan Fayda sign-in |
-| [#21](https://github.com/Yonas143/leake/issues/21) | Credit referral offer cards |
-| [#23](https://github.com/Yonas143/leake/issues/23) | Amharic for founder-facing pages |
-| (planned) | Startup, individual and company profiles; needs and in-kind offers; discovery; consent-based introductions |
+Prioritize any accessibility or language need that would prevent a founder from participating.
+
+- [ ] **Explain why an offer matches** · Product and engineering · [#47](https://github.com/Yonas143/leake/issues/47)
+  Agree on which sector and stage rules are exclusions. Keep explicit exclusions, show how preferences affect ranking and test offers that cover every need.
+- [ ] **Check team invites and portfolio access** · QA
+  Test acceptance, expiry and revocation. Verify who can see images before approval and after removal. Team interest alone must never grant membership.
+- [ ] **Review Amharic copy and accessibility** · Design and reviewers · [#23](https://github.com/Yonas143/leake/issues/23) [#25](https://github.com/Yonas143/leake/issues/25)
+  Get independent fluent review. Test the dashboard, onboarding, request, provider and discovery pages with a keyboard, screen reader, reduced motion, 200% zoom and a 320 px viewport.
+- [ ] **Verify and translate the Ethiopia starter kit** · Content reviewers · [#30](https://github.com/Yonas143/leake/issues/30) [#31](https://github.com/Yonas143/leake/issues/31) [#36](https://github.com/Yonas143/leake/issues/36) [#32](https://github.com/Yonas143/leake/issues/32) [#34](https://github.com/Yonas143/leake/issues/34)
+  Check local and diaspora registration, foreign co-founders, Mesob, rent and tax guidance with qualified reviewers. Date sources, collect anonymized cost and timeline examples, then independently review the translation.
+- [ ] **Publish ten founder stories with permission** · Editors · [#29](https://github.com/Yonas143/leake/issues/29) [#49](https://github.com/Yonas143/leake/issues/49)
+  Apply the curation checklist to each story. Include approved projects from the maintainers. Confirm permission, claims and links before publication.
+
+## Proposed · Match in-kind contributions
+
+A founder could request 40 engineering hours, accept 16 and still look for help with the other 24.
+
+- [ ] **Group several needs under one milestone** · Product and engineering
+  Scope roles to a startup or organization. Let owners preview what each audience sees. Preserve the privacy of all existing pilot requests.
+- [ ] **Describe offers in hours, sessions or deliverables** · Engineering
+  Record capacity, availability, location, restrictions and what the provider expects in return. Label free, sponsored, discounted and paid work. Contributions confer no automatic equity.
+- [ ] **Find a match and agree on a proposal** · Engineering
+  Filter by permissions and availability. Explain remaining needs, support saving and declining, and require fresh consent from both parties after a material change.
+- [ ] **Give each pair a private workspace** · Engineering
+  Support messages, tasks, owners, deadlines and revocable file access. Let members link a public issue or pull request without publishing private conversations.
+- [ ] **Confirm partial deliveries and resolve disputes** · Engineering and QA
+  Count each delivery once after both sides confirm it. Prevent overbooking, release unused units and keep disputed amounts out of the confirmed total.
+- [ ] **Measure responses and completed work** · Operations
+  Test ten eligible needs. Aim for six qualified responses within seven days and three confirmed deliveries within 30 days. Investigate unanswered requests before expanding.
+
+## Proposed · Explore private investor introductions
+
+Founders would decide who sees a brief. Investor access would require independent review before launch.
+
+- [ ] **Review the proposed scope in each market** · Owner and advisers
+  Agree on markets, eligibility, messaging and pricing. Keep investor access off until the proposed activity has been reviewed.
+- [ ] **Match founder-approved briefs to investor interests** · Engineering
+  Capture market, stage, currency, preferred range and meeting capacity. Keep private notes separate, respect exclusions and revoke access when visibility changes.
+- [ ] **Track meetings and agreed follow-ups** · Operations
+  After approval, invite five investors and ten consenting founders. Aim for three mutually confirmed meetings and two agreed follow-ups in 30 days. A meeting is never a funding result.
+- [ ] **Check readiness for a second hub** · Engineering and owner
+  Prove cross-hub isolation, group privacy in reports, reliable totals at scale, recovery after failure and support coverage. Secure a repeat commitment before expanding.
 
 ## Not planned
 
-Leake will not hold money, arrange investment or take success fees. Requests for those features are closed with a link to this section.
+Leake will not hold money, arrange investments, allocate equity or take success fees. Participants handle any agreements independently.
+
+Read the [feature acceptance criteria](docs/feature-roadmap.md), [marketplace proposal](docs/PRD.md) and [software design](docs/SDD.md). Fayda sign-in remains [deferred](docs/fayda-decision.md). To help, [choose an issue](https://github.com/Yonas143/leake/issues) or [suggest a feature](https://github.com/Yonas143/leake/issues/new?template=feature-request.yml).
