@@ -19,8 +19,7 @@ export function renderRoadmap(markdown) {
       return `<li>${done}${inline(name)}<div class="muted t-small">${inline(meta.join(' · '))}</div></li>`;
     });
     rows.push(`<details>
-      <summary><span><span class="map-stage t-label">${inline(status)}</span><span class="t-card">${inline(title)}</span></span><span class="map-count t-small">${list.length} ${list.length === 1 ? 'task' : 'tasks'}</span></summary>
-      <p class="muted">${inline(summary)}</p>
+      <summary><span><span class="map-stage t-label">${inline(status)}</span><span class="t-card">${inline(title)}</span><span class="map-summary muted">${inline(summary)}</span></span><span class="map-count t-small">${list.length} ${list.length === 1 ? 'task' : 'tasks'}</span></summary>
       <ul>${list.join('\n')}</ul>
     </details>`);
   }
