@@ -27,6 +27,7 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 - The GitHub star count disappears when GitHub can't be reached, instead of showing a dash.
 - The selected day in the landing page calendar is readable.
 - Page titles on the account pages no longer repeat the site name.
+- An offer that covers a founder's needs but sits outside the contributor's sector or stage preferences is ranked last with the reason, instead of disappearing (#47).
 
 ## 0.1.0 - 2026-12-13
 

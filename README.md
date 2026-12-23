@@ -18,7 +18,7 @@ A 30-day pilot is being prepared: one hub in Addis Ababa, ten founders, one reso
 | --- | --- | --- |
 | Landing and purpose pages, private interest forms, matching engine, dashboard with a fictional cohort | Hosted verification of accounts, profiles, teams, private requests, bookings, admin access and notifications | Multi-need projects, partial in-kind delivery and private investor introductions subject to review |
 
-Match scores measure how many of a founder's needs an offer covers. They don't assess investment suitability, promise availability or create agreements. All examples are fictional.
+Match scores measure how many of a founder's needs an offer covers. An offer outside the contributor's preferred sector or stage is listed last, with the reason. They don't assess investment suitability, promise availability or create agreements. All examples are fictional.
 
 ## Run it locally
 
