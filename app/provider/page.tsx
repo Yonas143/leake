@@ -6,7 +6,7 @@ import { requireUser } from '../../utils/session';
 import { categories, categoryLabels } from '../../src/pilot.js';
 import { createOffer, addSlot, answerIntroduction, confirmBooking, recordOutcome } from './actions';
 
-export const metadata: Metadata = { title: 'Your offers · Leake', robots: { index: false } };
+export const metadata: Metadata = { title: 'Your offers', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 const when = (value: string) => new Date(value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Addis_Ababa' });
 

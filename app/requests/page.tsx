@@ -7,7 +7,7 @@ import { requireUser } from '../../utils/session';
 import { categories, categoryLabels, statusLabels, closeReasonLabels } from '../../src/pilot.js';
 import { submitRequest, correctRequest, withdrawRequest, answerIntroduction, confirmUse } from './actions';
 
-export const metadata: Metadata = { title: 'Your requests · Leake', robots: { index: false } };
+export const metadata: Metadata = { title: 'Your requests', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 const day = (value?: string | null) =>

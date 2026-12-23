@@ -4,7 +4,7 @@ import './content.css';
 const REPO = 'https://github.com/Yonas143/leake';
 
 /** The header and footer shared by the For you stories, the starter kit and the public join forms. */
-export default function ContentShell({ active, children }: { active?: 'for-you' | 'starter-kit'; children: React.ReactNode }) {
+export default function ContentShell({ active, cta = true, children }: { active?: 'for-you' | 'starter-kit'; cta?: boolean; children: React.ReactNode }) {
   return (
     <div className="ct">
       <a className="ct-skip" href="#main">Skip to content</a>
@@ -17,7 +17,7 @@ export default function ContentShell({ active, children }: { active?: 'for-you' 
             <a href="/#product">Product</a>
             <a href="/#community">Community</a>
           </nav>
-          <a className="ct-btn" href="/join/waitlist">Join the waitlist</a>
+          {cta && <a className="ct-btn" href="/join/waitlist">Join the waitlist</a>}
         </div>
       </header>
       <main id="main">{children}</main>

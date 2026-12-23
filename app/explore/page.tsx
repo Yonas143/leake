@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { requireUser } from '../../utils/session';
 import { categoryLabels } from '../../src/pilot.js';
 
-export const metadata: Metadata = { title: 'Explore offers · Leake', robots: { index: false } };
+export const metadata: Metadata = { title: 'Explore offers', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 /** Verified, published offers. Asking for one starts a private request; the coordinator handles the introduction. */

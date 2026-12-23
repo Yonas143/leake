@@ -16,7 +16,7 @@ Records live under `intake/<kind>/<uuid>.json` and contain the validated fields,
 
 The endpoint limits request size, rejects foreign browser origins, validates category-specific roles and field lengths, requires consent, and checks a hidden honeypot. A private one-minute lock throttles repeated submissions per category and Vercel-forwarded network identity (email fallback outside Vercel). Locks expire after one day. No raw network address is stored; the lock uses a SHA-256 digest. These are basic abuse controls, not a guarantee against automated spam.
 
-Storage and rate-limit errors do not display a saved confirmation. The form retains typed input on client-side errors and supports a regular URL-encoded POST when JavaScript is unavailable.
+Storage and rate-limit errors do not display a saved confirmation. The browser runs the same validation as the server, shows each error beside its field and moves focus to the first one. The form retains typed input on errors and supports a regular URL-encoded POST when JavaScript is unavailable.
 
 ## Administration
 
