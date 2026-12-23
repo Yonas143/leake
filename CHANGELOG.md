@@ -13,6 +13,7 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 
 - The homepage [roadmap](https://leake.vercel.app/#roadmap) lists the steps before enrollment, pilot goals, contributor tasks and proposed marketplace work from [one checklist](ROADMAP.md). The pilot panel no longer animates unfinished checks as complete.
 
+- The [Ethiopia starter kit](https://leake.vercel.app/starter-kit) is split into topic pages with categories, search and a path based on who the founder is and what stage they are at. Eight founder stories join the For you page.
 - Added [contributor instructions](AGENTS.md), a [marketplace PRD](docs/PRD.md) and a [short software design](docs/SDD.md) for review. No marketplace feature is enabled by this change.
 - Project rules: [code of conduct](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), [governance](GOVERNANCE.md), [support](SUPPORT.md), [roadmap](ROADMAP.md) and this changelog.
 - A fuller [contributing guide](CONTRIBUTING.md) with data rules, setup, project layout, checks and review.

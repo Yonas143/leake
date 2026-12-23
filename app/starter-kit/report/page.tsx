@@ -1,5 +1,6 @@
 import { head } from '@vercel/blob';
 import Link from 'next/link';
+import ContentShell from '../../content-shell';
 import SubmitButton from '../../submit-button';
 import { options } from '../../../src/registration-report';
 import { submitReport } from './actions';
@@ -22,7 +23,7 @@ export default async function Report({
     /^[a-f0-9-]{36}$/.test(receipt) &&
     (await head('registration-reports/' + receipt + '.json').catch(() => null));
   return (
-    <main className="portal wrap">
+    <ContentShell active="starter-kit"><div className="portal wrap intake-page">
       <Link className="text-link" href="/starter-kit">
         Back to the starter kit
       </Link>
@@ -82,6 +83,6 @@ export default async function Report({
           </form>
         </>
       )}
-    </main>
+    </div></ContentShell>
   );
 }

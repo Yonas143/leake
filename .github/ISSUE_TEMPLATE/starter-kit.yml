@@ -1,0 +1,32 @@
+name: Starter kit correction or topic
+description: Fix a step, fee or source in the starter kit, or ask for a topic it does not cover yet.
+title: "Starter kit: "
+labels: [content, starter-kit]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out ID numbers, phone numbers and anything about your own company you would not publish. Each topic is a markdown file in content/starter-kit/ethiopia/: a pull request is welcome too.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options: [A correction to a topic, A missing topic, What registering actually cost or took me]
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic link, if it is about one
+      placeholder: https://leake.vercel.app/starter-kit/register-company
+  - type: textarea
+    id: detail
+    attributes:
+      label: What should change, or what should the new topic answer?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A law, an official page or an article. First-hand experience is useful too; say when and where.

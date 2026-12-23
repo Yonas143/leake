@@ -3,8 +3,8 @@ import './content.css';
 
 const REPO = 'https://github.com/Yonas143/leake';
 
-/** The header and footer shared by the For you stories and the starter kit. */
-export default function ContentShell({ active, children }: { active: 'for-you' | 'starter-kit'; children: React.ReactNode }) {
+/** The header and footer shared by the For you stories, the starter kit and the public join forms. */
+export default function ContentShell({ active, children }: { active?: 'for-you' | 'starter-kit'; children: React.ReactNode }) {
   return (
     <div className="ct">
       <a className="ct-skip" href="#main">Skip to content</a>

@@ -35,8 +35,11 @@ A short checklist so any curator can review pull requests for `content/stories/`
    - Practical guidance only — not legal, tax, or investment advice.
 3. **Tone and length**
    - Clear, direct, and scannable (short sections, bullet steps, and tables) so founders can act on each step.
-4. **Front matter fields**
-   - `title`, `lead`, and `reviewed` (review date) are present and accurate.
+4. **Topic files and front matter**
+   - Each topic is one file in `content/starter-kit/ethiopia/`, named `NN-slug.md`; the number sets the reading order and the slug becomes `/starter-kit/<slug>`.
+   - Each topic has `title`, `summary`, `category` (`plan`, `office`, `register`, `abroad`, `tax` or `grow`), `for` (`everyone`, or some of `local`, `diaspora`, `origin`, `foreign`) and `stage` (some of `idea`, `registering`, `running`).
+   - The summary says only what the topic says; it must not be firmer than the sourced text.
+   - `_kit.md` holds the kit's `title`, `lead` and `reviewed` date. `npm test` checks every field, that every reader type at every stage gets a path, and that links between topics land.
 
 ## When to ask for changes or decline
 
