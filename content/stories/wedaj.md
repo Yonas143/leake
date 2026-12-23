@@ -18,7 +18,7 @@ There is another side to it. Students, graduates and people between jobs have ti
 
 # How it works
 
-*Wedaj* (ወዳጅ) is Amharic for a close friend. A customer picks a local friend by activity, area and price, then books by the hour. Activities include coffee, city tours, language practice, events, airport welcomes and errands.
+*Wedaj* (ወዳጅ) is Amharic for a friend. A customer picks a local friend by activity, area and price, then books by the hour. Activities include coffee, city tours, language practice, events, airport welcomes and errands.
 
 The service is strictly platonic, and its safety rules shape the product:
 
