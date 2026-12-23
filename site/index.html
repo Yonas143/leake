@@ -106,6 +106,8 @@
   .d-note__line b { font-weight: 500; color: #0d1430; }
   #language-switch { color: inherit; padding: 4px 0; font: inherit; cursor: pointer; border: 0; background: transparent; text-decoration: underline; margin-bottom: 12px; }
   :is(h1,h2,h3,p,a.btn):lang(am) { line-height: 1.35; letter-spacing: normal; overflow-wrap: anywhere; white-space: normal; }
+  /* the hidden language button must not push the heading off the picture's top line */
+  .hero--collage .hero__text > #language-switch[hidden] + h1 { margin-top: 0; text-box: trim-start cap alphabetic; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
   @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
   @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .d-side { display: none; } .d-row:nth-child(n+2) { display: none; } }
@@ -158,13 +160,13 @@
   :is(#pilot, #roadmap, #contribute) { height: auto; min-height: 100svh; }
   :is(#pilot, #roadmap, #contribute) > .wrap { height: auto; }
   .map-links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
-  #roadmap summary + p { margin-top: var(--s-2); }
+  #roadmap .map-summary { display: block; margin-top: var(--s-1); max-width: 52ch; }
   #roadmap .map-intro { align-self: start; }
   #roadmap .map-stage { display: block; color: var(--accent); margin-bottom: var(--s-2); }
-  #roadmap .map-count { margin-left: auto; white-space: nowrap; color: var(--muted); }
+  #roadmap .map-count { flex: none; width: 64px; margin-left: auto; text-align: right; white-space: nowrap; color: var(--muted); }
   #roadmap details { border-bottom: 1px solid var(--line); }
   #roadmap details:first-child { border-top: 1px solid var(--line); }
-  #roadmap summary { display: flex; align-items: center; gap: var(--s-4); padding-block: var(--s-5); cursor: pointer; list-style: none; }
+  #roadmap summary { display: flex; align-items: center; gap: var(--s-4); padding-block: var(--s-4); cursor: pointer; list-style: none; }
   #roadmap summary::-webkit-details-marker { display: none; }
   #roadmap summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 var(--s-2) 4px 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   #roadmap details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
