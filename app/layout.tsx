@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { SITE, SHARE_IMAGE } from '../src/seo';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Leake: open-source resource booking for startup hubs', template: '%s · Leake' },
-  description: 'Founders book the desks, lab benches and expert hours a hub already offers. Coordinators confirm each use, and sponsors see what was delivered.',
+  title: { default: 'Leake: the startup connector for needs, support and guides', template: '%s · Leake' },
+  description: 'Leake connects startups that need something with the hubs, mentors and companies that can provide it, and gathers startup guides in one free library. Open source.',
   applicationName: 'Leake',
   icons: { icon: '/mark.svg' },
   openGraph: { type: 'website', siteName: 'Leake', locale: 'en_US', images: [SHARE_IMAGE] },

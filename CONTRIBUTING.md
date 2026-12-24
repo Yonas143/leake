@@ -1,6 +1,6 @@
 # Contributing to Leake
 
-Leake is open-source resource booking for startup hubs: founders request desks, lab time and expert hours a hub already offers, coordinators confirm each booking, and sponsors see what was used. Code, design, research, testing, translation and documentation all count as contributions.
+Leake is an open-source startup connector: founders say what they need, and hubs, mentors and companies say what they can provide. The first pilot books resources one startup hub already offers. A free library gathers startup guides. Code, design, research, testing, translation and documentation all count as contributions.
 
 Before you start, read the [code of conduct](CODE_OF_CONDUCT.md). By taking part you agree to follow it.
 
