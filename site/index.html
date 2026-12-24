@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leake: open-source resource booking for startup hubs</title>
-<meta name="description" content="Founders book the desks, lab benches and expert hours a hub already offers. Coordinators confirm each use, and sponsors see what was delivered. MIT licensed.">
+<title>Leake: the startup connector for needs, support and guides</title>
+<meta name="description" content="Leake connects startups that need something with the hubs, mentors and companies that can provide it, and gathers startup guides in one free library. Open source.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Leake: open-source resource booking for startup hubs">
-<meta property="og:description" content="Founders book the desks, lab benches and expert hours a hub already offers, and sponsors see each confirmed use.">
+<meta property="og:title" content="Leake: the startup connector for needs, support and guides">
+<meta property="og:description" content="Founders say what they need. Hubs, mentors and companies say what they can provide. One free library gathers the startup guides.">
 <meta property="og:image" content="https://leake.vercel.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://leake.vercel.app/">
@@ -15,12 +15,12 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Leake: open-source resource booking for startup hubs">
-<meta name="twitter:title" content="Leake: open-source resource booking for startup hubs">
-<meta name="twitter:description" content="Founders book the desks, lab benches and expert hours a hub already offers, and sponsors see each confirmed use.">
+<meta property="og:image:alt" content="Leake: the startup connector for needs, support and guides">
+<meta name="twitter:title" content="Leake: the startup connector for needs, support and guides">
+<meta name="twitter:description" content="Founders say what they need. Hubs, mentors and companies say what they can provide. One free library gathers the startup guides.">
 <meta name="twitter:image" content="https://leake.vercel.app/share.jpg">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://leake.vercel.app/#organization","name":"Leake","url":"https://leake.vercel.app/","logo":"https://leake.vercel.app/mark.svg","sameAs":["https://github.com/Yonas143/leake"],"sponsor":[{"@type":"Organization","name":"inbirr"},{"@type":"Organization","name":"Yaltopia Tech"}],"member":[{"@type":"Person","name":"Yonas Mulugeta","url":"https://github.com/Yonas143"},{"@type":"Person","name":"Kirubel Kibru Mesfin","url":"https://github.com/kirukib"}]},{"@type":"WebSite","@id":"https://leake.vercel.app/#website","name":"Leake","url":"https://leake.vercel.app/","publisher":{"@id":"https://leake.vercel.app/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","name":"Leake","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://leake.vercel.app/","description":"Open-source resource booking for startup hubs: founders request desks, lab benches and expert hours, coordinators confirm each use, and sponsors see what was delivered.","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/Yonas143/leake","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://leake.vercel.app/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://leake.vercel.app/#organization","name":"Leake","url":"https://leake.vercel.app/","logo":"https://leake.vercel.app/mark.svg","sameAs":["https://github.com/Yonas143/leake"],"sponsor":[{"@type":"Organization","name":"inbirr"},{"@type":"Organization","name":"Yaltopia Tech"}],"member":[{"@type":"Person","name":"Yonas Mulugeta","url":"https://github.com/Yonas143"},{"@type":"Person","name":"Kirubel Kibru Mesfin","url":"https://github.com/kirukib"}]},{"@type":"WebSite","@id":"https://leake.vercel.app/#website","name":"Leake","url":"https://leake.vercel.app/","publisher":{"@id":"https://leake.vercel.app/#organization"},"inLanguage":"en"},{"@type":"SoftwareApplication","name":"Leake","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://leake.vercel.app/","description":"An open-source startup connector: founders say what they need, hubs, mentors and companies say what they can provide, and a free library gathers startup guides.","license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/Yonas143/leake","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://leake.vercel.app/#organization"}}]}</script>
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0f24">
 <link rel="canonical" href="https://leake.vercel.app/">
@@ -56,10 +56,7 @@
 <link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="/assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="/assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="/assets/ui/search/fragment.css">
-<link rel="stylesheet" href="/assets/ui/stat/fragment.css">
 <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="/assets/diagrams/diagram.css">
 <link rel="stylesheet" href="/assets/moments/counter-rolls/moment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/assets/backgrounds/backgrounds.js"></script>
@@ -71,32 +68,14 @@
   /* the logo: Leake's own mark (public/mark.svg) beside the name */
   .nav__logo img { width: 28px; height: 28px; border-radius: 7px; flex: none; }
 
-  /* hero: the coordinator's request queue in a dark window over the hero's grain ground, one result card */
+  /* hero: the dark window and the result card over the grain ground */
   .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
   .d-win { background: #0d1430; color: #e9edff; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text); text-align: left;
            box-shadow: 0 0 0 1px rgb(233 237 255 / .1), 0 30px 70px -30px rgb(0 0 0 / .8); }
   .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(233 237 255 / .08); font-size: 13px; color: #a9b2d8; }
   .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #2a3463; }
-  .d-win__body { display: grid; grid-template-columns: 160px 1fr; min-height: 420px; }
-  .d-side { padding: 14px 10px; border-right: 1px solid rgb(233 237 255 / .08); display: grid; align-content: start; gap: 2px; font-size: 13px; color: #b9c1e3; }
-  .d-side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 7px; }
-  .d-side > span.is-on { background: rgb(233 237 255 / .08); color: #fff; font-weight: 500; }
-  .d-side > span i { width: 14px; height: 14px; border-radius: 4px; background: currentColor; opacity: .3; flex: none; }
-  .d-side .d-side__label { color: #8f98c2; height: 26px; margin-top: 8px; }
-  .d-main { padding: 16px 18px; padding-right: var(--ly-cut-room); display: grid; align-content: start; gap: 12px; min-width: 0; }
-  .d-main__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .d-main__head h4 { font: 500 16px/1.2 var(--font-text); margin: 0; color: inherit; }
-  .d-btn { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 7px; background: #2f5bff; color: #fff; font-size: 13px; font-weight: 500; }
-  .d-tabs { display: flex; gap: 4px; font-size: 13px; } .d-tabs span { padding: 4px 10px; border-radius: 99px; color: #a9b2d8; }
-  .d-tabs span.is-on { background: rgb(233 237 255 / .1); color: #fff; font-weight: 500; }
-  .d-rows { display: grid; border-top: 1px solid rgb(233 237 255 / .08); }
-  .d-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px; align-items: center; gap: 12px; padding: 9px 2px; border-bottom: 1px solid rgb(233 237 255 / .08); font-size: 13px; }
-  .d-row b { display: block; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .d-row small { display: block; color: #a9b2d8; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .d-chip { justify-self: end; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: rgb(255 138 61 / .16); color: #ffb07a; white-space: nowrap; }
   .d-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  .d-chip--wait { background: rgb(255 209 102 / .14); color: #ffd98a; }
-  .d-chip--new { background: rgb(233 237 255 / .12); color: #e9edff; }
   .d-card { background: #f5f7ff; color: #0d1430; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 18px 40px -20px rgb(0 0 0 / .7); }
   .d-card h5 { margin: 0 0 4px; font: 500 14px/1.3 var(--font-text); }
   .d-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -109,8 +88,6 @@
   /* the hidden language button must not push the heading off the picture's top line */
   .hero--collage .hero__text > #language-switch[hidden] + h1 { margin-top: 0; text-box: trim-start cap alphabetic; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
-  @media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .d-side { display: none; } .d-row:nth-child(n+2) { display: none; } }
   /* the pause disc on the light hero ground: the ring in the ink, as strong as the kit's */
   .hero__art .ui-pause:focus-visible { outline-color: #0a0f24; }
   /* the name in the close: Manrope's ascenders need more than the kit's .86 line */
@@ -119,12 +96,13 @@
   @media (min-width: 1024px) { #contribute .frame { min-height: 528px; } #contribute .frame .at-rise { --ay: 128px !important; } }
 
   /* the app frame (sections-library.md, app-frame): the request list beside the open booking calendar */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 100%; min-height: 0; gap: var(--s-5); }
+  #product .app-ground { margin-top: var(--s-6); padding: var(--s-6); height: auto; aspect-ratio: auto; }
+  @media (max-width: 1023px) { #product .app-ground { padding: var(--s-4); } }
+  .app .ui-win__row:nth-child(n+8) { display: none; }   /* the pane ends on a whole row */
   .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  .app .ui-calendar { max-width: 560px; margin-inline: auto; }
+  .app > .app__pane > .ui-panel { width: 100%; max-width: none; height: 100%; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); border-radius: 0 0 var(--u-r) var(--u-r); pointer-events: none; }
   /* a marked day at the end of the range sits on the filled disc, so its number takes the disc's own text colour */
   .app .ui-cal__d.is-mark:is(.is-start, .is-end) b { color: var(--u-bg); }
   @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
@@ -134,20 +112,75 @@
     .app > .app__pane--list::after { display: none; }
     .app .ui-win__side { display: none; }
     .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
   }
   @media (max-width: 639px) {
     .app.ui { grid-template-rows: minmax(0, 1fr); }
     .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
+    #product .app-ground { padding: var(--s-3); }
+    .app .ui-cal__evsub { white-space: normal; }
   }
+
+  /* hero: each startup's need joined to what provides it, whole inside the frame */
+  .hero__art > .pairs.ly-piece--main { left: var(--s-6); top: var(--s-6); width: calc(100% - 2 * var(--s-6)); }
+  .pairs__body { padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-3); }
+  .pairs__head, .pair { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: center; }
+  .pairs__head { font-size: 14px; font-weight: 500; color: #fff; }
+  .pairs__head span:last-child { grid-column: 3; }
+  .pair { align-items: stretch; font-size: 13px; }
+  .pair__card { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: 10px; background: rgb(233 237 255 / .07); }
+  .pair__card b { font-weight: 500; font-size: 14px; color: #fff; }
+  .pair__card span { color: #b9c1e3; }
+  .pair__card--give { background: rgb(47 91 255 / .3); }
+  .pair__card--give span { color: #d5dcff; }
+  .pair__card em { font-style: normal; font-weight: 500; color: #ffb07a; }
+  .pair__link { align-self: center; position: relative; height: 2px; background: #ff8a3d; }
+  .pair__link::before, .pair__link::after { content: ""; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ff8a3d; }
+  .pair__link::before { left: -4px; } .pair__link::after { right: -4px; }
+  @media (max-width: 1279px) { .hero__art > .pairs ~ .ly-piece--note { display: none; } }
+  @media (max-width: 1023px) { .hero__art > .pairs.ly-piece--main { left: var(--s-4); top: var(--s-4); width: calc(100% - 2 * var(--s-4)); } }
+  @media (max-width: 639px) { .pair ~ .pair { display: none; } .pairs__body { padding: var(--s-3); gap: var(--s-2); } .pairs__head, .pair { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); } }
+
+  /* needs and providers: one row per need, with what is open today */
+  .gives { list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+  .give { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 160px; gap: var(--s-1) var(--s-5); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  .give--head { padding-top: 0; border-bottom: 0; color: var(--muted); font-size: var(--t-small); }
+  .line-ico { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .give__need b { font-weight: 500; font-size: var(--t-lead); }
+  .tag { display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; font-weight: 500; }
+  .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--muted); }
+  .tag--now { color: var(--accent); } .tag--now::before { border-color: var(--accent); background: var(--accent); }
+  .tag--next::before { border-color: var(--accent); }
+  .tag:is(.tag--later, .tag--idea) { color: var(--muted); font-weight: 400; }
+  .tag--idea::before { border-style: dotted; }
+  @media (max-width: 767px) {
+    .give--head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .give { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s-4); padding-block: var(--s-3); }
+    .give__need { grid-column: 1 / -1; }
+    .give__who { color: var(--muted); }
+  }
+
+  /* the library: each card opens its guide */
+  #library .topics-panel { height: auto; padding: var(--s-6); }
+  .topics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--s-4); }
+  .topic { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-content: start; align-items: center; gap: var(--s-2) var(--s-3); height: 100%; min-height: 112px; padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); color: var(--ink);
+           box-shadow: 0 0 0 1px var(--line); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .topic:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--action); }
+  .topic span { grid-column: 1 / -1; }
+  .topic b { font-weight: 600; font-size: 18px; }
+  .topic span { color: var(--muted); }
+  @media (min-width: 1024px) and (max-width: 1279px) { #library .topics-panel { padding: var(--s-4); } .topics { gap: var(--s-3); } .topic { padding: var(--s-4); } .topic b { font-size: 16px; } }
+  @media (max-width: 1023px) { #library .topics-panel { margin-top: var(--s-6); padding: var(--s-4); } }
+  @media (max-width: 479px) { #library .topics-panel { padding: var(--s-3); } .topics { gap: var(--s-2); } .topic { padding: var(--s-3); gap: var(--s-2); min-height: 0; } .topic .line-ico { width: 20px; height: 20px; } .topic b { font-size: 16px; } .topic span { font-size: 14px; } }
+
+  /* a finished item is ready, so its label is not struck through */
+  :is(#pilot, #process) .ui-check__label::after { content: none; }
+  :is(#pilot, #process) .ui-check.is-done .ui-check__label { color: inherit; }
 
   /* card groups: one panel height each */
   #process .panel { --p-h: 300px; }
-  #features .panel { --p-h: 300px; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #process { --h: 2 } #features .panel { --p-h: 236px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #process { --h: 2 } }
   @media (min-width: 640px) and (max-width: 1023px) { #process { --h: 2 } }
-  @media (max-width: 639px) { #process { --hm: 2 } #process .panel { --p-h: 200px; } #features .panel { --p-h: 176px; } }
+  @media (max-width: 639px) { #process { --hm: 2 } #process .panel { --p-h: 278px; } }
 
 
   /* Pilot goals and readiness */
@@ -172,6 +205,7 @@
   #roadmap details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
   #roadmap summary:hover, #roadmap .map-done { color: var(--accent); }
   #roadmap summary:focus-visible, #roadmap a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  #roadmap details:not([open]) > ul { display: none; }
   #roadmap ul { list-style: none; margin: var(--s-5) 0; padding: 0; border-left: 2px solid var(--line); }
   #roadmap li { padding-inline-start: var(--s-4); }
   #roadmap li + li { margin-top: var(--s-4); }
@@ -205,6 +239,7 @@
   .gh-star__count svg { width: 13px; height: 13px; fill: var(--accent); transition: transform 400ms var(--ease); }
   .gh-star.is-live .gh-star__count svg { transform: rotate(72deg); }
   .gh-star:hover .gh-star__count svg { transform: rotate(144deg) scale(1.15); }
+  @media (min-width: 1024px) and (max-width: 1279px) { .gh-star { display: none; } }
   @media (max-width: 1023px) { .nav.is-open .gh-star { order: 3; justify-content: center; height: 44px; } }
 
   /* the community: sponsors as rows, the contributor wall on a lit panel */
@@ -228,10 +263,10 @@
      deal: hero collage, nav nav-centre (nav-cards dealt, re-dealt: the page has no photographs), close close-word,
      footer footer-dark, rhythm dark-band, buttons tonal, mark: Leake's own logo (stack dealt, replaced by the client's mark),
      palette: Leake's own colours through start.mjs brand (#0a0f24 ink-navy ground, #2f5bff electric-blue action, #ff8a3d sunrise accent: a launch, not a bank), lit ground sky, type manrope (epilogue dealt first; it failed hero-lines),
-     effect grain-gradient in the hero frame (card ground: grain-gradient stills in #features)
+     effect grain-gradient in the hero frame
      moments: counter-rolls in #pilot
      nav: nav-mega, compact 60px bar, a GitHub star count beside the waitlist button, no sign-in
-     screens at 1440: hero 1, product 1, process 1, pilot 1, features 2, faq 1, contribute 1, community 1, closing 1 -->
+     screens at 1440: hero 1, what 1, library 1, process 1, product 1, pilot 1, roadmap 1, faq 1, contribute 1, community 1, closing 1 -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -239,32 +274,32 @@
     <a class="nav__logo" href="#top"><img src="/mark.svg" alt="" width="28" height="28">leake</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
-        <a class="nav__link" href="#product">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="#what">How it works <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
-              <p class="t-label">How it works</p>
-              <a href="#product">Coordinator dashboard<span>Every request and booking in one place</span></a>
-              <a href="#process">One request in 3 steps<span>Ask, agree, confirm the use</span></a>
-              <a href="#pilot">The 30-day pilot<span>One hub in Addis Ababa, ten founders</span></a>
+              <p class="t-label">What it is</p>
+              <a href="#what">Needs and providers<span>What startups ask for and who provides it</span></a>
+              <a href="#process">A match in 3 steps<span>Say the need, both agree, confirm the use</span></a>
+              <a href="#pilot">What is open today<span>And what waits for the first pilot</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Who it is for</p>
-              <a href="/join/waitlist">Founders<span>Book desks, rooms and lab time</span></a>
-              <a href="/join/partner">Hubs<span>List what you already offer</span></a>
-              <a href="#community">Sponsors<span>See every confirmed use</span></a>
+              <a href="/join/waitlist">Founders<span>Tell us what your startup needs</span></a>
+              <a href="/join/partner">Hubs, mentors and companies<span>Tell us what you can provide</span></a>
+              <a href="#product">Hub staff and sponsors<span>Follow requests, bookings and results</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">See it</p>
-              <a href="/dashboard">Demo dashboard<span>A fictional cohort, live in the browser</span></a>
-              <a href="/why-leake">Why Leake<span>The problem it solves for hubs</span></a>
-              <a href="#faq">Questions<span>Money, prices, privacy, hosting</span></a>
+              <p class="t-label">Startup library</p>
+              <a href="/starter-kit">Starter kit<span>Register and run a company in Ethiopia</span></a>
+              <a href="/for-you">Founder stories<span>What teams tried and where they are now</span></a>
+              <a href="https://github.com/Yonas143/leake/blob/main/content/stories/README.md">Add your story<span>One text file on GitHub</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">Read</p>
-              <a href="/for-you">For you<span>Founder stories: the problem, the try, the now</span></a>
-              <a href="/starter-kit">Starter kit<span>Register a company in Ethiopia, at home or abroad</span></a>
-              <a href="https://github.com/Yonas143/leake/blob/main/content/stories/README.md">Add your story<span>One markdown file and a pull request</span></a>
+              <p class="t-label">Look closer</p>
+              <a href="/dashboard">Demo dashboard<span>Try it with fictional startups</span></a>
+              <a href="/why-leake">Why Leake<span>The problems we want to solve</span></a>
+              <a href="#faq">Questions<span>Cost, privacy, joining, legal advice</span></a>
             </div>
           </div>
         </div>
@@ -277,7 +312,7 @@
               <p class="t-label">Repository</p>
               <a href="https://github.com/Yonas143/leake">Source code<span>Next.js, Supabase and Vercel</span></a>
               <a href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md">Contributing guide<span>Propose, test and review a change</span></a>
-              <a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Launch checklist<span>Tasks and acceptance criteria on GitHub</span></a>
+              <a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Launch checklist<span>Every open task, on GitHub</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Project rules</p>
@@ -295,8 +330,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#roadmap">Roadmap</a></div>
-      <div class="nav__item"><a class="nav__link" href="/for-you">For you</a></div>
-      <div class="nav__item"><a class="nav__link" href="#community">Community</a></div>
+      <div class="nav__item"><a class="nav__link" href="/starter-kit">Starter kit</a></div>
     </nav>
     <div class="nav__actions">
       <a class="gh-star" href="https://github.com/Yonas143/leake" aria-label="Star Leake on GitHub" data-gh-star>
@@ -317,53 +351,177 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <button type="button" id="language-switch" hidden></button>
-        <h1 id="hero-h">Open-source resource booking for startup hubs</h1>
-        <p class="hero__lead">Founders request the desks, lab benches and expert hours a hub already offers. The hub confirms a slot, and sponsors see every confirmed use.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/join/waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://github.com/Yonas143/leake">Read the code</a></div>
-        <p class="hero__proof">MIT licensed. Pilot: one hub in Addis Ababa, ten founders, 30 days.</p>
+        <h1 id="hero-h">Leake connects startups with the support they need</h1>
+        <p class="hero__lead">Founders say what they need. Hubs, mentors and companies say what they can provide. One free library gathers guides on company formation, tax and offices.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/join/waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/starter-kit">Open the starter kit</a></div>
+        <p class="hero__proof">The guides are open now. Matching starts with a 30-day pilot at one hub in Addis Ababa.</p>
       </div>
-      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="14" data-fx-params='{"calmX":0.3,"calmY":0.8,"speed":0.3}' role="img" aria-label="Leake's request queue for a hub, with Route Ten's meeting room booking confirmed as used">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Leake · Example Hub, Addis Ababa</span></div>
-          <div class="d-win__body">
-            <div class="d-side">
-              <span class="is-on"><i></i>Requests</span><span><i></i>Offers</span><span><i></i>Slots</span><span><i></i>Bookings</span><span><i></i>Report</span>
-              <span class="d-side__label">Categories</span><span><i></i>Workspace</span><span><i></i>Lab time</span>
+      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="14" data-fx-params='{"calmX":0.3,"calmY":0.8,"speed":0.3}' role="img" aria-label="Demo with fictional startups: each startup's need on the left is joined to the hub, lab or guide that provides it on the right">
+        <div class="ly-piece ly-piece--main d-win pairs" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Leake demo · fictional startups</span></div>
+          <div class="pairs__body">
+            <div class="pairs__head"><span>Startups need</span><span>Others provide</span></div>
+            <div class="pair">
+              <div class="pair__card"><b>Route Ten</b><span>A meeting room for user testing</span></div>
+              <i class="pair__link"></i>
+              <div class="pair__card pair__card--give"><b>Example Hub</b><span>Meeting room, half day</span><em>Both agreed</em></div>
             </div>
-            <div class="d-main">
-              <div class="d-main__head"><h4>Requests</h4><span class="d-btn">Propose a slot</span></div>
-              <div class="d-tabs"><span class="is-on">All 10</span><span>Open 3</span><span>Used 3</span></div>
-              <div class="d-rows">
-                <div class="d-row"><div><b>Route Ten</b><small>A meeting room for user testing</small></div><span class="d-chip">Used</span></div>
-                <div class="d-row"><div><b>Solar Stall</b><small>A desk near power for kit testing</small></div><span class="d-chip d-chip--wait">Proposed</span></div>
-                <div class="d-row"><div><b>Clinic Queue</b><small>One desk on Fridays for a month</small></div><span class="d-chip">Booked</span></div>
-                <div class="d-row"><div><b>Fresh Crate</b><small>A desk while our office is repainted</small></div><span class="d-chip d-chip--new">New</span></div>
-                <div class="d-row"><div><b>Harvest Link</b><small>Two desks to onboard a developer</small></div><span class="d-chip">Used</span></div>
-                <div class="d-row"><div><b>Market Map</b><small>Workspace for two, mornings</small></div><span class="d-chip d-chip--wait">Reviewed</span></div>
-              </div>
+            <div class="pair">
+              <div class="pair__card"><b>Solar Stall</b><span>A desk near power for kit testing</span></div>
+              <i class="pair__link"></i>
+              <div class="pair__card pair__card--give"><b>Example Hub</b><span>Hot desk, full day</span><em>Waiting for a yes</em></div>
+            </div>
+            <div class="pair pair--3">
+              <div class="pair__card"><b>Water Watch</b><span>A lab bench for one morning</span></div>
+              <i class="pair__link"></i>
+              <div class="pair__card pair__card--give"><b>Example Makerspace</b><span>Prototype lab bench</span><em>Suggested</em></div>
+            </div>
+            <div class="pair pair--4">
+              <div class="pair__card"><b>Fresh Crate</b><span>Steps to register a company</span></div>
+              <i class="pair__link"></i>
+              <div class="pair__card pair__card--give"><b>Starter kit</b><span>Register the company</span><em>Open guide</em></div>
             </div>
           </div>
         </div>
         <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h5>Route Ten · meeting room</h5><span class="d-chip" data-step data-step-at="4">Used</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Slot confirmed by <b>the hub</b></span></div>
-          <div class="d-note__line" data-step><i>✓</i><span><b>Both sides</b> accepted the introduction</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Use confirmed on <b>21 January</b></span></div>
+          <div class="d-card__row"><h5>Route Ten and Example Hub</h5><span class="d-chip" data-step data-step-at="4">Booked</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>Both sides</b> said yes</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Contact details <b>shared</b></span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Room booked for <b>22 January</b></span></div>
         </div>
       </div>
     </div></div>
   </section>
 
+  <section class="section" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="what-h">What startups need and who provides it</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Leake is a startup connector. One side says what it needs, the other says what it can provide, and nothing goes ahead until both agree.</p>
+          <a class="link" href="/join/partner">Offer what you can provide</a>
+        </div>
+      </div>
+      <ul class="gives" role="table" aria-label="Startup needs, who provides them, and whether they are open yet">
+          <li class="give give--head" role="row"><span role="columnheader">A startup needs</span><span role="columnheader">Provided by</span><span role="columnheader">On Leake</span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Company formation, tax and office guides</b></span><span class="give__who" role="cell">The Leake starter kit</span><span class="give__st" role="cell"><span class="tag tag--now">Open now</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Desks and meeting rooms</b></span><span class="give__who" role="cell">Startup hubs and coworking spaces</span><span class="give__st" role="cell"><span class="tag tag--next">First in the pilot</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Lab time and equipment</b></span><span class="give__who" role="cell">Labs, makerspaces and universities</span><span class="give__st" role="cell"><span class="tag tag--later">Planned</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Expert hours and mentoring</b></span><span class="give__who" role="cell">Mentors and specialists</span><span class="give__st" role="cell"><span class="tag tag--later">Planned</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Design, software and other services</b></span><span class="give__who" role="cell">Companies and independent professionals</span><span class="give__st" role="cell"><span class="tag tag--later">Planned</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Technical guides</b></span><span class="give__who" role="cell">Contributors to the library</span><span class="give__st" role="cell"><span class="tag tag--later">Planned</span></span></li>
+          <li class="give" role="row"><span class="give__need" role="cell"><b>Investor introductions</b></span><span class="give__who" role="cell">Investors a founder chooses</span><span class="give__st" role="cell"><span class="tag tag--idea">Proposal only</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="library" aria-labelledby="library-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="library-h">Startup guides in one free library</h2>
+          <p class="t-lead">The rules for starting a company sit with ministries, banks and law firms. The starter kit gathers them by topic and links to the sources.</p>
+          <p>Today it covers Ethiopia, for founders at home and abroad. You can read it without an account.</p>
+          <p class="muted">Technical guides are planned. The kit is general information, not legal or tax advice, and a review by local professionals is still pending.</p>
+          <div class="map-links">
+            <a class="link" href="/starter-kit">Open the starter kit</a>
+            <a class="link" href="https://github.com/Yonas143/leake/issues/new?template=feature-request.yml">Suggest a technical guide</a>
+          </div>
+        </div>
+        <div class="panel topics-panel span-6 start-7" data-visual>
+          <ul class="topics">
+            <li><a class="topic" href="/starter-kit/business-form"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg><b>Business forms</b><span>Sole owner, PLC or share company</span></a></li>
+            <li><a class="topic" href="/starter-kit/coworking"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6M4 20h16"/></svg><b>Offices and coworking</b><span>Where to rent in Addis Ababa</span></a></li>
+            <li><a class="topic" href="/starter-kit/register-company"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>Company registration</b><span>From a name to the trade register</span></a></li>
+            <li><a class="topic" href="/starter-kit/tin-and-licence"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><b>TIN and licence</b><span>Tax number, then permission to trade</span></a></li>
+            <li><a class="topic" href="/starter-kit/investor-status"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg><b>Founding from abroad</b><span>Diaspora and Yellow Card holders</span></a></li>
+            <li><a class="topic" href="/starter-kit/foreign-co-founders"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c0-3 2-5 5-5s5 2 5 5M14.5 14.2c3.5-.8 6.5 1.3 6.5 4.800"/></svg><b>Foreign co-founders</b><span>Permits and minimum capital</span></a></li>
+            <li><a class="topic" href="/starter-kit/tax-calendar"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><b>Taxes</b><span>VAT, payroll and profit tax</span></a></li>
+            <li><a class="topic" href="/starter-kit/startup-designation"><svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l6-6 4 4 6-7"/><path d="M15 9h5v5"/></svg><b>Startup certificate</b><span>Official startup status and benefits</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-h">A match in 3 steps</h2>
+        <p>You can join the waitlist today. These steps open with the first pilot, starting with desks and rooms at one hub.</p>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>Say what you need</h3>
+          <p>A founder fills in a private form: what the startup needs, by when, and any limits.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px" data-ui-loop>
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Your request</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 4</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Need: a meeting room</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Needed by 22 January</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Limit: mornings only</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Agree to share it with the hub</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>Both sides say yes</h3>
+          <p>Hub staff suggest a slot. Contact details are shared only once both agree.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">What the hub sees</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>2 of 4 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Need and deadline</span><span class="ui-tg__sub">So it can find a free slot</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Need and deadline"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Team name</span><span class="ui-tg__sub">Shown with the request</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Team name"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Email address</span><span class="ui-tg__sub">After you both accept</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Email address"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Phone number</span><span class="ui-tg__sub">After you both accept</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Phone number"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Use it, then confirm</h3>
+          <p>The founder uses the desk or room, and the hub confirms that it happened.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Use confirmed<time>now</time></span><span class="ui-note__body">Route Ten · meeting room, half day</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="4">SS</span><span class="ui-note__text"><span class="ui-note__title">Slot proposed<time>2h</time></span><span class="ui-note__body">Solar Stall · hot desk on 27 January</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">LL</span><span class="ui-note__text"><span class="ui-note__title">Closed as no-show<time>1d</time></span><span class="ui-note__body">Lesson Loop · hot desk, full day</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="product" aria-labelledby="product-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="product-h">Every request and booking in one dashboard</h2>
+        <h2 class="span-5" id="product-h">Requests and bookings in one dashboard</h2>
         <div class="span-6 start-7 stack-4">
-          <p class="muted">A coordinator reviews each request, proposes an open slot from the hub’s calendar, then closes it as used, cancelled, no-show, unavailable or ineligible.</p>
+          <p>Hub staff see what each startup asked for, offer an open slot and record whether it was used. Sponsors get the totals, with no founder names or emails.</p>
+          <p class="muted">The demo uses fictional startups.</p>
           <a class="link" href="/dashboard">Open the demo dashboard</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Leake's coordinator view: ten founder requests beside the hub's January calendar of open slots" data-ui-pause-host>
+      <div class="panel app-ground fill" data-visual><div class="ui app" role="img" aria-label="Leake's coordinator view: ten founder requests beside the hub's January calendar of open slots" data-ui-pause-host>
         <div class="app__pane app__pane--list">
           <div class="ui ui-panel ui-win" data-ui="window" data-open="New" data-work="Reviewing" data-done="Proposed">
             <div class="ui-win__bar">
@@ -433,74 +591,7 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="process" aria-labelledby="process-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="process-h">One request in 3 steps</h2>
-        <p>The hub keeps its own approval process. Leake handles the coordination and keeps the record.</p>
-      </div>
-      <div class="grid">
-        <article class="card card--row span-4 m-nolift">
-          <span class="step-num">1</span>
-          <h3>Ask in a private form</h3>
-          <p>A founder names one need, a deadline and a constraint. Nothing goes in a public issue.</p>
-          <div class="panel panel--flush">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px" data-ui-loop>
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Your request</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 4</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Need: a prototype lab bench</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Needed by 25 January</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Constraint: mornings only</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Agree to share it with the hub</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-4 m-nolift">
-          <span class="step-num">2</span>
-          <h3>Agree before any contact</h3>
-          <p>Contact details go to the provider only after the founder and the provider both accept.</p>
-          <div class="panel panel--flush">
-            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:56px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head">
-                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">What the hub sees</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>2 of 4 on</div>
-                </div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Need and deadline</span><span class="ui-tg__sub">So it can check capacity</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Need and deadline"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Team name</span><span class="ui-tg__sub">Shown with the request</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Team name"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Email address</span><span class="ui-tg__sub">After you both accept</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Email address"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Phone number</span><span class="ui-tg__sub">After you both accept</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Phone number"><i></i></button></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-4 m-nolift">
-          <span class="step-num">3</span>
-          <h3>Confirm the use</h3>
-          <p>The provider marks the slot used, or closes it with a reason the sponsor report counts.</p>
-          <div class="panel panel--flush">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
-              <div class="ui ui-notify" data-ui="notify">
-                <ul class="ui-notify__list" data-notify-list>
-                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Use confirmed<time>now</time></span><span class="ui-note__body">Route Ten · meeting room, half day</span></span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="4">SS</span><span class="ui-note__text"><span class="ui-note__title">Slot proposed<time>2h</time></span><span class="ui-note__body">Solar Stall · hot desk on 27 January</span></span></li>
-                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">LL</span><span class="ui-note__text"><span class="ui-note__title">Closed as no-show<time>1d</time></span><span class="ui-note__body">Lesson Loop · hot desk, full day</span></span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -509,29 +600,29 @@
       <div class="grid">
         <div class="span-5">
           <div class="stack-4">
-            <h2 id="pilot-h">The 30-day pilot in Addis Ababa</h2>
-            <p class="muted">One hub and one resource category. No hub partner is confirmed yet, so the pilot starts when one says yes.</p>
+            <h2 id="pilot-h">The first pilot in Addis Ababa</h2>
+            <p>Matching is not open yet. It starts as a 30-day test, once one hub can offer five open slots. No hub is confirmed so far.</p>
             <div class="map-links">
-              <a class="link" href="/join/partner">Suggest a hub</a>
+              <a class="link" href="/join/partner">Offer your hub</a>
               <a class="link" href="#roadmap">See the roadmap</a>
             </div>
           </div>
           <div class="pilot-figures" data-moment="counter-rolls">
-            <div class="stack-2"><p class="t-stat">10</p><p>founders, each with a need in the next 30 days</p></div>
-            <div class="stack-2"><p class="t-stat">5</p><p>uses the provider confirms, across 3 teams or more</p></div>
+            <div class="stack-2"><p class="t-stat">10</p><p>founders take part, each with something they need that month</p></div>
+            <div class="stack-2"><p class="t-stat">5</p><p>confirmed uses is the goal, by at least 3 different startups</p></div>
           </div>
         </div>
         <div class="panel pilot-panel span-6 start-7" data-visual>
           <div class="stage"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:110px;--ay-sm:24px">
             <div class="ui ui-panel ui-checks">
-              <div class="ui-checks__head"><div class="ui-title">Pilot milestones</div><span class="ui-spacer"></span><div class="ui-meta">2 of 5</div></div>
-              <div class="ui-checks__bar"><i style="--k:0.4"></i></div>
+              <div class="ui-checks__head"><div class="ui-title">Leake today</div><span class="ui-spacer"></span><div class="ui-meta">3 of 5 ready</div></div>
+              <div class="ui-checks__bar"><i style="--k:0.6"></i></div>
               <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Public interest forms</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Demo dashboard and sample report</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verify accounts and database access</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Test private booking and cancellation</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Confirm a hub with five real slots</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Starter kit and founder stories</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Waitlist and provider forms</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Demo dashboard</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Next: test accounts and booking</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Next: find a hub with five open slots</span></li>
               </ul>
             </div>
           </div></div>
@@ -544,12 +635,11 @@
     <div class="wrap">
       <div class="grid">
         <div class="map-intro span-5 stack-4">
-          <p class="t-label muted">Product roadmap</p>
-          <h2 id="roadmap-h">What’s next for Leake</h2>
-          <p class="t-lead">The waitlist is open. You can try the demo while we look for a hub with five available slots and test the booking process from request to confirmed use.</p>
-          <p class="muted">The pilot will guide what we build next. In-kind matching and investor introductions are proposals.</p>
+          <h2 id="roadmap-h">The Leake roadmap</h2>
+          <p class="t-lead">First we test booking, then we run the pilot. What we learn there decides what comes after.</p>
+          <p class="muted">Open a step to see its tasks. Steps marked Proposed are ideas, with no date.</p>
           <div class="map-links">
-            <a class="link" href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">View the checklist on GitHub</a>
+            <a class="link" href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">See the checklist on GitHub</a>
             <a class="link" href="/join/team">Help build Leake</a>
           </div>
         </div>
@@ -560,118 +650,21 @@
     </div>
   </section>
 
-  <section class="section g2" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="features-h">Built for founders, hubs and sponsors. <span class="muted">Run by anyone who forks it.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--row span-6 m-nolift">
-            <h3>Finds the offer that fits</h3>
-            <p>Founders search the desks, rooms and lab benches a hub has published, with dates and cancellation terms.</p>
-            <div class="panel" data-fx="grain-gradient" data-fx-seed="21" data-fx-params='{"drift":0}'>
-              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px" data-ui-loop>
-                <div class="ui ui-panel ui-search" data-ui="search">
-                  <div class="ui-search__field">
-                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                    <span class="ui-search__q"><span data-search-q>desk mornings</span><i class="ui-search__caret"></i></span>
-                    <kbd class="ui-search__kbd">Ctrl K</kbd>
-                  </div>
-                  <div class="ui-search__group">Offers</div>
-                  <ul class="ui-search__list" data-search-list>
-                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 6.5h11v6h-11z"/><path d="M4.5 12.5v2M11.5 12.5v2"/></svg></span><span class="ui-search__t">Hot <b>desk</b>, full day</span><span class="ui-search__m">8 slots</span></li>
-                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M5.5 12.5v2M10.5 12.5v2"/></svg></span><span class="ui-search__t">Meeting room, half day</span><span class="ui-search__m">1 slot</span></li>
-                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M6 2.5h4M7 2.5v4l-3.5 6.5h9L9 6.5v-4"/></svg></span><span class="ui-search__t">Prototype lab bench</span><span class="ui-search__m">Lab time</span></li>
-                  </ul>
-                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to request</span></div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row span-6 m-nolift">
-            <h3>Reports each confirmed use</h3>
-            <p>Sponsors see capacity offered, bookings, uses by unique teams and the cost of each verified use.</p>
-            <div class="panel" data-fx="grain-gradient" data-fx-seed="37" data-fx-params='{"drift":0}'>
-              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:24px">
-                <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-from="1" data-to="3" data-suffix="">
-                  <div class="ui-stat__head">
-                    <div class="ui-stat__top"><span class="ui-stat__label">Teams with a confirmed use</span><span class="ui-stat__range">Demo</span></div>
-                    <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>3</span><span class="ui-stat__sub">of 10 founders, target 3</span></div>
-                  </div>
-                  <div class="ui-stat__chart">
-                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="112.00" width="21.14" height="8.00"/><rect rx="3" x="29.14" y="112.00" width="21.14" height="8.00"/><rect rx="3" x="58.28" y="112.00" width="21.14" height="8.00"/><rect rx="3" x="87.42" y="112.00" width="21.14" height="8.00"/><rect rx="3" x="116.56" y="112.00" width="21.14" height="8.00"/><rect rx="3" x="145.70" y="80.00" width="21.14" height="40.00"/><rect rx="3" x="174.84" y="80.00" width="21.14" height="40.00"/><rect rx="3" x="203.98" y="80.00" width="21.14" height="40.00"/><rect rx="3" x="233.12" y="48.00" width="21.14" height="72.00"/><rect rx="3" x="262.26" y="48.00" width="21.14" height="72.00"/><rect rx="3" x="291.40" y="48.00" width="21.14" height="72.00"/><rect rx="3" x="320.54" y="16.00" width="21.14" height="104.00"/><rect rx="3" x="349.68" y="16.00" width="21.14" height="104.00"/><rect rx="3" x="378.82" y="16.00" width="21.14" height="104.00"/></g>
-                    </svg>
-                    <div class="ui-stat__axis" aria-hidden="true"><span>Jan 11</span><span>Jan 18</span><span>Jan 28</span></div>
-                  </div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row span-6 m-nolift">
-          <h3>Lists what a hub really has</h3>
-          <p>Coordinators publish offers with capacity, location and notice periods, and pause one when it fills.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="52" data-fx-params='{"drift":0}'>
-            <div class="stage stage--fade-br"><div class="at-corner" style="--ax:32px;--ay:40px">
-              <div class="ui ui-panel ui-win" data-ui="window" data-ui-opts='{"compact":true}' data-open="Draft" data-work="Checking" data-done="Open">
-                <div class="ui-win__bar">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-win__crumb">Example Hub <i>/</i> <b>Slots</b></span>
-                  <span class="ui-spacer"></span>
-                </div>
-                <div class="ui-win__body">
-                  <nav class="ui-win__side" aria-hidden="true">
-                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v10h-11z"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Slots<em>10</em></span>
-                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 6.5h11v6h-11z"/></svg>Offers<em>3</em></span>
-                  </nav>
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Offer</span><span>Date</span><span>Status</span><span>Seats</span></div>
-                    <ul class="ui-win__rows">
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HD</span><span class="ui-win__who">Hot desk, full day</span><span class="ui-win__sub">Tuesday 26 January</span><span class="ui-win__st is-done" data-st>Open</span><span class="ui-win__age">1</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HD</span><span class="ui-win__who">Hot desk, full day</span><span class="ui-win__sub">Wednesday 27 January</span><span class="ui-win__st is-you" data-st>Proposed</span><span class="ui-win__age">1</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HD</span><span class="ui-win__who">Hot desk, full day</span><span class="ui-win__sub">Friday 29 January</span><span class="ui-win__st is-done" data-st>Open</span><span class="ui-win__age">1</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MR</span><span class="ui-win__who">Meeting room, half day</span><span class="ui-win__sub">Friday 22 January</span><span class="ui-win__st is-done" data-st>Open</span><span class="ui-win__age">1</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">LB</span><span class="ui-win__who">Prototype lab bench</span><span class="ui-win__sub">Monday 25 January</span><span class="ui-win__st" data-st>Paused</span><span class="ui-win__age">1</span></li>
-                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">HD</span><span class="ui-win__who">Hot desk, full day</span><span class="ui-win__sub">Thursday 21 January</span><span class="ui-win__st is-done" data-st>Used</span><span class="ui-win__age">1</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row span-6 m-nolift">
-          <h3>Runs on open tools</h3>
-          <p>Next.js on Vercel, with Postgres and sign-in from Supabase. A hub can host its own copy.</p>
-          <div class="panel" data-fx="grain-gradient" data-fx-seed="68" data-fx-params='{"drift":0}'>
-            <div class="dg" data-diagram><script type="application/json">{"layout":"hub","alt":"Leake connects GitHub, Next.js, Vercel, Supabase, PostgreSQL and TypeScript.","center":{"label":"Leake","tone":"plain"},"spokes":[{"label":"GitHub","icon":"github"},{"label":"Next.js","icon":"nextjs"},{"label":"Vercel","icon":"vercel"},{"label":"Supabase","icon":"supabase"},{"label":"PostgreSQL","icon":"postgres"},{"label":"TypeScript","icon":"typescript"}]}</script></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions</h2>
-          <p class="muted">Anything else goes in a public issue, or in the partner form if it is private.</p>
-          <a class="link" href="https://github.com/Yonas143/leake/issues/new/choose">Open an issue</a>
+          <p class="muted">Something else? Ask on GitHub, where everyone can read it. Leave out private details.</p>
+          <a class="link" href="https://github.com/Yonas143/leake/issues/new/choose">Ask on GitHub</a>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Joining the waitlist</h3><p>Fill in one private form, with no account. You get a reference, and we email you if we need to follow up. Joining does not guarantee a place in the pilot.</p></div>
-          <div class="faq__item"><h3>Payments and fees</h3><p>Leake holds no money, arranges no investment and takes no fee. Hubs keep their own booking and payment terms.</p></div>
-          <div class="faq__item"><h3>Pricing for founders</h3><p>Founders pay nothing during the pilot. Pricing after the pilot is not decided.</p></div>
-          <div class="faq__item"><h3>Request privacy</h3><p>Only you and the coordinators see your private request. Contact details are shared only after both sides accept.</p></div>
-          <div class="faq__item"><h3>Hosting your own copy</h3><p>Any hub can host its own copy. You need a Supabase project and a Node 22 host such as Vercel. The setup guide in the repository lists every step.</p></div>
-                  </div>
+          <div class="faq__item"><h3>Features open today</h3><p>The starter kit, founder stories and demo dashboard, all without an account. Requests and bookings open with the pilot.</p></div>
+          <div class="faq__item"><h3>Joining the waitlist</h3><p>Fill in one private form. You get a reference, and we email you if we need to follow up. It does not guarantee a place in the pilot.</p></div>
+          <div class="faq__item"><h3>Prices and fees</h3><p>Founders pay nothing during the pilot, and later prices are not decided. Leake holds no money, arranges no investment and takes no fee.</p></div>
+          <div class="faq__item"><h3>Request privacy</h3><p>Only you, the hub staff running the pilot and the people who run Leake see your request. Contact details are shared after both sides agree.</p></div>
+          <div class="faq__item"><h3>Legal and tax advice</h3><p>The starter kit does not replace a professional. Check each step with the office it names, and with a licensed lawyer or accountant, before you sign or pay.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -681,15 +674,15 @@
       <div class="grid">
         <div class="span-5">
           <div class="stack-4">
-            <h2 id="contribute-h">Open source under the MIT license</h2>
-            <p class="t-lead">Read the code, run the tests or choose an open issue. We welcome help with design, research and translation too.</p>
+            <h2 id="contribute-h">Open-source code for any hub</h2>
+            <p class="t-lead">Read it, change it or host your own copy under the MIT license. You can also help with design, research and translation.</p>
           </div>
           <ul class="rows">
             <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/issues">Open issues</a></span><span class="rows__value">Find a task</span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md">Contributing guide</a></span><span class="rows__value">Branches, tests, review</span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></span><span class="rows__value">Issues, reviews, events</span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/SECURITY.md">Security policy</a></span><span class="rows__value">Private reports</span></li>
-            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/GOVERNANCE.md">Governance</a></span><span class="rows__value">Who merges and decides</span></li>
+            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md">Contributing guide</a></span><span class="rows__value">How to make a change</span></li>
+            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></span><span class="rows__value">How we treat each other</span></li>
+            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/SECURITY.md">Security policy</a></span><span class="rows__value">Report a problem privately</span></li>
+            <li><span class="rows__name"><a class="link" href="https://github.com/Yonas143/leake/blob/main/GOVERNANCE.md">Governance</a></span><span class="rows__value">Who decides, and how</span></li>
           </ul>
         </div>
         <div class="frame span-6 start-7" data-visual>
@@ -726,8 +719,8 @@
     <div class="wrap">
       <div class="grid">
         <div class="span-5 stack-4">
-          <h2 id="community-h">Sponsors and contributors</h2>
-          <p class="muted">Two sponsors back the pilot. Every person who ships a merged change joins the wall.</p>
+          <h2 id="community-h">The team and sponsors</h2>
+          <p class="muted">Two companies sponsor the pilot. Everyone whose work is added to Leake appears here.</p>
           <a class="link" href="https://github.com/Yonas143/leake/graphs/contributors">See every commit on GitHub</a>
           <ul class="rows sponsor-rows">
             <li><span class="rows__name">inbirr</span><span class="rows__value">Pilot sponsor</span></li>
@@ -738,7 +731,7 @@
           <ul class="wall" data-wall>
             <li class="wall__person"><a href="https://github.com/Yonas143"><img src="/assets/people/yonas143.jpg" alt="Yonas Mulugeta" width="64" height="64" loading="lazy"><span class="wall__name">Yonas Mulugeta</span><span class="wall__role">Lead maintainer · @Yonas143</span></a></li>
             <li class="wall__person"><a href="https://github.com/kirukib"><img src="/assets/people/kirukib.jpg" alt="Kirubel Kibru Mesfin" width="64" height="64" loading="lazy"><span class="wall__name">Kirubel Kibru Mesfin</span><span class="wall__role">Maintainer · @kirukib</span></a></li>
-            <li class="wall__person wall__person--you"><a href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md"><span class="wall__plus" aria-hidden="true">+</span><span class="wall__name">Join the wall</span><span class="wall__role">Your first merged pull request</span></a></li>
+            <li class="wall__person wall__person--you"><a href="https://github.com/Yonas143/leake/blob/main/CONTRIBUTING.md"><span class="wall__plus" aria-hidden="true">+</span><span class="wall__name">Add your work</span><span class="wall__role">Start with the contributing guide</span></a></li>
           </ul>
         </div>
       </div>
@@ -751,7 +744,7 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Join the Leake waitlist</h2><p class="t-lead">No account needed. Founders, hubs and sponsors use the same short form.</p></div>
+        <div><h2 id="close-h">Join the Leake waitlist</h2><p class="t-lead">Tell us what you need or what you can provide. It is one short form, with no account.</p></div>
         <a class="btn btn--primary" href="/join/waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">leake</p>
@@ -760,7 +753,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><img src="/mark.svg" alt="" width="28" height="28">leake</a>
-          <p class="footer__lede">Open-source resource booking for startup hubs, built in the open by Yonas Mulugeta, Kirubel Kibru Mesfin and contributors. Sponsored by inbirr and Yaltopia Tech.</p>
+          <p class="footer__lede">Leake connects startups with the support they need and gathers startup guides in one library. Built by Yonas Mulugeta, Kirubel Kibru Mesfin and contributors. Sponsored by inbirr and Yaltopia Tech.</p>
         </div>
         <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="/for-you">Founder stories</a></li><li><a href="/starter-kit">Starter kit</a></li><li><a href="/dashboard">Demo dashboard</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/Yonas143/leake">GitHub</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/ROADMAP.md">Launch checklist</a></li><li><a href="https://github.com/Yonas143/leake/blob/main/CHANGELOG.md">Changelog</a></li></ul></div>
@@ -779,7 +772,6 @@
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
-<script type="module" src="/assets/diagrams/mount.js"></script>
 <script type="module">
   // live GitHub stars and contributors; people only: bots and AI accounts never reach the wall
   const repo = 'Yonas143/leake';

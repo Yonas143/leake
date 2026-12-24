@@ -1,8 +1,10 @@
 # Leake
 
-Open-source resource booking for startup hubs.
+An open-source startup connector: what startups need, matched with who can provide it.
 
-Founders request the desks, lab benches and expert hours a hub already offers. A coordinator proposes a slot, both sides agree before any contact details are shared, the provider confirms the use, and sponsors see an aggregated report of what was delivered. Leake holds no money and arranges no investment.
+Founders say what they need. Hubs, mentors and companies say what they can provide. A coordinator suggests a match, and both sides agree before any contact details are shared. A free library, the [starter kit](https://leake.vercel.app/starter-kit), gathers guides on company formation, tax and offices in Ethiopia; technical guides are planned.
+
+The first pilot is narrower: booking the desks or other resources one startup hub already offers, with an aggregated report for sponsors. Leake holds no money and arranges no investment.
 
 **Production: https://leake.vercel.app/** · [Join the waitlist](https://leake.vercel.app/join/waitlist) · [Join the team](https://leake.vercel.app/join/team) · [Bring Leake to your hub](https://leake.vercel.app/join/partner)
 

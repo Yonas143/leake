@@ -6,6 +6,7 @@ Notable changes to Leake. The format follows [Keep a Changelog](https://keepacha
 
 ### Changed
 
+- The landing page says what Leake is first: a startup connector. The hero joins startup needs to who provides them, a table shows what is open, planned or only proposed, and a library section opens the starter kit by topic. The steps, pilot, roadmap and questions use plain words, and the overlapping feature cards are gone.
 - The waitlist, team and partner forms check each field in place, explain what happens next, and give a confirmation with a reference. The waitlist shows founders, contributors, hubs and sponsors which option is theirs. Stored fields and values are unchanged.
 - The landing page fits a phone's first screen again, fills its pilot and open-source panels, answers what joining the waitlist means, and no longer shows test counts that go out of date.
 - The landing page is rebuilt as a static page on a design kit: the coordinator's request queue in the hero, the dashboard with its booking calendar, the three steps of a request, the 30-day pilot, what Leake does for founders, hubs and sponsors, and how to contribute. It is served at `/` from `site/index.html`.

@@ -1,5 +1,5 @@
 export const SITE = 'https://leake.vercel.app';
-export const SHARE_IMAGE = { url: '/share.jpg', width: 1440, height: 900, alt: 'Leake: open-source resource booking for startup hubs' };
+export const SHARE_IMAGE = { url: '/share.jpg', width: 1440, height: 900, alt: 'Leake: the startup connector for needs, support and guides' };
 
 /** A <script type="application/ld+json"> body, with "<" escaped so content can never close the tag. */
 export const jsonLd = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });

@@ -1,43 +1,79 @@
 // Loaded only on review builds or after fluent approval. Never translate member content.
 const landing = {
-  'Open-source resource booking for startup hubs': 'ለጀማሪ ድርጅቶች ማዕከላት የተዘጋጀ ክፍት ምንጭ ያለው የቦታና የጊዜ ማስያዣ ሥርዓት',
-  'Founders request the desks, lab benches and expert hours a hub already offers. The hub confirms a slot, and sponsors see every confirmed use.':
-    'መሥራቾች ማዕከሉ የሚያቀርባቸውን የሥራ ጠረጴዛዎች፣ የላቦራቶሪ ቦታዎችና የባለሙያ ምክር ሰዓታት ይጠይቃሉ። ማዕከሉ ቀጠሮውን ያረጋግጣል። ደጋፊዎችም የተረጋገጠውን አጠቃቀም ማየት ይችላሉ።',
-  'Join the waitlist': 'በተጠባባቂነት ይመዝገቡ',
-  'Read the code': 'ኮዱን ያንብቡ',
-  'MIT licensed. Pilot: one hub in Addis Ababa, ten founders, 30 days.':
-    'የMIT ፈቃድ አለው። በአዲስ አበባ በአንድ ማዕከል ከአሥር መሥራቾች ጋር ለ30 ቀናት ይሞከራል።',
-  'Every request and booking in one dashboard': 'ሁሉንም ጥያቄዎችና ቀጠሮዎች በአንድ ገጽ ይመልከቱ',
-  'A coordinator reviews each request, proposes an open slot from the hub’s calendar, then closes it as used, cancelled, no-show, unavailable or ineligible.':
-    'አስተባባሪው እያንዳንዱን ጥያቄ ገምግሞ ከማዕከሉ የጊዜ ሰሌዳ ክፍት ሰዓት ይጠቁማል። በመጨረሻም ጥቅም ላይ መዋሉን፣ መሰረዙን፣ ተጠቃሚው አለመገኘቱን፣ ቦታ አለመኖሩን ወይም መስፈርት አለማሟላቱን ይመዘግባል።',
-  'One request in 3 steps': 'አንድ ጥያቄ በሦስት ደረጃዎች',
-  'The hub keeps its own approval process. Leake handles the coordination and keeps the record.':
-    'ማዕከሉ የራሱን የማጽደቅ ሂደት ይቀጥላል። Leake ሂደቱን ያስተባብራል፤ መረጃውንም ይመዘግባል።',
-  'Ask in a private form': 'ጥያቄዎን በግል ቅጽ ያቅርቡ',
-  'A founder names one need, a deadline and a constraint. Nothing goes in a public issue.':
-    'መሥራቹ አንድ ፍላጎት፣ የጊዜ ገደብና ቅድመ ሁኔታ ይገልጻል። ጥያቄው ለሕዝብ አይታይም።',
-  'Agree before any contact': 'ከመገናኘትዎ በፊት ይስማሙ',
-  'Contact details go to the provider only after the founder and the provider both accept.':
-    'የመገናኛ መረጃው ለአቅራቢው የሚሰጠው መሥራቹና አቅራቢው ሁለቱም ከተስማሙ በኋላ ብቻ ነው።',
-  'Confirm the use': 'መጠቀምዎን ያረጋግጡ',
-  'The provider marks the slot used, or closes it with a reason the sponsor report counts.':
-    'አቅራቢው ቀጠሮው ጥቅም ላይ መዋሉን ወይም የተዘጋበትን ምክንያት ይመዘግባል። ይህም ለደጋፊዎች በሚቀርበው ሪፖርት ውስጥ ይካተታል።',
-  'The 30-day pilot in Addis Ababa': 'በአዲስ አበባ የ30 ቀናት ሙከራ',
-  'One hub and one resource category. No hub partner is confirmed yet, so the pilot starts when one says yes.':
-    'አንድ ማዕከልና አንድ የአገልግሎት ዓይነት። እስካሁን አጋር ማዕከል አልተረጋገጠም። ሙከራው የሚጀምረው አንድ ማዕከል ሲስማማ ነው።',
-  Questions: 'ጥያቄዎች',
-  'Payments and fees': 'ክፍያዎች',
-  'Pricing for founders': 'ለመሥራቾች የሚጠየቀው ክፍያ',
-  'Request privacy': 'የጥያቄዎ ምስጢራዊነት',
-  'Leake holds no money, arranges no investment and takes no fee. Hubs keep their own booking and payment terms.':
-    'Leake ገንዘብ አይይዝም፣ ኢንቨስትመንት አያመቻችም፣ ክፍያም አይጠይቅም። ማዕከላት የራሳቸውን የቦታ ማስያዣና የክፍያ ደንቦች ይጠቀማሉ።',
-  'Founders pay nothing during the pilot. Pricing after the pilot is not decided.':
-    'መሥራቾች በሙከራው ወቅት አይከፍሉም። ከሙከራው በኋላ ያለው ክፍያ ገና አልተወሰነም።',
-  'Only you and the coordinators see your private request. Contact details are shared only after both sides accept.':
-    'የግል ጥያቄዎን የሚያዩት እርስዎና አስተባባሪዎች ብቻ ናችሁ። የመገናኛ መረጃ የሚጋራው ሁለቱም ወገኖች ከተስማሙ በኋላ ብቻ ነው።',
-  'Join the Leake waitlist': 'ለLeake በተጠባባቂነት ይመዝገቡ',
-  'No account needed. Founders, hubs and sponsors use the same short form.':
-    'መለያ አያስፈልግም። መሥራቾች፣ ማዕከላትና ደጋፊዎች አንድ ዓይነት አጭር ቅጽ ይሞላሉ።',
+  'Leake connects startups with the support they need':
+    'Leake ጀማሪ ድርጅቶችን ከሚያስፈልጋቸው ድጋፍ ጋር ያገናኛል',
+  'Founders say what they need. Hubs, mentors and companies say what they can provide. One free library gathers guides on company formation, tax and offices.':
+    'መሥራቾች የሚያስፈልጋቸውን ይገልጻሉ። ማዕከላት፣ አማካሪዎችና ድርጅቶች ሊሰጡ የሚችሉትን ይገልጻሉ። አንድ ነፃ ቤተ መጻሕፍት ስለ ድርጅት ምሥረታ፣ ግብርና ቢሮ መመሪያዎችን ይሰበስባል።',
+  'Join the waitlist':
+    'በተጠባባቂነት ይመዝገቡ',
+  'Open the starter kit':
+    'የጀማሪዎች መመሪያውን ይክፈቱ',
+  'The guides are open now. Matching starts with a 30-day pilot at one hub in Addis Ababa.':
+    'መመሪያዎቹ አሁን ክፍት ናቸው። ማገናኘቱ በአዲስ አበባ በአንድ ማዕከል በሚደረግ የ30 ቀናት ሙከራ ይጀምራል።',
+  'What startups need and who provides it':
+    'ጀማሪ ድርጅቶች የሚያስፈልጋቸውና አቅራቢዎቹ',
+  'Leake is a startup connector. One side says what it needs, the other says what it can provide, and nothing goes ahead until both agree.':
+    'Leake ጀማሪ ድርጅቶችን የሚያገናኝ ነው። አንዱ ወገን የሚያስፈልገውን፣ ሌላው ሊሰጥ የሚችለውን ይገልጻል። ሁለቱም ሳይስማሙ ምንም አይጀመርም።',
+  'Startup guides in one free library':
+    'የጀማሪ ድርጅቶች መመሪያዎች በአንድ ነፃ ቤተ መጻሕፍት',
+  'The rules for starting a company sit with ministries, banks and law firms. The starter kit gathers them by topic and links to the sources.':
+    'ድርጅት የመመሥረቻ ደንቦች በሚኒስቴሮች፣ በባንኮችና በሕግ ቢሮዎች ተበታትነው ይገኛሉ። መመሪያው በርዕስ ሰብስቦ ከምንጮቻቸው ጋር ያቀርባቸዋል።',
+  'Today it covers Ethiopia, for founders at home and abroad. You can read it without an account.':
+    'አሁን ኢትዮጵያን ይሸፍናል፤ በአገር ውስጥና በውጭ ላሉ መሥራቾች ነው። ያለ መለያ ማንበብ ይችላሉ።',
+  'Technical guides are planned. The kit is general information, not legal or tax advice, and a review by local professionals is still pending.':
+    'የቴክኒክ መመሪያዎች ታቅደዋል። መመሪያው አጠቃላይ መረጃ እንጂ የሕግ ወይም የግብር ምክር አይደለም፤ በአገር ውስጥ ባለሙያዎች ገና አልተገመገመም።',
+  'A match in 3 steps':
+    'ግንኙነት በሦስት ደረጃዎች',
+  'You can join the waitlist today. These steps open with the first pilot, starting with desks and rooms at one hub.':
+    'ዛሬ በተጠባባቂነት መመዝገብ ይችላሉ። እነዚህ ደረጃዎች የሚከፈቱት ከመጀመሪያው ሙከራ ጋር ሲሆን በአንድ ማዕከል በጠረጴዛዎችና በክፍሎች ይጀምራሉ።',
+  'Say what you need':
+    'የሚያስፈልግዎን ይግለጹ',
+  'A founder fills in a private form: what the startup needs, by when, and any limits.':
+    'መሥራቹ ድርጅቱ የሚያስፈልገውን፣ እስከ መቼ እንደሆነና ገደቦችን በግል ቅጽ ይሞላል።',
+  'Both sides say yes':
+    'ሁለቱም ወገኖች ይስማማሉ',
+  'Hub staff suggest a slot. Contact details are shared only once both agree.':
+    'የማዕከሉ ሠራተኞች ቀጠሮ ይጠቁማሉ። የመገናኛ መረጃ የሚጋራው ሁለቱም ከተስማሙ በኋላ ብቻ ነው።',
+  'Use it, then confirm':
+    'ይጠቀሙ፣ ከዚያም ይረጋገጣል',
+  'The founder uses the desk or room, and the hub confirms that it happened.':
+    'መሥራቹ ጠረጴዛውን ወይም ክፍሉን ይጠቀማል፤ ማዕከሉም መጠቀሙን ያረጋግጣል።',
+  'Requests and bookings in one dashboard':
+    'ጥያቄዎችና ቀጠሮዎች በአንድ ገጽ',
+  'Hub staff see what each startup asked for, offer an open slot and record whether it was used. Sponsors get the totals, with no founder names or emails.':
+    'ሠራተኞች እያንዳንዱ ድርጅት የጠየቀውን ያያሉ፣ ክፍት ቀጠሮ ያቀርባሉ፣ ጥቅም ላይ መዋሉንም ይመዘግባሉ። ደጋፊዎች የመሥራቾች ስምና ኢሜይል የሌለበት ድምር ያገኛሉ።',
+  'The demo uses fictional startups.':
+    'ማሳያው ምናባዊ ድርጅቶችን ይጠቀማል።',
+  'The first pilot in Addis Ababa':
+    'የመጀመሪያው ሙከራ በአዲስ አበባ',
+  'Matching is not open yet. It starts as a 30-day test, once one hub can offer five open slots. No hub is confirmed so far.':
+    'ማገናኘቱ ገና አልተከፈተም። አንድ ማዕከል አምስት ክፍት ቀጠሮዎች ማቅረብ ሲችል በ30 ቀናት ሙከራ ይጀምራል። እስካሁን የተረጋገጠ ማዕከል የለም።',
+  'Questions':
+    'ጥያቄዎች',
+  'Features open today':
+    'ዛሬ መጠቀም የሚችሉት',
+  'The starter kit, founder stories and demo dashboard, all without an account. Requests and bookings open with the pilot.':
+    'የጀማሪዎች መመሪያ፣ የመሥራቾች ታሪኮችና የማሳያ ገጹን ያለ መለያ መጠቀም ይችላሉ። ጥያቄና ቀጠሮ ማስያዝ ከሙከራው ጋር ይከፈታል።',
+  'Joining the waitlist':
+    'በተጠባባቂነት መመዝገብ',
+  'Fill in one private form. You get a reference, and we email you if we need to follow up. It does not guarantee a place in the pilot.':
+    'አንድ የግል ቅጽ ይሙሉ። የማጣቀሻ ቁጥር ያገኛሉ፤ አስፈላጊ ከሆነም ኢሜይል እንልክልዎታለን። በሙከራው ቦታ ለማግኘት ዋስትና አይሰጥም።',
+  'Prices and fees':
+    'ክፍያዎች',
+  'Founders pay nothing during the pilot, and later prices are not decided. Leake holds no money, arranges no investment and takes no fee.':
+    'መሥራቾች በሙከራው ወቅት አይከፍሉም፤ ከዚያ በኋላ ያለው ዋጋ አልተወሰነም። Leake ገንዘብ አይይዝም፣ ኢንቨስትመንት አያመቻችም፣ ክፍያም አይጠይቅም።',
+  'Request privacy':
+    'የጥያቄዎ ምስጢራዊነት',
+  'Only you, the hub staff running the pilot and the people who run Leake see your request. Contact details are shared after both sides agree.':
+    'ጥያቄዎን የሚያዩት እርስዎ፣ ሙከራውን የሚመሩ የማዕከሉ ሠራተኞችና Leakeን የሚያስተዳድሩ ሰዎች ብቻ ናቸው። የመገናኛ መረጃ የሚጋራው ሁለቱም ወገኖች ከተስማሙ በኋላ ነው።',
+  'Legal and tax advice':
+    'የሕግና የግብር ምክር',
+  'The starter kit does not replace a professional. Check each step with the office it names, and with a licensed lawyer or accountant, before you sign or pay.':
+    'መመሪያው ባለሙያን አይተካም። ከመፈረምዎ ወይም ከመክፈልዎ በፊት እያንዳንዱን ደረጃ ከተጠቀሰው መሥሪያ ቤትና ፈቃድ ካለው ጠበቃ ወይም የሒሳብ ባለሙያ ጋር ያረጋግጡ።',
+  'Join the Leake waitlist':
+    'ለLeake በተጠባባቂነት ይመዝገቡ',
+  'Tell us what you need or what you can provide. It is one short form, with no account.':
+    'የሚያስፈልግዎን ወይም ሊሰጡ የሚችሉትን ይንገሩን። አንድ አጭር ቅጽ ነው፤ መለያ አያስፈልግም።',
 };
 
 const toggle = document.getElementById('language-switch');

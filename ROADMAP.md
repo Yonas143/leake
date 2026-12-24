@@ -6,9 +6,9 @@ The checklist tracks outcomes. Some steps already have code and still need a hos
 
 The [homepage roadmap](https://leake.vercel.app/#roadmap) shows these tasks and their suggested owners. The steps below explain how to verify each one.
 
-## Before enrollment · Verify the pilot
+## Now · Test the booking process
 
-Use fictional participants on a hosted test project. Check a complete booking before inviting founders.
+We test a complete booking with fictional people before inviting any founder.
 
 - [ ] **Connect the pilot database** · Owner · [#7](https://github.com/Yonas143/leake/issues/7)
   Compare the hosted schema and migration history with the repository. Apply only missing migrations in order. Review permissions and database findings on both a new install and an upgrade.
@@ -31,18 +31,18 @@ Use fictional participants on a hosted test project. Check a complete booking be
 - [ ] **Secure five real slots with one hub** · Owner and hub
   Pick one resource category in Addis Ababa. Confirm the coordinator, dates, baseline, holiday calendar, costs, cancellation rules and how the provider will confirm use. Obtain the hub’s agreement before recruitment.
 
-## Pilot targets · Run the 30-day pilot
+## Next · Run the 30-day pilot
 
-Start with one hub, one resource category and ten founders. The figures below are goals.
+One hub, one kind of support and ten founders. The numbers in the tasks are goals.
 
 - [ ] **Follow ten founders from request to use** · Coordinator
   Track waiting time, owner, replacement, outcome and reason for non-use. Aim for a median time to booking of three working days or less.
 - [ ] **Confirm five uses across at least three teams** · Owner and hub
   Count only provider-confirmed uses. Compare costs and staff time with the baseline. Share an aggregate report and record whether the hub will fund a second cohort.
 
-## In parallel · Improve the founder experience
+## Alongside · Improve access and the guides
 
-Prioritize any accessibility or language need that would prevent a founder from participating.
+We fix language and accessibility problems first, then extend the guides and stories.
 
 - [ ] **Explain why an offer matches** · Product and engineering · [#47](https://github.com/Yonas143/leake/issues/47)
   Agree on which sector and stage rules are exclusions. Keep explicit exclusions, show how preferences affect ranking and test offers that cover every need.
@@ -52,12 +52,14 @@ Prioritize any accessibility or language need that would prevent a founder from 
   Get independent fluent review. Test the dashboard, onboarding, request, provider and discovery pages with a keyboard, screen reader, reduced motion, 200% zoom and a 320 px viewport.
 - [ ] **Verify and translate the Ethiopia starter kit** · Content reviewers · [#30](https://github.com/Yonas143/leake/issues/30) [#31](https://github.com/Yonas143/leake/issues/31) [#36](https://github.com/Yonas143/leake/issues/36) [#32](https://github.com/Yonas143/leake/issues/32) [#34](https://github.com/Yonas143/leake/issues/34)
   Check local and diaspora registration, foreign co-founders, Mesob, rent and tax guidance with qualified reviewers. Date sources, collect anonymized cost and timeline examples, then independently review the translation.
+- [ ] **Add technical guides to the starter kit** · Content reviewers
+  Agree on the first topics with founders. Cite and date a source for every factual claim, and get each guide reviewed by someone who has done the work before publishing it.
 - [ ] **Publish ten founder stories with permission** · Editors · [#29](https://github.com/Yonas143/leake/issues/29) [#49](https://github.com/Yonas143/leake/issues/49)
   Apply the curation checklist to each story. Include approved projects from the maintainers. Confirm permission, claims and links before publication.
 
-## Proposed · Match in-kind contributions
+## Proposed · Match time, skills and equipment
 
-A founder could request 40 engineering hours, accept 16 and still look for help with the other 24.
+A founder could ask for 40 engineering hours and get them from several people.
 
 - [ ] **Group several needs under one milestone** · Product and engineering
   Scope roles to a startup or organization. Let owners preview what each audience sees. Preserve the privacy of all existing pilot requests.
@@ -72,9 +74,9 @@ A founder could request 40 engineering hours, accept 16 and still look for help 
 - [ ] **Measure responses and completed work** · Operations
   Test ten eligible needs. Aim for six qualified responses within seven days and three confirmed deliveries within 30 days. Investigate unanswered requests before expanding.
 
-## Proposed · Explore private investor introductions
+## Proposed · Introduce founders to investors
 
-Founders would decide who sees a brief. Investor access would require independent review before launch.
+Founders would choose which investors see their summary. It needs an independent review before launch.
 
 - [ ] **Review the proposed scope in each market** · Owner and advisers
   Agree on markets, eligibility, messaging and pricing. Keep investor access off until the proposed activity has been reviewed.
